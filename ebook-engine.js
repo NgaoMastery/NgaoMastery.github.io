@@ -450,7 +450,25 @@
     const container = document.getElementById('ebookMountRoot');
     if (!container) return;
 
-    const isUnlocked = sessionStorage.getItem(STORAGE_KEY) === '1';
+    const isUnlocked = (
+      (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) === '1') ||
+      sessionStorage.getItem(STORAGE_KEY) === '1'
+    );
+
+    // Restore saved chapter & visited progress
+    try {
+      const savedVisited = JSON.parse(localStorage.getItem('NGAO_EBOOK_VISITED') || '[]');
+      if (Array.isArray(savedVisited)) {
+        savedVisited.forEach(id => {
+          if (CHAPTERS.some(c => c.id === id)) visitedChapters.add(id);
+        });
+      }
+      const savedChap = localStorage.getItem('NGAO_EBOOK_CHAPTER');
+      if (savedChap && CHAPTERS.some(c => c.id === savedChap)) {
+        activeChapter = savedChap;
+        visitedChapters.add(savedChap);
+      }
+    } catch (e) {}
 
     container.innerHTML = `
       <!-- 1. PASSWORD VAULT GATE -->
@@ -529,44 +547,56 @@
         <!-- MAIN EBOOK GRID: SIDEBAR + STAGE -->
         <div class="eb-layout-grid">
           <!-- Sidebar -->
-          <aside class="eb-sidebar" aria-label="Mục lục Ebook">
-            <div class="eb-progress-box">
-              <div class="eb-progress-top">
-                <span>Tiến độ khám phá Ebook</span>
-                <span id="ebProgressText">1 / 13 mục</span>
+          <aside class="eb-sidebar" id="ebSidebar" aria-label="Mục lục Ebook">
+            <button type="button" class="eb-mobile-toc-toggle" id="ebMobileTocToggle" aria-expanded="false" onclick="window.EbookApp.toggleMobileToc()">
+              <span>📑 Mục lục: <strong id="ebMobileCurrentChapter">${(CHAPTERS.find(c => c.id === activeChapter) || CHAPTERS[0]).title}</strong></span>
+              <span class="eb-toc-chevron">▾</span>
+            </button>
+
+            <div class="eb-sidebar-body" id="ebSidebarBody">
+              <div class="eb-progress-box">
+                <div class="eb-progress-top">
+                  <span>Tiến độ khám phá Ebook</span>
+                  <span id="ebProgressText">${visitedChapters.size} / ${CHAPTERS.length} mục (${Math.min(100, Math.round((visitedChapters.size / CHAPTERS.length) * 100))}%)</span>
+                </div>
+                <div class="eb-progress-bar">
+                  <div class="eb-progress-fill" id="ebProgressFill" style="width: ${Math.min(100, Math.round((visitedChapters.size / CHAPTERS.length) * 100))}%"></div>
+                </div>
               </div>
-              <div class="eb-progress-bar">
-                <div class="eb-progress-fill" id="ebProgressFill" style="width: 8%"></div>
+
+              <div class="eb-search-box">
+                <span class="eb-search-icon">🔍</span>
+                <input
+                  type="search"
+                  id="ebChapterFilter"
+                  class="eb-search-input"
+                  placeholder="Lọc nhanh bài học, câu lệnh..."
+                  oninput="window.EbookApp.filterChapters(this.value)"
+                >
+              </div>
+
+              <ul class="eb-chapter-list" id="ebChapterList">
+                ${CHAPTERS.map((c) => `
+                  <li data-title="${c.title.toLowerCase()}">
+                    <button
+                      type="button"
+                      class="eb-chapter-btn ${c.id === activeChapter ? 'active' : ''}"
+                      id="ebTab_${c.id}"
+                      onclick="window.EbookApp.switchChapter('${c.id}')"
+                    >
+                      <span class="c-icon">${c.icon}</span>
+                      <span>${c.title}</span>
+                      <span class="c-tag">${c.tag}</span>
+                    </button>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <div class="eb-sidebar-utils">
+                <a href="EBOOK_CLAUDE_WEB_VIDEO_NGUYEN_HOA.md" download="EBOOK_CLAUDE_WEB_VIDEO_NGUYEN_HOA.md" class="eb-util-btn">📥 Tải bản .md</a>
+                <button type="button" class="eb-util-btn" onclick="window.EbookApp.lockEbook()">🔒 Khóa lại</button>
               </div>
             </div>
-
-            <div class="eb-search-box">
-              <span class="eb-search-icon">🔍</span>
-              <input
-                type="search"
-                id="ebChapterFilter"
-                class="eb-search-input"
-                placeholder="Lọc nhanh bài học, câu lệnh..."
-                oninput="window.EbookApp.filterChapters(this.value)"
-              >
-            </div>
-
-            <ul class="eb-chapter-list" id="ebChapterList">
-              ${CHAPTERS.map((c, i) => `
-                <li data-title="${c.title.toLowerCase()}">
-                  <button
-                    type="button"
-                    class="eb-chapter-btn ${i === 0 ? 'active' : ''}"
-                    id="ebTab_${c.id}"
-                    onclick="window.EbookApp.switchChapter('${c.id}')"
-                  >
-                    <span class="c-icon">${c.icon}</span>
-                    <span>${c.title}</span>
-                    <span class="c-tag">${c.tag}</span>
-                  </button>
-                </li>
-              `).join('')}
-            </ul>
           </aside>
 
           <!-- Interactive Content Stage -->
@@ -576,6 +606,13 @@
         </div>
       </div>
     `;
+
+    // Sync active module if restored from localStorage
+    if (activeChapter && activeChapter !== 'intro') {
+      document.querySelectorAll('.eb-module').forEach(mod => {
+        mod.classList.toggle('active', mod.id === 'ebMod_' + activeChapter);
+      });
+    }
   }
 
   // ==========================================================================
@@ -590,18 +627,22 @@
       document.body.appendChild(mountRoot);
     }
     mountRoot.innerHTML = `
-      <!-- 1. FLOATING MASCOT BOT TRIGGER (Con bot vẫy tay mời chào trên toàn web) -->
+      <!-- 1. FLOATING MASCOT BOT + BACK-TO-TOP (Gọn nhẹ, không che nút & nội dung) -->
       <div class="ngao-bot-floating-widget" id="ngaoBotFloatingWidget" style="display:flex">
+        <button type="button" class="ngao-scroll-top-btn" id="ngaoScrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="Lên đầu trang" title="Lên đầu trang">
+          ↑
+        </button>
         <button type="button" class="ngao-bot-mascot-btn" onclick="window.EbookApp.toggleBotModal(true)" aria-label="Mở Trợ lý AI Ngáo Bot">
-          <div class="ngao-bot-bubble">
+          <div class="ngao-bot-bubble" id="ngaoBotBubble">
             <span class="bot-bubble-dot"></span>
-            <span>👋 Hỏi Ngáo Bot mọi thứ trên Web!</span>
+            <span>👋 Hỏi Ngáo Bot!</span>
           </div>
           <div class="ngao-bot-floater">
-            <img src="assets/ngao_bot_mascot_3d.png" alt="Ngáo Bot, Trợ lý AI 3D Mascot" class="ngao-bot-3d-floating-img" width="130" height="176">
+            <img src="assets/ngao_bot_mascot_3d.png" alt="Ngáo Bot, Trợ lý AI 3D Mascot" class="ngao-bot-3d-floating-img" width="84" height="114" loading="lazy" decoding="async" fetchpriority="low">
           </div>
         </button>
       </div>
+      <div class="eb-copy-toast" id="ebCopyToast" role="status" aria-live="polite">✓ Đã chép câu lệnh! Dán thẳng vào Claude nhé</div>
 
       <!-- 2. VIRTUAL AI ASSISTANT MODAL (Hiện ra khi bấm vào con bot) -->
       <div class="ngao-bot-modal-backdrop" id="ngaoBotModalBackdrop" onclick="window.EbookApp.handleBackdropClick(event)">
@@ -1801,8 +1842,11 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
                 <video
                   id="ekkVideoWin"
                   class="ekk-native-video"
+                  width="1280"
+                  height="720"
                   controls
                   playsinline
+                  loading="lazy"
                   preload="metadata"
                   poster="assets/video/poster_win.jpg"
                   onplay="window.EbookApp.onSetupVideoPlay('win')">
@@ -1834,8 +1878,11 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
                 <video
                   id="ekkVideoMac"
                   class="ekk-native-video"
+                  width="1280"
+                  height="720"
                   controls
                   playsinline
+                  loading="lazy"
                   preload="metadata"
                   poster="assets/video/poster_mac.jpg"
                   onplay="window.EbookApp.onSetupVideoPlay('mac')">
@@ -2189,6 +2236,7 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
         feedback.textContent = '✨ Xác thực thành công! Đang mở kho học liệu Motion Graphic...';
         gate.classList.add('unlocking');
         sessionStorage.setItem(STORAGE_KEY, '1');
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch (err) {}
 
         setTimeout(() => {
           gate.style.display = 'none';
@@ -2217,6 +2265,7 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
 
     lockEbook() {
       sessionStorage.removeItem(STORAGE_KEY);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
       const gate = document.getElementById('ebookLockGate');
       const ws = document.getElementById('ebookUnlockedView');
       const input = document.getElementById('ebookPassInput');
@@ -2232,9 +2281,30 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
 
+    toggleMobileToc(forceState) {
+      const sb = document.getElementById('ebSidebar');
+      const btn = document.getElementById('ebMobileTocToggle');
+      if (!sb || !btn) return;
+      const open = typeof forceState === 'boolean' ? forceState : !sb.classList.contains('toc-open');
+      sb.classList.toggle('toc-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    },
+
     switchChapter(chapterId) {
       activeChapter = chapterId;
       visitedChapters.add(chapterId);
+
+      // Persist active chapter & progress across reloads
+      try {
+        localStorage.setItem('NGAO_EBOOK_CHAPTER', chapterId);
+        localStorage.setItem('NGAO_EBOOK_VISITED', JSON.stringify(Array.from(visitedChapters)));
+      } catch (e) {}
+
+      // Update mobile TOC current title & auto-close drawer
+      const chapMeta = CHAPTERS.find(c => c.id === chapterId);
+      const mobLabel = document.getElementById('ebMobileCurrentChapter');
+      if (mobLabel && chapMeta) mobLabel.textContent = chapMeta.title;
+      this.toggleMobileToc(false);
 
       // Update sidebar buttons
       document.querySelectorAll('.eb-chapter-btn').forEach(btn => {
@@ -2338,6 +2408,12 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
       const oldHTML = btn.innerHTML;
       btn.classList.add('copied');
       btn.innerHTML = '<span>✓ Đã chép câu lệnh!</span>';
+      const toast = document.getElementById('ebCopyToast');
+      if (toast) {
+        toast.classList.add('show');
+        clearTimeout(window.__ebToastTimer);
+        window.__ebToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
       setTimeout(() => {
         btn.classList.remove('copied');
         btn.innerHTML = oldHTML;
@@ -2804,7 +2880,10 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
       if (typeof window.goToPart === 'function') {
         window.goToPart('ebook');
       }
-      const isUnlocked = sessionStorage.getItem(STORAGE_KEY) === '1';
+      const isUnlocked = (
+        (typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) === '1') ||
+        sessionStorage.getItem(STORAGE_KEY) === '1'
+      );
       if (!isUnlocked) {
         alert('Nội dung này nằm trong Ebook thực chiến dành cho học viên. Bạn hãy nhập mật khẩu "NGAO2026" hoặc "1212" để mở khóa học liệu nhé!');
         this.toggleBotModal(false);
@@ -2958,15 +3037,35 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
     }
   };
 
-  // Close Bot Modal on ESC key
+  // Close open modals (Video Theater & Bot Modal) on ESC key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const theater = document.getElementById('ekkVideoTheater');
+      if (theater && theater.classList.contains('open')) {
+        window.EbookApp.closeVideoTheater();
+        return;
+      }
       const modal = document.getElementById('ngaoBotModalBackdrop');
       if (modal && modal.classList.contains('active')) {
         window.EbookApp.toggleBotModal(false);
       }
     }
   });
+
+  // Setup UX polish: Back-to-top button visibility & auto-hide Bot speech bubble so it never blocks UI
+  function initGlobalUxPolish() {
+    const bubble = document.getElementById('ngaoBotBubble');
+    if (bubble) {
+      setTimeout(() => bubble.classList.add('is-hidden'), 4500);
+    }
+    const scrollBtn = document.getElementById('ngaoScrollTopBtn');
+    if (scrollBtn && !window.__ngaoScrollBound) {
+      window.__ngaoScrollBound = true;
+      window.addEventListener('scroll', () => {
+        scrollBtn.classList.toggle('visible', window.scrollY > 420);
+      }, { passive: true });
+    }
+  }
 
   // Preload voices for speech synthesis
   if ('speechSynthesis' in window) {
@@ -2980,9 +3079,11 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
     document.addEventListener('DOMContentLoaded', () => {
       mountGlobalBot();
       initEbookSection();
+      initGlobalUxPolish();
     });
   } else {
     mountGlobalBot();
     initEbookSection();
+    initGlobalUxPolish();
   }
 })();

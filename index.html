@@ -1954,7 +1954,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="ebook-style.css?v=20261207_v15">
+  <link rel="stylesheet" href="ebook-style.css?v=20261207_v16">
   <link rel="stylesheet" href="noel-effects.css?v=20261120_v3">
 </head>
 <body>
@@ -2116,7 +2116,7 @@
 
           <div>
             <div class="poster-wrap">
-              <img src="assets/poster.jpg?v=4" alt="Poster Khoá học Personal Branding Mastery" width="819" height="1024">
+              <img src="assets/poster.jpg?v=4" alt="Poster Khoá học Personal Branding Mastery" width="819" height="1024" fetchpriority="high" decoding="async">
             </div>
           </div>
         </div>
@@ -2714,7 +2714,7 @@
 
             <div class="qr-img">
               <a href="https://docs.google.com/forms/d/e/1FAIpQLSepAfBro_dd6fLU0Hj6dQpfPBSq8BkOecbS5xvoiyPW0TqbSw/viewform" target="_blank" rel="noopener noreferrer" title="Bấm để mở trực tiếp Google Form đăng ký">
-                <img src="assets/qr_code_v2.png?v=20261118" alt="Mã QR Google Form đăng ký khoá học Personal Branding Mastery" width="480" height="480">
+                <img src="assets/qr_code_v2.png?v=20261118" alt="Mã QR Google Form đăng ký khoá học Personal Branding Mastery" width="480" height="480" loading="lazy" decoding="async">
               </a>
             </div>
 
@@ -2808,7 +2808,7 @@
     </div>
   </div>
 
-  <script src="ebook-engine.js?v=20261207_v19"></script>
+  <script src="ebook-engine.js?v=20261207_v20"></script>
   <script src="noel-effects.js?v=20261120_v3" defer></script>
   <script>
     // Part Navigation Controller
@@ -2816,39 +2816,53 @@
     let currentPart = 'overview';
     let isFullScroll = false;
 
-    function goToPart(partId) {
+    function goToPart(partId, opts = {}) {
       if (!PARTS.includes(partId)) partId = 'overview';
       currentPart = partId;
 
-      // Update Part Tabs
+      // Update Part Tabs & keep active tab visible on mobile horizontal scroll
+      let activeTabBtn = null;
       document.querySelectorAll('.part-tab-btn').forEach(btn => {
         const isActive = btn.id === 'tabBtn-' + partId;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) activeTabBtn = btn;
       });
+      if (activeTabBtn && typeof activeTabBtn.scrollIntoView === 'function') {
+        try {
+          activeTabBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } catch (e) {}
+      }
 
       // Update Part Sections
       document.querySelectorAll('.part-section').forEach(sec => {
         sec.classList.toggle('active', sec.id === 'part-' + partId);
       });
 
-      // Sync Mascot Bot visibility: Always visible across all sections so visitors can ask anytime!
+      // Sync Mascot Bot visibility
       const floater = document.getElementById('ngaoBotFloatingWidget');
       if (floater) {
         floater.style.display = 'flex';
       }
 
       // Scroll to content view smoothly
-      if (isFullScroll) {
-        const target = document.getElementById('part-' + partId);
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!opts.skipScroll) {
+        if (isFullScroll) {
+          const target = document.getElementById('part-' + partId);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
 
-      try {
-        history.replaceState(null, '', '#' + partId);
-      } catch (e) {}
+      if (!opts.fromHash) {
+        try {
+          const targetHash = '#' + partId;
+          if (location.hash !== targetHash) {
+            history.pushState(null, '', targetHash);
+          }
+        } catch (e) {}
+      }
     }
     window.goToPart = goToPart;
 
@@ -2916,15 +2930,29 @@
     }
 
     function closeModal() {
-      document.getElementById('successModal').classList.remove('active');
-      document.getElementById('regForm').reset();
+      const m = document.getElementById('successModal');
+      if (m) m.classList.remove('active');
+      const f = document.getElementById('regForm');
+      if (f) f.reset();
     }
 
-    // Init with hash if present
+    // Init with hash & sync browser Back/Forward
     window.addEventListener('DOMContentLoaded', () => {
       const hash = location.hash.replace('#', '');
       if (PARTS.includes(hash)) {
-        goToPart(hash);
+        goToPart(hash, { fromHash: true, skipScroll: true });
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      const hash = location.hash.replace('#', '') || 'overview';
+      if (PARTS.includes(hash) && hash !== currentPart) {
+        goToPart(hash, { fromHash: true });
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const regModal = document.getElementById('successModal');
+        if (regModal && regModal.classList.contains('active')) closeModal();
       }
     });
   </script>
