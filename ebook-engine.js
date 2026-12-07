@@ -5,8 +5,8 @@
 
 (function () {
   // Valid Student Passwords (case-insensitive)
-  const VALID_PASSWORDS = ['NGAO2026', 'EKK2026', '1212', 'PBM2026', 'CLAUDE', 'HOCVIEN', 'NGUYENHOA'];
-  const STORAGE_KEY = 'NGAO_EBOOK_UNLOCKED_V1';
+  const VALID_PASSWORDS = ['PBMK126'];
+  const STORAGE_KEY = 'NGAO_EBOOK_UNLOCKED_V2';
 
   // Chapters metadata (Chuẩn thứ tự EBOOK 4 · Personal Branding Mastery 12.12.2026)
   const CHAPTERS = [
@@ -194,9 +194,9 @@
       id: 'kb_ebook_pass',
       targetPart: 'ebook',
       targetLabel: 'Đến tab Ebook Học Viên',
-      keywords: ['mật khẩu', 'pass', 'mã khóa', 'mở ebook', 'xem ebook', 'ngao2026', '1212', 'hocvien', 'mật khẩu ebook', 'xem sách'],
+      keywords: ['mật khẩu', 'pass', 'mã khóa', 'mở ebook', 'xem ebook', 'mật khẩu ebook', 'xem sách'],
       question: 'Mật khẩu mở Ebook học viên là gì? Làm sao để xem Ebook trên web?',
-      answer: `Mục **🔒 Ebook Học Viên** trên web chứa toàn bộ 13 bài học và kho câu lệnh thực chiến của Trainer Nguyễn Hoà.<br><br>🔑 **Mật khẩu mở khoá:** Nhập **\`NGAO2026\`** hoặc **\`1212\`** vào ô nhập rồi bấm Mở khóa (hoặc bấm *"Mở khóa nhanh demo"*).<br>Sau khi mở, bạn có thể tra cứu từng bài học, sao chép prompt 1 chạm và sử dụng các widget tương tác trực tiếp trên màn hình!`
+      answer: `Mục **🔒 Ebook Học Viên** chứa trọn bộ Ebook 4 thực chiến, 36 câu lệnh 1 chạm và 2 video Setup Windows/Mac độc quyền của Trainer Nguyễn Hoà.<br><br>🔑 **Cách nhận mã PASS:** Mã mở khoá được cấp riêng cho học viên đã đăng ký tham gia lớp **Personal Branding Mastery**. Nếu bạn đã đăng ký mà chưa có mã, vui lòng liên hệ Hotline **0902 596 059** (Ngáo Content) để được cấp mã nhé!`
     },
 
     // --- NỘI DUNG CẨM NANG EBOOK CLAUDE LÀM WEB & VIDEO ---
@@ -524,7 +524,7 @@
                 type="password"
                 id="ebookPassInput"
                 class="gate-pass-input"
-                placeholder="Nhập mã PASS học viên (VD: NGAO2026)..."
+                placeholder="Nhập mã PASS học viên..."
                 autocomplete="off"
                 required
               >
@@ -532,11 +532,6 @@
             </div>
             <div class="gate-feedback" id="gateFeedback" aria-live="polite"></div>
           </form>
-
-          <div class="gate-quick-demo">
-            <span>🔑 Mã học viên lớp 12/12: <strong>NGAO2026</strong></span>
-            <button type="button" onclick="window.EbookApp.quickUnlockDemo()">Điền nhanh & Mở ngay ⚡</button>
-          </div>
         </div>
       </div>
 
@@ -2413,18 +2408,11 @@ Viết ngắn gọn, tối đa 1 trang.`)}
         }, 420);
       } else {
         feedback.className = 'gate-feedback error';
-        feedback.textContent = '❌ Mã PASS chưa đúng. Gợi ý mã học viên lớp 12/12: NGAO2026';
+        feedback.textContent = '❌ Mã PASS chưa đúng. Vui lòng nhập mã học viên đã được cấp hoặc liên hệ Hotline 0902 596 059.';
         group.classList.remove('shake');
         void group.offsetWidth;
         group.classList.add('shake');
       }
-    },
-
-    quickUnlockDemo() {
-      const input = document.getElementById('ebookPassInput');
-      if (input) input.value = 'NGAO2026';
-      const fakeEvent = { preventDefault() {} };
-      this.handleUnlock(fakeEvent);
     },
 
     lockEbook() {
@@ -2856,7 +2844,7 @@ Viết ngắn gọn, tối đa 1 trang.`)}
       const wave = document.getElementById('ebBotHeaderWave');
       const voice = this.selectedVoice || 'female';
 
-      if (voice !== 'system' && audioKey) {
+      if (voice !== 'system' && audioKey && audioKey !== 'kb_ebook_pass' && audioKey !== 'kb_fallback') {
         const audioSrc = `assets/audio/${voice}_${audioKey}.mp3?v=20261119_v2`;
         const audio = new Audio(audioSrc);
         this.currentAudio = audio;
@@ -3051,7 +3039,7 @@ Viết ngắn gọn, tối đa 1 trang.`)}
         sessionStorage.getItem(STORAGE_KEY) === '1'
       );
       if (!isUnlocked) {
-        alert('Nội dung này nằm trong Ebook thực chiến dành cho học viên. Bạn hãy nhập mật khẩu "NGAO2026" hoặc "1212" để mở khóa học liệu nhé!');
+        alert('Nội dung này nằm trong Ebook thực chiến dành riêng cho học viên. Vui lòng nhập mã PASS học viên để mở khóa học liệu nhé!');
         this.toggleBotModal(false);
         return;
       }
@@ -3110,7 +3098,7 @@ Viết ngắn gọn, tối đa 1 trang.`)}
 • **Phần 4 (Giảng viên):** Gặp gỡ Trainer Ngọc Tâm (12+ năm KN) & Trainer Nguyễn Hoà (Edit Không Khó).<br>
 • **Phần 5 (Địa điểm & Học phí):** WORK X, 182 Điện Biên Phủ (12/12/2026), giá gốc 4.569.000đ giảm còn 2.393.000đ khi đăng ký trước 08/12.<br>
 • **Phần 6 (Đăng ký & QR):** Quét QR thanh toán hoặc gọi Hotline 0902 596 059.<br>
-• **Phần 7 (Ebook Học Viên):** Cẩm nang làm web & video bằng Claude AI (Mật khẩu: NGAO2026).<br><br>
+• **Phần 7 (Ebook Học Viên):** Cẩm nang Ebook 4 làm web & video bằng Claude AI (Dành riêng cho học viên có mã PASS).<br><br>
 👉 Bạn cũng có thể bấm vào các câu hỏi gợi ý bên trên hoặc nói trực tiếp qua micro 🎙️ nhé!`
       };
     },
