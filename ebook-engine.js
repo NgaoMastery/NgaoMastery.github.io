@@ -8,25 +8,38 @@
   const VALID_PASSWORDS = ['NGAO2026', 'EKK2026', '1212', 'PBM2026', 'CLAUDE', 'HOCVIEN', 'NGUYENHOA'];
   const STORAGE_KEY = 'NGAO_EBOOK_UNLOCKED_V1';
 
-  // Chapters metadata
+  // Chapters metadata (Chuẩn thứ tự EBOOK 4 · Personal Branding Mastery 12.12.2026)
   const CHAPTERS = [
-    { id: 'intro', icon: '🧭', title: 'Mở đầu & Bản đồ', tag: 'Cơ bản' },
-    { id: 'mindset', icon: '🧠', title: 'Tư duy & Công thức 4K', tag: 'Cốt lõi' },
-    { id: 'setup', icon: '💻', title: 'Cài Claude Desktop', tag: '5 phút' },
-    { id: 'lesson1', icon: '🧩', title: 'Bài 1: Câu lệnh 4 mảnh', tag: '3 phút' },
-    { id: 'lesson2', icon: '🌐', title: 'Bài 2: Tìm hiểu thị trường', tag: '4 phút' },
-    { id: 'lesson3', icon: '❤️', title: 'Bài 3: Để AI phỏng vấn bạn', tag: 'Trái tim' },
-    { id: 'lesson4', icon: '🎨', title: 'Bài 4: Khảo sát & Brand Guideline', tag: '15 câu' },
-    { id: 'lesson5', icon: '🗂️', title: 'Bài 5: Tạo Project riêng', tag: '5 phút' },
-    { id: 'lesson6', icon: '🚀', title: 'Bài 6: Làm Web 1 câu lệnh', tag: '12 phút' },
-    { id: 'lesson7', icon: '⚡', title: 'Bài 7: Đóng gói Skill', tag: '4 phút' },
-    { id: 'advanced89', icon: '🛠️', title: 'Bài 8 & 9: .md, JSON & Tối ưu', tag: 'Nâng cao' },
-    { id: 'cheatsheet', icon: '📋', title: 'Thẻ lệnh bỏ túi & Lịch 60p', tag: 'Cẩm nang' },
-    { id: 'appendix', icon: '🎬', title: 'Phụ lục: EKK Video & Phụ đề', tag: 'Pro / Code' }
+    { id: 'prep', icon: '💻', title: 'Mở đầu & Chuẩn bị', tag: 'Cơ bản' },
+    { id: 'ch1', icon: '❤️', title: 'Chương 1: Hồ sơ của bạn', tag: '10 câu' },
+    { id: 'ch2', icon: '🧠', title: 'Chương 2: Tư duy & Câu lệnh', tag: '4K · 4 mảnh' },
+    { id: 'ch3', icon: '🚀', title: 'Chương 3: Làm web & Skill', tag: 'Trọng tâm' },
+    { id: 'ch4', icon: '🎬', title: 'Chương 4: Edit video (EKK)', tag: 'Video + Code' },
+    { id: 'ch5', icon: '📄', title: 'Chương 5: .md và JSON', tag: 'Dữ liệu' },
+    { id: 'ch6', icon: '⚡', title: 'Chương 6: Dùng tiết kiệm', tag: 'Context 60%' },
+    { id: 'ch7', icon: '🔌', title: 'Chương 7: Trước khi tắt máy', tag: 'Bàn giao' },
+    { id: 'cheatsheet', icon: '📋', title: 'Tra nhanh & Kiểm tra đăng', tag: 'Cẩm nang' }
   ];
 
-  let activeChapter = 'intro';
-  let visitedChapters = new Set(['intro']);
+  // Map old chapter IDs saved in returning users' localStorage to new Ebook 4 chapter IDs
+  const LEGACY_CHAPTER_MAP = {
+    intro: 'prep',
+    setup: 'prep',
+    mindset: 'ch2',
+    lesson1: 'ch2',
+    lesson2: 'ch2',
+    lesson3: 'ch1',
+    lesson4: 'ch3',
+    lesson5: 'ch1',
+    lesson6: 'ch3',
+    lesson7: 'ch3',
+    advanced89: 'ch6',
+    appendix: 'ch4',
+    cheatsheet: 'cheatsheet'
+  };
+
+  let activeChapter = 'prep';
+  let visitedChapters = new Set(['prep']);
 
   // Helper to format prompt text with highlighted [...] or <...> variables
   function formatPromptHTML(raw) {
@@ -189,8 +202,8 @@
     // --- NỘI DUNG CẨM NANG EBOOK CLAUDE LÀM WEB & VIDEO ---
     {
       id: 'kb_4k',
-      chapter: 'mindset',
-      chapterName: 'Tư duy & Công thức 4K',
+      chapter: 'ch2',
+      chapterName: 'Chương 2: Tư duy & Công thức 4K',
       keywords: ['4k', 'công thức 4k', 'ai làm sai', 'sửa lỗi', 'góp ý', '4a', 'netflix', 'khoanh', 'kỳ vọng', 'kiểm nguyên nhân', 'khóa quy tắc'],
       question: 'Công thức 4K khi AI làm sai là gì? Khác gì 4A của Netflix?',
       answer: `Khi Claude làm sai, đừng chỉ nói *"làm lại đi"* vì AI sẽ đoán mò. Hãy dùng **Công thức 4K của Nguyễn Hoà**:
@@ -205,8 +218,8 @@
     },
     {
       id: 'kb_4manh',
-      chapter: 'lesson1',
-      chapterName: 'Bài 1: Câu lệnh 4 mảnh',
+      chapter: 'ch2',
+      chapterName: 'Chương 2: Câu lệnh 4 mảnh',
       keywords: ['4 mảnh', 'bốn mảnh', 'câu lệnh đầu tiên', 'bài 1', 'giao việc', 'vai trò', 'bối cảnh', 'khẩu hiệu', 'chị mai', 'bếp mai'],
       question: 'Công thức câu lệnh 4 mảnh ở Bài 1 gồm những gì?',
       answer: `Một câu lệnh tốt giống lời dặn việc đầy đủ cho nhân viên mới, gồm **4 mảnh** nằm chung trong 1 tin nhắn:
@@ -219,8 +232,8 @@
     },
     {
       id: 'kb_interview',
-      chapter: 'lesson3',
-      chapterName: 'Bài 3: Để AI phỏng vấn bạn',
+      chapter: 'ch1',
+      chapterName: 'Chương 1: Hồ sơ của bạn (10 câu phỏng vấn)',
       keywords: ['phỏng vấn', 'bài 3', 'hồ sơ thương hiệu', 'trái tim', '12 câu', '7 câu', 'khách hàng thật', 'zalo', 'bác sĩ'],
       question: 'Làm sao để AI phỏng vấn mình tạo Hồ sơ thương hiệu (Bài 3)?',
       answer: `**Bài 3 là trái tim của cả hành trình!** Thay vì tự đoán phải kể gì, bạn đảo vai giống như đi khám bệnh: **để Claude hỏi từng câu (tối đa 12 câu), bạn chỉ việc trả lời tự nhiên**.
@@ -231,8 +244,8 @@
     },
     {
       id: 'kb_brandguide',
-      chapter: 'lesson4',
-      chapterName: 'Bài 4: Khảo sát 15 câu & Brand Guideline',
+      chapter: 'ch3',
+      chapterName: 'Chương 3: Làm web & Brand Guideline 15 câu',
       keywords: ['brand guideline', 'brand guiline', 'guideline', '15 câu', 'khảo sát', 'bản học viên', 'bài 4', 'corporate', 'editorial', 'visual', 'grid', 'pdf 24 slide', '24 slide', 'mã màu', 'mã hex', 'nhận diện'],
       question: 'Khảo sát 15 câu và xuất bộ Brand Guideline 24 slide ở Bài 4 như thế nào?',
       answer: `Ở **Bài 4**, sau khi hoàn thành phỏng vấn ở Bài 3, bạn thực hiện **Khảo sát định vị 15 câu [Bản Học Viên]** để số hóa Brand DNA và nhận diện thị giác:
@@ -250,8 +263,8 @@
     },
     {
       id: 'kb_project_skill',
-      chapter: 'lesson5',
-      chapterName: 'Bài 5 & Bài 7: Project vs Skill',
+      chapter: 'ch1',
+      chapterName: 'Chương 1 & Chương 3: Project vs Skill',
       keywords: ['project', 'skill', 'khác nhau', 'ngăn tủ', 'công thức nấu', 'bài 5', 'bài 7', 'instructions', 'knowledge', 'đóng gói'],
       question: 'Project (Bài 5) khác Skill (Bài 7) như thế nào?',
       answer: `Hãy hình dung căn bếp của bạn:
@@ -266,8 +279,8 @@
     },
     {
       id: 'kb_web',
-      chapter: 'lesson6',
-      chapterName: 'Bài 6: Làm trang web 1 câu lệnh',
+      chapter: 'ch3',
+      chapterName: 'Chương 3: Làm web chuẩn thương hiệu',
       keywords: ['làm web', 'trang web', 'website', 'bài 6', '15 câu', 'brand discovery', 'github pages', 'quy tắc làm web', 'share', 'artifact', 'brand guideline'],
       question: 'Quy trình từ Brand Guideline (Bài 4) ra trang web (Bài 6)?',
       answer: `Để Claude làm được trang web, trước tiên hãy vào **Settings → Capabilities** và bật **Code execution and file creation** (*Create and edit files*). Sau đó đi qua **3 bước**:
@@ -279,8 +292,8 @@
     },
     {
       id: 'kb_claudecode',
-      chapter: 'advanced89',
-      chapterName: 'Bài 9: Giữ Claude nhanh & thông minh',
+      chapter: 'ch6',
+      chapterName: 'Chương 6: Dùng tiết kiệm & Context 60%',
       keywords: ['context', '60%', 'bị đầy', '/compact', '/clear', '/re', '/rewind', 'claude.md', 'agents.md', 'bài 9', 'tốn token'],
       question: 'Cách giữ Claude không bị đầy context và dùng lệnh /RE, /compact, /clear (Bài 9)?',
       answer: `Khi dùng **Claude Code**, đây là 6 nguyên tắc vàng giúp AI luôn thông minh và tiết kiệm token:
@@ -294,8 +307,8 @@
     },
     {
       id: 'kb_md_json',
-      chapter: 'advanced89',
-      chapterName: 'Bài 8: File .md và JSON',
+      chapter: 'ch5',
+      chapterName: 'Chương 5: File .md và JSON',
       keywords: ['md', 'markdown', 'json', 'bài 8', 'định dạng', 'đuôi file', 'word', 'pdf'],
       question: 'Khi nào dùng file Markdown (.md) và khi nào dùng JSON (Bài 8)?',
       answer: `Hiểu cực nhanh hai định dạng phổ biến nhất khi làm việc với AI:
@@ -307,8 +320,8 @@
     },
     {
       id: 'kb_video_ekk',
-      chapter: 'appendix',
-      chapterName: 'Phụ lục: EKK Tự động làm Phụ đề & Thư mục Video',
+      chapter: 'ch4',
+      chapterName: 'Chương 4: Edit video (EKK) & Setup Win/Mac',
       keywords: ['video', 'phụ đề', 'srt', 'ekk', 'ekk-phu-de', 'whisper', 'ffmpeg', 'node', 'git', 'homebrew', 'mac', 'windows', '6 thư mục', '01_raw', 'phụ lục'],
       question: 'Làm sao để Claude tự làm phụ đề video (.srt) và tạo 6 thư mục video trên máy (Phụ lục)?',
       answer: `Trong **Phụ lục Nâng cao (Claude Code, Gói Pro trở lên)**, Nguyễn Hoà hướng dẫn quy trình an toàn **3 bước**:
@@ -322,8 +335,8 @@
     },
     {
       id: 'kb_blindspot',
-      chapter: 'mindset',
-      chapterName: 'Tư duy: Quy tắc 2, 3 & Chống AI bịa',
+      chapter: 'ch2',
+      chapterName: 'Chương 2: Quy tắc 2, 3 & Chống AI bịa',
       keywords: ['điểm mù', 'phản biện', 'suy luận', 'ai bịa', 'nguồn', 'web search', 'bài 2', 'kiểm tra'],
       question: 'Làm sao bắt AI phản biện chỉ ra điểm mù và không bịa thông tin?',
       answer: `Để AI không khen xã giao hoặc tự bịa số liệu:
@@ -336,7 +349,7 @@
     {
       id: 'kb_schedule',
       chapter: 'cheatsheet',
-      chapterName: 'Cẩm nang: Lịch học 60 phút & Bảo mật',
+      chapterName: 'Tra nhanh & Kiểm tra trước khi đăng',
       keywords: ['60 phút', 'lịch học', 'thời gian', 'an toàn', 'bảo mật', 'lỗi thường gặp', 'cccd', 'mật khẩu'],
       question: 'Lộ trình thực hành Ebook trong 60 phút và nguyên tắc an toàn thông tin?',
       answer: `⏱️ **Lộ trình 60 phút thực chiến:**
@@ -455,15 +468,17 @@
       sessionStorage.getItem(STORAGE_KEY) === '1'
     );
 
-    // Restore saved chapter & visited progress
+    // Restore saved chapter & visited progress (supports legacy chapter IDs)
     try {
       const savedVisited = JSON.parse(localStorage.getItem('NGAO_EBOOK_VISITED') || '[]');
       if (Array.isArray(savedVisited)) {
-        savedVisited.forEach(id => {
-          if (CHAPTERS.some(c => c.id === id)) visitedChapters.add(id);
+        savedVisited.forEach(rawId => {
+          const mapped = LEGACY_CHAPTER_MAP[rawId] || rawId;
+          if (CHAPTERS.some(c => c.id === mapped)) visitedChapters.add(mapped);
         });
       }
-      const savedChap = localStorage.getItem('NGAO_EBOOK_CHAPTER');
+      const rawChap = localStorage.getItem('NGAO_EBOOK_CHAPTER');
+      const savedChap = rawChap ? (LEGACY_CHAPTER_MAP[rawChap] || rawChap) : null;
       if (savedChap && CHAPTERS.some(c => c.id === savedChap)) {
         activeChapter = savedChap;
         visitedChapters.add(savedChap);
@@ -608,7 +623,7 @@
     `;
 
     // Sync active module if restored from localStorage
-    if (activeChapter && activeChapter !== 'intro') {
+    if (activeChapter && activeChapter !== 'prep') {
       document.querySelectorAll('.eb-module').forEach(mod => {
         mod.classList.toggle('active', mod.id === 'ebMod_' + activeChapter);
       });
@@ -743,506 +758,264 @@
   // ==========================================================================
   function renderAllModules() {
     return `
-      <!-- MODULE 1: MỞ ĐẦU & BẢN ĐỒ -->
-      <article class="eb-module active" id="ebMod_intro">
+      <!-- ================================================================ -->
+      <!-- MỞ ĐẦU & CHUẨN BỊ (Lộ trình · Cài App · Chat vs Code · Model · An toàn) -->
+      <!-- ================================================================ -->
+      <article class="eb-module active" id="ebMod_prep">
         <div class="eb-meta-strip">
           <div class="eb-meta-item">
-            <small>Tư duy cốt lõi</small>
-            <strong>AI là trợ lý, bạn là bà chủ</strong>
+            <small>Tài liệu chính thức</small>
+            <strong>EBOOK 4 · Personal Branding Mastery (12.12.2026)</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Công cụ & Thời lượng</small>
-            <strong>Claude Desktop / Web · ~60 phút</strong>
+            <small>Ví dụ xuyên suốt</small>
+            <strong>Chị Mai · Tiệm Bếp Mai (8 năm làm bánh ít đường)</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Đầu ra thực chiến</small>
-            <strong>Hồ sơ thương hiệu + Web + Video AI</strong>
+            <small>Mục tiêu chuẩn bị</small>
+            <strong>Cài app, chọn đúng model, nắm 4 quy tắc an toàn</strong>
           </div>
         </div>
 
-        <h2 class="eb-h2">Mở đầu: AI là trợ lý, bạn là bà chủ</h2>
+        <h2 class="eb-h2">Mở đầu &amp; Chuẩn bị: Lộ trình buổi học cùng Claude</h2>
         <p class="eb-p">
-          Bạn không cần giỏi công nghệ để dùng AI. <strong>Nếu bạn biết nhắn tin Zalo, bạn đã biết dùng AI.</strong> Khác biệt duy nhất: bạn đang nhắn tin cho một trợ lý rất giỏi nhưng <strong>chưa biết gì về bạn</strong>. Ebook này dạy bạn cách "giao việc" cho trợ lý đó, bằng những câu lệnh chép về dùng được ngay.
+          Ví dụ xuyên suốt trong toàn bộ Ebook là <strong>chị Mai, tiệm Bếp Mai, 8 năm làm bánh ít đường</strong>. Khi thực hành, bạn chỉ cần thay bằng nghề và câu chuyện thật của chính mình. Bấm vào từng chặng trên lộ trình bên dưới để đi thẳng tới chương tương ứng:
         </p>
 
-        <div class="eb-story-card">
-          <div class="eb-story-avatar">🧁</div>
-          <div>
-            <strong style="font-size:14px;color:var(--primary-dark);display:block;margin-bottom:4px">Ví dụ xuyên suốt: Câu chuyện của Chị Mai (Tiệm bánh "Bếp Mai")</strong>
-            <p style="font-size:13px;color:var(--text-muted);margin:0;line-height:1.55">
-              Chúng ta đồng hành cùng <em>chị Mai</em>, 8 năm làm bánh ít đường, chủ tiệm nhỏ <strong>"Bếp Mai"</strong> ở Đà Nẵng. Chị muốn có một trang web giới thiệu và những video ngắn để mọi người biết đến bánh của chị. Khi thực hành, bạn cứ thay câu chuyện của chị Mai bằng nghề của mình!
+        <div class="eb4-roadmap-grid">
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('prep')">
+            <span class="rm-badge">Mở đầu</span>
+            <strong>Chuẩn bị</strong>
+            <small>Cài app, chọn model, an toàn</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch1')">
+            <span class="rm-badge">Chương 1</span>
+            <strong>Hồ sơ của bạn</strong>
+            <small>10 câu hỏi, CLAUDE.md &amp; Project</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch2')">
+            <span class="rm-badge">Chương 2</span>
+            <strong>Tư duy &amp; Câu lệnh</strong>
+            <small>4 quy tắc, 4K, 4 mảnh, tìm hiểu</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch3')">
+            <span class="rm-badge">Chương 3</span>
+            <strong>Làm web &amp; Skill</strong>
+            <small>Brand Guideline, GitHub, Skill</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch4')">
+            <span class="rm-badge">Chương 4</span>
+            <strong>Edit video (EKK)</strong>
+            <small>Setup Win/Mac, phụ đề, dựng 6 ô</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch5')">
+            <span class="rm-badge">Chương 5</span>
+            <strong>.md và JSON</strong>
+            <small>Khi nào dùng loại nào</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch6')">
+            <span class="rm-badge">Chương 6</span>
+            <strong>Dùng tiết kiệm</strong>
+            <small>Hết lượt, Context 60%, /clear</small>
+          </button>
+          <button type="button" class="eb4-roadmap-card" onclick="window.EbookApp.switchChapter('ch7')">
+            <span class="rm-badge">Chương 7</span>
+            <strong>Trước khi tắt máy</strong>
+            <small>File BAN_GIAO.md &amp; Tra nhanh</small>
+          </button>
+        </div>
+
+        <h3 class="eb-h3">💻 1. Cài Claude Desktop trước buổi học</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card">
+            <span class="c-eyebrow">Bước 1 &amp; 2</span>
+            <h4>Tải đúng bản cho máy của bạn</h4>
+            <p>
+              Mở <a href="https://claude.com/download" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:800;text-decoration:underline">claude.com/download</a>. Chọn đúng máy: <strong>macOS</strong> hoặc <strong>Windows</strong> (x64 hay arm64 xem ở <em>Settings › System › About</em>).
+            </p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Bước 3 &amp; 4</span>
+            <h4>Cài đặt &amp; Đăng nhập</h4>
+            <p>
+              Mở file vừa tải để cài, sau đó mở ứng dụng Claude từ <strong>Applications</strong> (Mac) hoặc <strong>Start Menu</strong> (Windows) và đăng nhập tài khoản Claude.
             </p>
           </div>
         </div>
 
-        <h3 class="eb-h3">✨ Giải nghĩa 4 từ khoá sẽ gặp (Bấm vào từng thẻ để xem ví dụ trực quan)</h3>
-        <div class="eb-term-grid">
-          <div class="eb-term-card" onclick="this.classList.toggle('expanded')">
-            <div class="t-head">
-              <span class="t-name">1. Prompt (Câu lệnh)</span>
-              <span class="t-badge">Giao việc</span>
-            </div>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Tin nhắn bạn gửi cho AI để giao việc. Thay vì hỏi trống không, ta dùng câu lệnh 4 mảnh để AI làm đúng ý ngay từ đầu.
-            </p>
-          </div>
-          <div class="eb-term-card" onclick="this.classList.toggle('expanded')">
-            <div class="t-head">
-              <span class="t-name">2. Project (Dự án)</span>
-              <span class="t-badge">Ngăn tủ riêng</span>
-            </div>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Một "ngăn tủ" riêng trong Claude, cất sẵn Hồ sơ thương hiệu, bảng giá, logo để lần nào hỏi cũng không phải kể lại từ đầu.
-            </p>
-          </div>
-          <div class="eb-term-card" onclick="this.classList.toggle('expanded')">
-            <div class="t-head">
-              <span class="t-name">3. Artifact (Sản phẩm)</span>
-              <span class="t-badge">Khung xem trước</span>
-            </div>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Sản phẩm Claude làm ra và hiện ngay bên cạnh khung chat: trang web hoàn chỉnh, tài liệu, bảng tính có thể bấm Share lấy link.
-            </p>
-          </div>
-          <div class="eb-term-card" onclick="this.classList.toggle('expanded')">
-            <div class="t-head">
-              <span class="t-name">4. Skill (Kỹ năng)</span>
-              <span class="t-badge">Công thức nấu</span>
-            </div>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Một "công thức nấu" bạn dạy Claude một lần (VD: quy trình viết kịch bản 30s, làm phụ đề .srt), lần sau Claude tự làm đúng cách đó.
-            </p>
-          </div>
+        <div class="eb4-callout pink">
+          <strong>⚙️ Bật một lần trước khi làm web và Skill:</strong> Vào <code>Settings › Capabilities › Code execution and file creation</code> rồi gạt bật lên để Claude có thể tạo file, xuất web và đóng gói Skill.
         </div>
 
-        <h3 class="eb-h3">🗺️ Tổng quan lộ trình thực hành trong Ebook</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Việc</th>
-                <th>Bài trong Ebook</th>
-                <th>Bạn có được sau khi làm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Tư duy giao việc</strong></td>
-                <td>Mục Tư duy</td>
-                <td>4 quy tắc: AI phỏng vấn trước, nhờ phản biện, sửa bằng 4K, ghi rõ <code>(AI suy luận)</code></td>
-              </tr>
-              <tr>
-                <td><strong>Dùng Claude cơ bản</strong></td>
-                <td>Bài 1, Bài 2</td>
-                <td>Câu lệnh 4 mảnh, bảng tìm hiểu thị trường & đối thủ có nguồn</td>
-              </tr>
-              <tr>
-                <td><strong>Cho Claude hiểu bạn</strong></td>
-                <td>Bài 3, Bài 4</td>
-                <td>Hồ sơ thương hiệu (Trái tim hành trình) và Project để không phải kể lại</td>
-              </tr>
-              <tr>
-                <td><strong>Làm trang web</strong></td>
-                <td>Bài 5</td>
-                <td>Trang web một trang từ 15 câu hỏi, chia sẻ bằng link, đưa lên GitHub Pages</td>
-              </tr>
-              <tr>
-                <td><strong>Dùng lại cách làm</strong></td>
-                <td>Bài 6</td>
-                <td>Skill: dạy Claude một lần, dùng mãi ở mọi cuộc trò chuyện</td>
-              </tr>
-              <tr>
-                <td><strong>Nâng cao & Video AI</strong></td>
-                <td>Bài 7, 8, Phụ lục</td>
-                <td>File .md và JSON; lệnh giữ Claude Code không đầy; tự làm phụ đề .srt & 6 thư mục video</td>
-              </tr>
-            </tbody>
-          </table>
+        <h3 class="eb-h3">🔀 2. Chat và Code (Claude Code) khác nhau thế nào?</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Khu vực 1 · Mọi gói (Kể cả Free)</span>
+            <h4>💬 Chat</h4>
+            <p><strong>Làm gì:</strong> Trò chuyện, viết bài, làm trang web 1 trang hiện ngay bên cạnh, dùng Project.</p>
+            <p style="margin-top:6px"><strong>Đụng máy bạn không:</strong> Không, chỉ làm trong khung chat.</p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Khu vực 2 · Gói Pro trở lên</span>
+            <h4>⚡ Code (Claude Code)</h4>
+            <p><strong>Làm gì:</strong> Làm thẳng trên thư mục của bạn: chạy lệnh, cài công cụ, dựng video, sửa nhiều file, đưa web lên mạng.</p>
+            <p style="margin-top:6px"><strong>Đụng máy bạn không:</strong> Có, nên luôn phải có <em>Phạm vi được làm và không được làm</em>.</p>
+          </div>
+        </div>
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          <strong>Cách chọn nhanh:</strong> Việc chỉ cần chữ và trang web xem thử thì dùng <strong>Chat</strong>. Việc cần đụng tới file, thư mục trên máy thì dùng <strong>Code</strong>.
+        </p>
+
+        <h3 class="eb-h3">🎛️ 3. Tư duy dùng Model: Chọn model trước khi giao việc</h3>
+        <div class="eb4-model-grid">
+          <div class="eb4-model-card">
+            <span class="m-tag">Nhanh · Nhẹ</span>
+            <strong>⚡ Haiku</strong>
+            <p>Việc ngắn, đơn giản: sửa câu, tóm tắt, trả lời nhanh.</p>
+          </div>
+          <div class="eb4-model-card is-default">
+            <span class="m-tag">⭐ Mặc định hằng ngày</span>
+            <strong>⭐ Sonnet</strong>
+            <p>Viết bài, làm web, phân tích. Không biết chọn gì thì chọn Sonnet.</p>
+          </div>
+          <div class="eb4-model-card">
+            <span class="m-tag">Nghĩ sâu</span>
+            <strong>💡 Opus</strong>
+            <p>Việc khó, nhiều bước, nhiều file. Dùng khi Sonnet chưa làm tốt.</p>
+          </div>
+          <div class="eb4-model-card">
+            <span class="m-tag">Bậc cao nhất</span>
+            <strong>🎓 Fable</strong>
+            <p>Việc rất khó, kéo dài. Tùy gói tài khoản.</p>
+          </div>
+        </div>
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          Gói miễn phí có <strong>Haiku</strong> và <strong>Sonnet</strong>. Gói Pro, Max thêm <strong>Opus</strong> và nhiều lượt hơn. Model càng mạnh càng tốn lượt nhanh: <strong>bắt đầu bằng Sonnet, chỉ nâng khi cần.</strong>
+        </p>
+
+        <div class="eb4-callout">
+          <strong>🧭 Mẹo dùng Model: Giữ nguyên một model trong cả phiên làm việc</strong><br>
+          • <strong>Đổi model là đọc lại từ đầu:</strong> Mỗi model có bộ nhớ đệm riêng. Đổi giữa chừng, Claude phải xử lý lại toàn bộ cuộc trò chuyện nên chậm hơn và tốn lượt hơn.<br>
+          • <strong>Không hạ xuống model yếu hơn:</strong> Model yếu nhận lại mạch việc khó của model mạnh dễ suy luận kém, làm sai, sửa lại càng tốn lượt.<br>
+          • <strong>Quy tắc gọn:</strong> Chỉ đổi lên cao (<code>Sonnet → Opus → Fable</code>), tránh chiều ngược lại trong cùng một phiên. Việc mới thì mở cuộc trò chuyện mới rồi chọn model từ đầu.
+        </div>
+
+        <h3 class="eb-h3">🛡️ 4. Bốn điều cần nhớ trước khi dán gì vào AI</h3>
+        <div class="eb4-grid-4">
+          <div class="eb4-card">
+            <span class="c-eyebrow">An toàn 01</span>
+            <h4>🔒 Không dán</h4>
+            <p>Mật khẩu, số thẻ ngân hàng, số căn cước, mã OTP.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">An toàn 02</span>
+            <h4>👥 Thông tin khách</h4>
+            <p>Xóa hoặc che tên, số điện thoại, địa chỉ trước khi gửi.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">An toàn 03</span>
+            <h4>⚠️ Tài sản người khác</h4>
+            <p>Không lấy ảnh, nhạc, logo của người khác cho thương hiệu mình.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">An toàn 04</span>
+            <h4>✅ Cam kết với khách</h4>
+            <p>Giá, khuyến mãi, công dụng: bạn tự kiểm tra, AI chỉ soạn hộ.</p>
+          </div>
         </div>
 
         <div class="part-nav-footer" style="margin-top:24px">
-          <span style="font-size:12px;color:var(--text-muted)">Mục 1 / 12 · Mở đầu</span>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('mindset')">
-            <span>Tiếp theo: Tư duy & Công thức 4K</span>
+          <span style="font-size:12px;color:var(--text-muted)">Mục 1 / 9 · Mở đầu &amp; Chuẩn bị</span>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch1')">
+            <span>Tiếp theo: Chương 1 · Hồ sơ của bạn</span>
             <span>→</span>
           </button>
         </div>
       </article>
 
-      <!-- MODULE 2: TƯ DUY & CÔNG THỨC 4K -->
-      <article class="eb-module" id="ebMod_mindset">
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 1: HỒ SƠ CỦA BẠN (10 câu hỏi · CLAUDE.md tổng · Bộ nhớ · Project) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch1">
         <div class="eb-meta-strip">
           <div class="eb-meta-item">
-            <small>Vai trò của bạn</small>
-            <strong>Chủ giao việc & Kiểm duyệt</strong>
+            <small>Chương 1 · Trái tim hành trình</small>
+            <strong>10 câu hỏi phỏng vấn tạo Hồ sơ thương hiệu</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Công thức độc quyền</small>
-            <strong>4K (Khoanh, Kỳ vọng, Kiểm, Khóa)</strong>
+            <small>Đầu ra nhận được</small>
+            <strong>File CLAUDE.md tổng + Bản ngắn dưới 10 dòng</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Hàng rào chống bịa</small>
-            <strong>Ghi rõ (AI suy luận)</strong>
+            <small>Lưu trữ lâu dài</small>
+            <strong>Project (Ngăn tủ riêng) + Bộ nhớ (Memory)</strong>
           </div>
         </div>
 
-        <h2 class="eb-h2">Tư duy trước khi bắt đầu: Bạn là người giao việc</h2>
+        <h2 class="eb-h2">Chương 1: Hồ sơ của bạn (10 câu hỏi, CLAUDE.md &amp; Project)</h2>
         <p class="eb-p">
-          Với Claude, bạn là <strong>chủ giao việc</strong>, còn AI là <strong>nhân viên thực thi</strong>: làm nhanh, không biết mệt, nhưng <strong>không tự biết</strong> doanh nghiệp, khách hàng hay gu của bạn. Giao việc mơ hồ thì ra kết quả mơ hồ.
+          Thay vì tự nghĩ xem phải kể gì cho AI, hãy dán 1 câu lệnh để Claude hỏi từng câu, bạn trả lời như kể với bạn thân, rồi nhận cùng lúc <strong>2 bản hồ sơ</strong>:
         </p>
 
-        <div style="background:#FFF4F7;border:1.5px solid #F1C2D3;border-radius:14px;padding:14px 18px;margin-bottom:20px">
-          <strong style="color:var(--primary-dark);font-size:13.5px">🛡️ Quy tắc chung cho mọi câu lệnh:</strong>
-          <p style="font-size:13px;color:var(--text);margin-top:4px">
-            Luôn thêm câu này vào cuối lời nhờ của bạn: <code>"Phần nào bạn suy luận (không có nguồn hoặc dữ liệu thật), hãy ghi rõ là (AI suy luận)."</code> Nhờ vậy bạn phân biệt được đâu là sự thật, đâu là AI đoán.
-          </p>
+        <div class="eb4-flow-strip">
+          <span>1. Dán câu lệnh</span><span class="arrow">→</span>
+          <span>2. Claude hỏi đủ 10 câu</span><span class="arrow">→</span>
+          <span>3. Bạn trả lời tự nhiên</span><span class="arrow">→</span>
+          <span>4. Nhận 2 bản (CLAUDE.md + Bản ngắn)</span>
         </div>
 
-        <h3 class="eb-h3">1️⃣ Quy tắc 2: Để AI phỏng vấn bạn trước khi làm</h3>
-        <p class="eb-p">Đừng gõ ngay "viết giúp mình bài đăng". Hãy nói việc mình muốn, rồi bảo AI hỏi lại mình trước (tối đa 7 câu):</p>
-        ${renderPromptCard('Câu lệnh để AI phỏng vấn trước khi làm', `Mình muốn bạn giúp mình [việc cần làm]. Trước khi làm, hãy phỏng vấn mình: hỏi từng lần một câu, tối đa 7 câu, về mục tiêu, người sẽ xem, giọng điệu, điều cần tránh và ví dụ mình thích. Khi đã đủ thông tin, hãy tóm tắt lại những gì bạn hiểu và chờ mình xác nhận rồi mới bắt đầu làm.`)}
+        <div class="eb4-grid-2">
+          <div class="eb4-card">
+            <span class="c-eyebrow">Bản 1 · Đầy đủ</span>
+            <h4>📄 File CLAUDE.md tổng</h4>
+            <p>Hồ sơ chi tiết về bạn bằng Markdown. Tải vào Project (Chat) hoặc đặt ở thư mục dự án (Claude Code) để Claude đọc mỗi lần làm việc.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Bản 2 · Ngắn gọn</span>
+            <h4>🔑 Dưới 10 dòng cho Bộ nhớ</h4>
+            <p>Dán vào bộ nhớ của Claude để mọi cuộc trò chuyện (kể cả ngoài Project) đều biết ngay bạn là ai.</p>
+          </div>
+        </div>
 
-        <h3 class="eb-h3">2️⃣ Quy tắc 3: Nhờ AI chỉ ra điểm mù tư duy (Phản biện thẳng thắn)</h3>
-        <p class="eb-p">AI có xu hướng chiều và khen bạn. Muốn có phản biện thật, hãy dùng câu lệnh này sau khi có ý tưởng/kế hoạch:</p>
-        ${renderPromptCard('Câu lệnh bắt AI phản biện & chỉ ra điểm mù', `Hãy đóng vai người phản biện thẳng thắn cho ý tưởng/kế hoạch ở trên. Không khen xã giao. Cho mình: (1) 3 điều mình đang mặc định là đúng nhưng chưa kiểm chứng, (2) 3 điểm mình có thể đang không nhìn thấy, (3) lý do mạnh nhất khiến kế hoạch này thất bại, (4) một cách làm khác tốt hơn nếu có. Với mỗi ý, nói rõ vì sao.`)}
+        <h3 class="eb-h3">📝 10 câu Claude sẽ hỏi bạn (Đọc trước để nghĩ sẵn câu trả lời)</h3>
+        <div class="eb4-q10-grid">
+          <div class="eb4-q10-item"><span class="eb4-q10-num">01</span><span>Bạn tên gì, muốn khách gọi mình thế nào?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">02</span><span>Bạn làm nghề gì, được bao lâu rồi?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">03</span><span>Bạn bán sản phẩm hoặc dịch vụ gì, giá khoảng bao nhiêu?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">04</span><span>Khách hàng chính của bạn là ai?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">05</span><span>Khách hay khen bạn điều gì nhất?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">06</span><span>Bạn khác người cùng nghề ở điểm nào?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">07</span><span>Vì sao bạn bắt đầu làm nghề này?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">08</span><span>Bạn đang bán ở đâu: Facebook, TikTok, Shopee, cửa hàng?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">09</span><span>Mục tiêu 3 đến 6 tháng tới của bạn là gì?</span></div>
+          <div class="eb4-q10-item"><span class="eb4-q10-num">10</span><span>Giọng nói của bạn ra sao, điều gì bạn không bao giờ nói?</span></div>
+        </div>
 
-        <!-- INTERACTIVE MOTION GRAPHIC WIDGET: 4K SIMULATOR -->
+        <!-- INTERACTIVE INTERVIEW SIMULATOR -->
         <div class="eb-motion-widget">
           <div class="eb-widget-head">
-            <span class="eb-widget-badge">🎛️ Tương tác Motion Graphic · Công thức 4K của Nguyễn Hoà</span>
-            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Bấm vào từng chữ K để xem cách trị bệnh AI viết sai</small>
+            <span class="eb-widget-badge">🎙️ Mô Phỏng Buổi Phỏng Vấn Đảo Vai · Chị Mai &amp; Claude</span>
+            <button type="button" class="eb-copy-btn" onclick="window.EbookApp.nextInterviewTurn()">▶ Bấm xem lượt hỏi tiếp theo</button>
           </div>
-
-          <div class="k4-stepper">
-            <button type="button" class="k4-btn active" onclick="window.EbookApp.select4K(1, this)">
-              <span class="k-letter">K1</span>
-              <strong>Khoanh</strong>
-              <small style="font-size:11px;color:var(--text-muted)">Chỉ đúng chỗ sai</small>
-            </button>
-            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(2, this)">
-              <span class="k-letter">K2</span>
-              <strong>Kỳ vọng</strong>
-              <small style="font-size:11px;color:var(--text-muted)">Nêu rõ điều muốn</small>
-            </button>
-            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(3, this)">
-              <span class="k-letter">K3</span>
-              <strong>Kiểm nguyên nhân</strong>
-              <small style="font-size:11px;color:var(--text-muted)">Hỏi AI hiểu thế nào</small>
-            </button>
-            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(4, this)">
-              <span class="k-letter">K4</span>
-              <strong>Khóa quy tắc</strong>
-              <small style="font-size:11px;color:var(--text-muted)">Ghi vào Project</small>
-            </button>
-          </div>
-
-          <div id="k4DetailStage" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:14px;padding:16px 18px;transition:all 0.3s">
-            <div style="font-size:12px;font-weight:850;color:var(--primary);text-transform:uppercase;margin-bottom:4px">Bước 1 / 4 · KHOANH VÙNG LỖI SAI</div>
-            <div style="font-size:15px;font-weight:800;color:var(--primary-dark);margin-bottom:6px">Chỉ đúng chỗ sai, tuyệt đối không nói chung chung "làm lại đi"</div>
-            <p style="font-size:13.5px;color:var(--text-muted);margin:0">
-              ❌ Sai: <em>"Bài này nghe chán quá, viết lại đi."</em><br>
-              ✅ Đúng (Khoanh): <strong>"Câu mở đầu của đoạn 2 nghe quá quảng cáo và xa cách."</strong>
-            </p>
-          </div>
-        </div>
-
-        ${renderPromptCard('Câu lệnh mẫu gộp đủ 4 bước 4K', `Chỗ này chưa đúng ý mình: [dán hoặc mô tả đúng chỗ sai]. Mình muốn [kết quả mong muốn]. Bạn hiểu yêu cầu của mình thế nào nên mới viết như vậy? Sau đó hãy viết lại, rồi cho mình một quy tắc ngắn để ghi vào hướng dẫn của Project (Bài 4), để lần sau bạn không sai như thế nữa.`)}
-
-        <div style="background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:14px 16px;font-size:13px;color:var(--text-muted)">
-          <strong style="color:var(--primary-dark)">💡 Vì sao không dùng khung 4A của Netflix?</strong><br>
-          Netflix có khung góp ý 4A (<em>Aim to assist, Actionable, Appreciate, Accept or discard</em>) trong cuốn <em>No Rules Rules</em>. Khung đó viết cho <strong>người với người</strong>. Hai chữ đầu áp dụng được với AI, nhưng hai chữ sau (biết ơn, tự quyết định nhận hay bỏ) không hợp với AI nên công thức <strong>4K</strong> bỏ đi và thay bằng bước <strong>Khóa quy tắc</strong> vào Project.
-        </div>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('intro')">← Mở đầu</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('setup')">
-            <span>Tiếp theo: Cài Claude Desktop</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 3: CÀI CLAUDE DESKTOP -->
-      <article class="eb-module" id="ebMod_setup">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Cài ứng dụng Claude trên máy tính</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thời gian</small>
-            <strong>5 phút (Làm trước buổi học)</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bạn có được</small>
-            <strong>Claude Desktop đã đăng nhập sẵn sàng</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Cài Claude Desktop (Làm trước buổi học)</h2>
-        <p class="eb-p">
-          Hệ thống yêu cầu máy chạy <strong>macOS 11 trở lên</strong> hoặc <strong>Windows 10 trở lên</strong>. Làm theo 4 bước nhanh:
-        </p>
-
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px">
-          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:14px">
-            <strong style="color:var(--primary);font-size:12px">BƯỚC 1 & 2</strong>
-            <h4 style="font-size:14.5px;color:var(--primary-dark);margin:4px 0">Tải đúng bản Mac hoặc Windows</h4>
-            <p style="font-size:12.5px;color:var(--text-muted)">
-              Mở <a href="https://claude.com/download" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;text-decoration:underline">claude.com/download</a>. Chọn <strong>macOS</strong> hoặc <strong>Windows</strong> (x64 hoặc arm64, kiểm tra trong <em>Settings → System → About → System type</em>).
-            </p>
-          </div>
-          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:14px">
-            <strong style="color:var(--primary);font-size:12px">BƯỚC 3 & 4</strong>
-            <h4 style="font-size:14.5px;color:var(--primary-dark);margin:4px 0">Cài đặt & Đăng nhập</h4>
-            <p style="font-size:12.5px;color:var(--text-muted)">
-              Mở file vừa tải về để cài. Sau đó mở Claude từ thư mục <strong>Applications</strong> (Mac) hoặc <strong>Start Menu</strong> (Windows) và đăng nhập tài khoản.
-            </p>
-          </div>
-        </div>
-
-        <h3 class="eb-h3">🖥️ Ba khu vực trong ứng dụng Claude Desktop & Gói sử dụng</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Khu vực</th>
-                <th>Dùng để làm gì</th>
-                <th>Gói tài khoản</th>
-                <th>Dùng ở bài nào</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>💬 Chat</strong></td>
-                <td>Trò chuyện, làm Project, làm trang web, đóng gói Skill</td>
-                <td><span style="background:#EAF6ED;color:#2F7A48;padding:2px 8px;border-radius:99px;font-weight:800;font-size:11.5px">Mọi gói (Kể cả Free)</span></td>
-                <td>Bài 1 đến Bài 7</td>
-              </tr>
-              <tr>
-                <td><strong>⚡ Code (Claude Code)</strong></td>
-                <td>Để Claude làm việc trực tiếp trên máy tính (tạo thư mục, cắt video, phụ đề)</td>
-                <td><span style="background:#FFF0F6;color:#C82061;padding:2px 8px;border-radius:99px;font-weight:800;font-size:11.5px">Pro, Max, Team, Enterprise</span></td>
-                <td>Bài 8, Phụ lục</td>
-              </tr>
-              <tr>
-                <td><strong>🤝 Cowork</strong></td>
-                <td>Giao việc cho Claude làm với file tài liệu trên máy</td>
-                <td><span style="background:#FFF0F6;color:#C82061;padding:2px 8px;border-radius:99px;font-weight:800;font-size:11.5px">Pro, Max, Team, Enterprise</span></td>
-                <td>Ebook này chưa dùng</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('mindset')">← Tư duy & 4K</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson1')">
-            <span>Tiếp theo: Bài 1: Câu lệnh 4 mảnh</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 4: BÀI 1: CÂU LỆNH 4 MẢNH -->
-      <article class="eb-module" id="ebMod_lesson1">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Biết giao việc để Claude trả lời đúng ý</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thời gian</small>
-            <strong>3 phút thực hành</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bạn có được</small>
-            <strong>Mẫu câu lệnh 4 mảnh chép dùng ngay</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 1: Câu lệnh đầu tiên: Công thức 4 mảnh</h2>
-        <p class="eb-p">
-          AI trả lời chung chung vì ta hỏi chung chung. Một câu lệnh tốt giống lời dặn việc đầy đủ cho nhân viên mới, gồm <strong>4 mảnh nằm chung trong một tin nhắn</strong>:
-        </p>
-
-        <!-- INTERACTIVE 4-PIECE PUZZLE BUILDER -->
-        <div class="eb-motion-widget">
-          <div class="eb-widget-head">
-            <span class="eb-widget-badge">🧩 Máy Ghép Câu Lệnh 4 Mảnh Trực Quan</span>
-            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Bấm chọn mẫu nghề nghiệp hoặc tự nhập thông tin của bạn</small>
-          </div>
-
-          <div class="puzzle-presets">
-            <button type="button" class="puzzle-preset-btn active" onclick="window.EbookApp.loadPuzzlePreset('bepmai', this)">🧁 Chị Mai (Tiệm bánh ít đường)</button>
-            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('creator', this)">🎬 Content Creator / Editor</button>
-            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('marketing', this)">📈 Chuyên gia Marketing / Coach</button>
-            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('shop', this)">🛍️ Chủ Shop Thời trang</button>
-          </div>
-
-          <div class="puzzle-grid-4">
-            <div class="puzzle-piece-card">
-              <label><span>1️⃣</span> Mảnh 1: Vai trò (AI đóng vai ai?)</label>
-              <input type="text" id="pzRole" value="chuyên gia marketing cho các tiệm nhỏ" oninput="window.EbookApp.updatePuzzleOutput()">
-            </div>
-            <div class="puzzle-piece-card">
-              <label><span>2️⃣</span> Mảnh 2: Bối cảnh (Bạn là ai, bán gì, cho ai?)</label>
-              <input type="text" id="pzContext" value="tiệm bánh handmade ở Đà Nẵng, bán bánh ít đường, khách là mẹ bỉm 25 đến 40 tuổi quan tâm sức khỏe gia đình" oninput="window.EbookApp.updatePuzzleOutput()">
-            </div>
-            <div class="puzzle-piece-card">
-              <label><span>3️⃣</span> Mảnh 3: Việc cần làm (Cụ thể cần gì?)</label>
-              <input type="text" id="pzTask" value="viết 5 câu khẩu hiệu" oninput="window.EbookApp.updatePuzzleOutput()">
-            </div>
-            <div class="puzzle-piece-card">
-              <label><span>4️⃣</span> Mảnh 4: Kết quả mong muốn (Độ dài, giọng điệu?)</label>
-              <input type="text" id="pzResult" value="Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thêm 1 dòng giải thích vì sao chọn câu đó" oninput="window.EbookApp.updatePuzzleOutput()">
-            </div>
-          </div>
-
-          <div class="eb-prompt-card" style="margin:0">
-            <div class="eb-prompt-bar">
-              <span class="eb-prompt-label">✨ Câu lệnh 4 mảnh đã ghép tự động của bạn</span>
-              <button type="button" class="eb-copy-btn" onclick="window.EbookApp.copyDynamicPuzzle(this)">
-                <span>📋 Chép câu lệnh đã ghép</span>
-              </button>
-            </div>
-            <div class="eb-prompt-body" id="pzLiveOutput">Bạn là chuyên gia marketing cho các tiệm nhỏ.
-Tôi có tiệm bánh handmade ở Đà Nẵng, bán bánh ít đường, khách chủ yếu là mẹ bỉm 25 đến 40 tuổi quan tâm sức khỏe gia đình.
-Hãy viết 5 câu khẩu hiệu.
-Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thêm 1 dòng giải thích vì sao chọn câu đó.</div>
-          </div>
-        </div>
-
-        <h3 class="eb-h3">🔍 So sánh Trước và Sau khi dùng 4 mảnh</h3>
-        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin-bottom:18px">
-          <div style="background:#FFF5F5;border:1.5px solid #F5C2C7;border-radius:14px;padding:14px">
-            <strong style="color:#B42318;font-size:12px">❌ TRƯỚC (Hỏi chung chung)</strong>
-            <p style="font-family:monospace;font-size:13px;margin-top:6px;color:#7A271A">"Viết giúp tôi khẩu hiệu cho tiệm bánh."</p>
-            <small style="color:#912018;display:block;margin-top:8px">→ AI tự đoán mò, ra những câu sáo rỗng giống hàng ngàn tiệm khác.</small>
-          </div>
-          <div style="background:#EEFBF3;border:1.5px solid #A6E9C0;border-radius:14px;padding:14px">
-            <strong style="color:#1E7E48;font-size:12px">✅ SAU (Đủ 4 mảnh rõ ràng)</strong>
-            <p style="font-family:monospace;font-size:12.5px;margin-top:6px;color:#13532F">
-              "Bạn là chuyên gia marketing cho các tiệm nhỏ. Tôi có tiệm bánh handmade ở Đà Nẵng, bán bánh ít đường, khách chủ yếu là mẹ bỉm 25 đến 40 tuổi... Hãy viết 5 câu khẩu hiệu. Mỗi câu dưới 10 chữ, giọng ấm áp..."
-            </p>
-          </div>
-        </div>
-
-        <h3 class="eb-h3">💬 3 câu nói tiếp giúp kết quả tốt hơn nữa</h3>
-        <ul style="padding-left:20px;font-size:13.5px;line-height:1.75;color:var(--text)">
-          <li><strong>Khi cần chỉnh nhẹ:</strong> <code>"Chưa đúng ý. Tôi muốn [điều cụ thể]. Viết lại."</code> (Sai nhiều lần thì dùng công thức 4K).</li>
-          <li><strong>Khi ưng 1 phương án:</strong> <code>"Thích câu số 3. Viết thêm 5 câu theo hướng đó."</code></li>
-          <li><strong>Khi muốn AI hỏi trước:</strong> <code>"Trước khi làm, hãy hỏi tôi những gì bạn cần biết."</code></li>
-        </ul>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('setup')">← Cài đặt</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson2')">
-            <span>Tiếp theo: Bài 2: Tìm hiểu thị trường</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 5: BÀI 2: KHAI THÁC THÔNG TIN -->
-      <article class="eb-module" id="ebMod_lesson2">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Nhờ Claude tìm hiểu khách hàng & đối thủ</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thời gian</small>
-            <strong>4 phút thực hành</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bạn có được</small>
-            <strong>Bảng nghiên cứu có link nguồn kiểm chứng</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 2: Khai thác thông tin: Để AI đi tìm hiểu giúp bạn</h2>
-        <p class="eb-p">
-          Trước khi làm thương hiệu, cần hiểu khách hàng và đối thủ. Bật công tắc <strong>Web search</strong> trong nút <code>+</code> cạnh ô nhập, hoặc chắc ăn nhất là viết thẳng cụm từ <strong>"Tìm trên web"</strong> vào đầu câu lệnh.
-        </p>
-
-        <h3 class="eb-h3">1️⃣ Mẫu 1: Hiểu khách hàng mục tiêu</h3>
-        ${renderPromptCard('Mẫu 1: Tìm hiểu nỗi lo & hành vi khách hàng', `Tìm trên web và cho tôi biết: khách hàng [mô tả khách, ví dụ: mẹ bỉm 25 đến 40 tuổi ở Đà Nẵng] khi mua [sản phẩm] thường:\n1. Lo lắng điều gì nhất?\n2. Hay hỏi những câu gì?\n3. Tìm mua ở đâu (Facebook, TikTok, Shopee...)?\nTrình bày thành bảng ngắn, ghi nguồn cho từng ý.`)}
-
-        <h3 class="eb-h3">2️⃣ Mẫu 2: Soi đối thủ & Tìm khoảng trống thị trường</h3>
-        ${renderPromptCard('Mẫu 2: Phân tích 5 đối thủ & gợi ý 3 khoảng trống', `Tìm trên web 5 thương hiệu [ngành của bạn] tại [khu vực] đang làm tốt trên mạng xã hội.\nVới mỗi thương hiệu cho biết: họ nói mình khác biệt ở điểm nào, giọng văn ra sao, điểm mạnh và điểm yếu.\nCuối cùng gợi ý 3 khoảng trống mà thương hiệu nhỏ như tôi có thể chiếm.`)}
-
-        <h3 class="eb-h3">3️⃣ Mẫu 3: Bắt xu hướng TikTok & Facebook ngân sách thấp</h3>
-        ${renderPromptCard('Mẫu 3: Bắt 5 xu hướng nội dung kèm ý tưởng video', `Tìm trên web các xu hướng nội dung [ngành của bạn] gần đây trên TikTok và Facebook.\nChọn 5 xu hướng phù hợp với tiệm nhỏ, ngân sách thấp. Mỗi xu hướng cho 1 ý tưởng video cụ thể.`)}
-
-        <div style="background:#FFF8E6;border:1.5px solid #F3C969;border-radius:14px;padding:15px 18px;margin-top:16px">
-          <strong style="color:#784F08;font-size:13.5px">⚠️ Quy tắc vàng: AI có thể sai!</strong>
-          <p style="font-size:13px;color:#6E480B;margin-top:4px">
-            Con số, giá cả, tên người, luật lệ phải mở link nguồn ra kiểm tra trước khi đăng. Câu kiểm tra nên thuộc lòng:<br>
-            <code style="background:#fff;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:6px;font-weight:800">"Ý nào trong câu trả lời trên bạn chưa chắc chắn? Đánh dấu giúp tôi."</code>
-          </p>
-        </div>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson1')">← Bài 1: 4 mảnh</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson3')">
-            <span>Tiếp theo: Bài 3: Để AI phỏng vấn bạn ❤️</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 6: BÀI 3: ĐỂ AI PHỎNG VẤN BẠN (TRÁI TIM) -->
-      <article class="eb-module" id="ebMod_lesson3">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Vị trí</small>
-            <strong>❤️ Trái tim của cả hành trình</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thời gian</small>
-            <strong>12 phút đối thoại</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bạn có được</small>
-            <strong>Hồ sơ thương hiệu dùng cho mọi bài sau</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 3: Để AI phỏng vấn bạn (Trái tim hành trình)</h2>
-        <p class="eb-p">
-          Thay vì tự nghĩ xem nên kể gì cho AI, bạn đảo vai: <strong>để AI hỏi từng câu, bạn chỉ việc trả lời</strong>. Giống như đi khám bệnh: bác sĩ hỏi từng câu, cuối buổi gom tất cả thành <strong>Hồ sơ thương hiệu</strong>.
-        </p>
-
-        <!-- INTERACTIVE AI INTERVIEW SIMULATOR -->
-        <div class="eb-motion-widget">
-          <div class="eb-widget-head">
-            <span class="eb-widget-badge">🎙️ Mô Phỏng Buổi Phỏng Vấn Đảo Vai · Chị Mai & Claude</span>
-            <button type="button" class="eb-copy-btn" onclick="window.EbookApp.stepInterviewSim()">
-              <span>▶ Bấm xem lượt hỏi tiếp theo</span>
-            </button>
-          </div>
-
           <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:14px;align-items:stretch">
             <div id="interviewChatStage" style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px;font-size:13px">
               <div style="margin-bottom:10px;padding:9px 12px;background:var(--bg-alt);border-radius:10px">
-                <strong style="color:var(--primary)">🤖 Claude hỏi (Câu 1/12):</strong><br>
-                Chị bán sản phẩm gì, cho ai và điều gì khiến chị bắt đầu nghề này?
+                <strong style="color:var(--primary)">🤖 Claude hỏi (Câu 1/10):</strong><br>
+                Bạn tên gì, muốn khách gọi mình thế nào?
               </div>
               <div style="margin-bottom:10px;padding:9px 12px;background:#EEFBF3;border-radius:10px">
                 <strong style="color:#1E7E48">👩🏻‍🍳 Chị Mai trả lời:</strong><br>
-                Mình làm bánh ít đường 8 năm nay ở Đà Nẵng, bán cho các mẹ có con nhỏ sợ con ăn ngọt quá.
+                Mình tên Mai, chủ tiệm Bếp Mai, làm bánh ít đường 8 năm nay ở Đà Nẵng. Mình muốn xưng "Mai" và gọi khách là "chị/mẹ".
               </div>
               <div id="interviewNextTurn" style="padding:9px 12px;background:var(--bg-alt);border-radius:10px">
-                <strong style="color:var(--primary)">🤖 Claude hỏi (Câu 2/12):</strong><br>
-                Khách quen hay khen tiệm Bếp Mai ở điều gì nhất?
+                <strong style="color:var(--primary)">🤖 Claude hỏi (Câu 2/10):</strong><br>
+                Bạn làm nghề gì, được bao lâu rồi?
               </div>
             </div>
-
             <div style="background:linear-gradient(135deg,#58112B,#8C1642);color:#fff;border-radius:14px;padding:15px">
-              <span style="font-size:10.5px;font-weight:850;color:#FFDE59;text-transform:uppercase">📄 ĐẦU RA TỰ ĐỘNG</span>
+              <span style="font-size:10.5px;font-weight:850;color:#FFDE59;text-transform:uppercase">📄 ĐẦU RA TỰ ĐỘNG (CLAUDE.md)</span>
               <h4 style="font-size:15px;margin:4px 0 10px;color:#fff">Hồ sơ thương hiệu: Bếp Mai</h4>
-              <ul style="list-style:none;font-size:12px;line-height:1.65;color:#FCE4EC">
+              <ul style="list-style:none;font-size:12px;line-height:1.65;color:#FCE4EC;padding:0;margin:0">
                 <li>✦ <strong>Chuyên môn:</strong> 8 năm làm bánh handmade ít đường</li>
                 <li>✦ <strong>Khách hàng:</strong> Mẹ bỉm 25 đến 40 tuổi, lo sức khỏe gia đình</li>
                 <li>✦ <strong>Khác biệt:</strong> Vị ngọt thanh tự nhiên, giao tận nhà</li>
@@ -1253,563 +1026,572 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
           </div>
         </div>
 
-        <h3 class="eb-h3">📋 Câu lệnh phỏng vấn 12 câu (Chép nguyên gửi cho Claude)</h3>
-        ${renderPromptCard('Câu lệnh phỏng vấn xây Hồ sơ thương hiệu cá nhân', `Bạn là chuyên gia xây dựng thương hiệu cá nhân.\nHãy phỏng vấn tôi để làm Hồ sơ thương hiệu cá nhân.\nQuy tắc:\n- Mỗi lần chỉ hỏi 1 câu, chờ tôi trả lời rồi mới hỏi tiếp.\n- Dùng từ ngữ đơn giản, có ví dụ gợi ý để tôi dễ trả lời.\n- Tối đa 12 câu, đi qua: chuyên môn và kinh nghiệm, câu chuyện nghề đáng nhớ, thành quả có thật, giá trị tôi theo đuổi, người tôi giúp được và vấn đề của họ, điều tôi khác người cùng nghề.\n- Câu nào tôi trả lời chung chung, hỏi thêm 1 câu để lấy ví dụ cụ thể.\nKhi xong, tổng hợp thành Hồ sơ thương hiệu cá nhân gồm: tôi là ai, chuyên môn, câu chuyện, thành quả, người tôi giúp, điều khác biệt, giọng nói, màu sắc gợi ý, những điều không bao giờ nói.\nKhông thêm thành tích hay con số tôi chưa nói.\nBắt đầu với câu hỏi đầu tiên.`)}
+        <h3 class="eb-h3">📋 Câu lệnh phỏng vấn 10 câu (Chép cả khung, dán vào Claude Desktop · Chat)</h3>
+        ${renderPromptCard('Chương 1 · Phỏng vấn 10 câu tạo File CLAUDE.md tổng & Bản ngắn bộ nhớ', `Bạn là trợ lý xây dựng hồ sơ cá nhân và thương hiệu cho mình. Hãy phỏng vấn mình đúng 10 câu dưới đây. Mỗi lần chỉ hỏi 1 câu, chờ mình trả lời rồi mới hỏi tiếp. Câu nào mình trả lời chung chung, hỏi thêm 1 câu để lấy ví dụ cụ thể.
+
+1. Bạn tên gì, muốn khách gọi mình thế nào?
+2. Bạn làm nghề gì, được bao lâu rồi?
+3. Bạn bán sản phẩm hoặc dịch vụ gì, giá khoảng bao nhiêu?
+4. Khách hàng chính của bạn là ai?
+5. Khách hay khen bạn điều gì nhất?
+6. Bạn khác người cùng nghề ở điểm nào?
+7. Vì sao bạn bắt đầu làm nghề này?
+8. Bạn đang bán ở đâu: Facebook, TikTok, Shopee, cửa hàng?
+9. Mục tiêu 3 đến 6 tháng tới của bạn là gì?
+10. Giọng nói của bạn ra sao, điều gì bạn không bao giờ nói?
+
+Hỏi xong 10 câu, làm 2 thứ:
+A. File CLAUDE.md tổng: gom tất cả câu trả lời thành hồ sơ bằng Markdown, mỗi phần có tiêu đề, để mình tải về.
+B. Một bản ngắn dưới 10 dòng để mình dán vào bộ nhớ của Claude.
+Không thêm thành tích hay con số mình chưa nói. Chỗ nào bạn suy luận, ghi rõ (AI suy luận).
+Bắt đầu với câu hỏi số 1.`)}
+
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          Chép một lần là đủ vì 10 câu hỏi đã nằm sẵn bên trong. Xong hồ sơ, hãy đọc lại và sửa những chỗ chưa giống mình trước khi lưu.
+        </p>
+
+        <h3 class="eb-h3">💾 Bước 3: Lưu ở đâu để Claude luôn nhớ?</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Hồ sơ đầy đủ</span>
+            <h4>📖 File CLAUDE.md tổng</h4>
+            <p><strong>Trong Chat:</strong> Tải lên phần tài liệu của Project (bước tiếp theo). Claude đọc mỗi khi bạn chat trong Project đó.</p>
+            <p style="margin-top:6px"><strong>Trong Claude Code:</strong> Đặt ở thư mục dự án. Claude Code tự đọc file này mỗi khi mở dự án.</p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Ấn tượng chung</span>
+            <h4>🔑 Bản ngắn cho Bộ nhớ (Memory)</h4>
+            <p><strong>Cách 1:</strong> Vào <code>Settings › Your Claude › Manage</code> (cạnh <em>Your memory</em>), dán vào ô dặn Claude cần nhớ.</p>
+            <p style="margin-top:6px"><strong>Cách 2:</strong> Gõ trong chat: <code>"Hãy ghi nhớ: [dán bản ngắn]"</code>. Bộ nhớ dùng cho mọi cuộc trò chuyện, kể cả ngoài Project.</p>
+          </div>
+        </div>
+
+        <h3 class="eb-h3">🗂️ Bước 4 &amp; 5: Tạo Project (Kể một lần, dùng mãi · 5 chỗ cần bấm)</h3>
+        <div class="eb4-callout pink">
+          <strong>5 bước tạo ngăn tủ riêng cho thương hiệu:</strong><br>
+          1. Vào <a href="https://claude.ai/projects" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:800;text-decoration:underline">claude.ai/projects</a>, bấm <strong>+ New Project</strong>.<br>
+          2. Đặt tên, ví dụ: <strong>"Thương hiệu Bếp Mai"</strong>.<br>
+          3. Bấm <strong>Set project instructions</strong>, dán Lời dặn mẫu bên dưới, bấm <strong>Save</strong>.<br>
+          4. Bấm nút <strong>+</strong> ở khu tài liệu (Knowledge), tải <strong>file CLAUDE.md tổng</strong> (và sau này thêm Brand Guideline .md từ Chương 3, bảng giá, logo).<br>
+          5. Từ giờ mọi việc bài đăng, trang web, tin trả lời khách đều chat bên trong Project này!
+        </div>
+
+        ${renderPromptCard('Chương 1 · Bước 5 · Lời dặn mẫu dán vào ô Project instructions (sửa phần trong [ ])', `Bạn là trợ lý thương hiệu của [tên thương hiệu].
+• Luôn đọc Hồ sơ thương hiệu trước khi làm bất cứ việc gì.
+• Viết bằng tiếng Việt, giọng [ấm áp, gần gũi], xưng "[Mai]", gọi khách là "[chị/mẹ]".
+• Không bịa giá, khuyến mãi, số liệu. Thiếu thông tin thì hỏi tôi.
+• Phần nào bạn suy luận (không có nguồn hoặc dữ liệu thật), ghi rõ là (AI suy luận).
+• Trả lời ngắn gọn, dùng từ dễ hiểu, không dùng thuật ngữ tiếng Anh nếu không cần.
+• Mỗi khi đưa bản nháp, kết thúc bằng 1 câu hỏi xem tôi muốn sửa gì.`)}
 
         <h3 class="eb-h3">📲 Mở rộng: Phỏng vấn khách hàng thật qua Zalo</h3>
-        <p class="eb-p">Hồ sơ trên mới là góc nhìn của bạn. Hãy nhờ AI soạn 7 câu hỏi ngắn gửi khách quen qua Zalo (thu 5 đến 10 câu trả lời, xóa tên/SĐT rồi dán lại cho Claude tìm câu khẩu hiệu đắt giá):</p>
-        ${renderPromptCard('Câu lệnh soạn 7 câu hỏi phỏng vấn khách quen qua Zalo', `Soạn 7 câu hỏi ngắn để tôi hỏi khách quen qua Zalo, nhằm hiểu: vì sao họ chọn [tiệm của tôi], họ thích gì, chưa hài lòng gì.\nCâu hỏi thân mật, không dẫn dắt, trả lời được trong 2 phút.`)}
+        <p class="eb-p">Bổ sung thêm góc nhìn thật từ khách quen (xóa tên/SĐT trước khi gửi lại cho Claude tìm câu khẩu hiệu đắt giá):</p>
+        ${renderPromptCard('Câu lệnh soạn 7 câu hỏi phỏng vấn khách quen qua Zalo', `Soạn 7 câu hỏi ngắn để tôi hỏi khách quen qua Zalo, nhằm hiểu: vì sao họ chọn [tiệm của tôi], họ thích gì, chưa hài lòng gì.
+Câu hỏi thân mật, không dẫn dắt, trả lời được trong 2 phút.`)}
 
         <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson2')">← Bài 2: Tìm hiểu</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson4')">
-            <span>Tiếp theo: Bài 4: Khảo sát & Brand Guideline</span>
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('prep')">← Mở đầu &amp; Chuẩn bị</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch2')">
+            <span>Tiếp theo: Chương 2 · Tư duy &amp; Câu lệnh</span>
             <span>→</span>
           </button>
         </div>
       </article>
 
-      <!-- MODULE: BÀI 4: KHẢO SÁT 15 CÂU & BRAND GUIDELINE -->
-      <article class="eb-module" id="ebMod_lesson4">
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 2: TƯ DUY & CÂU LỆNH (4 quy tắc · 4K · 4 mảnh · Câu nói tiếp · Tìm hiểu) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch2">
         <div class="eb-meta-strip">
           <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Định hình Brand DNA & Nhận diện thị giác</strong>
+            <small>Tư duy nền tảng</small>
+            <strong>Bạn là chủ giao việc · AI là nhân viên thực thi</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Thời gian thực hiện</small>
-            <strong>15 phút khảo sát trực quan</strong>
+            <small>Công thức độc quyền</small>
+            <strong>4 Quy tắc · Công thức 4K · Câu lệnh 4 mảnh</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Sản phẩm thu được</small>
-            <strong>Brand Guideline PDF 24 slide & File .md nạp Claude</strong>
+            <small>Nghiên cứu có nguồn</small>
+            <strong>3 câu lệnh tìm hiểu khách hàng, đối thủ, xu hướng</strong>
           </div>
         </div>
 
-        <h2 class="eb-h2">Bài 4: Khảo sát 15 câu: Xuất Brand Guideline 24 slide & File .md</h2>
+        <h2 class="eb-h2">Chương 2: Tư duy và Câu lệnh giao việc cho AI</h2>
         <p class="eb-p">
-          Sau khi có Hồ sơ thương hiệu ở Bài 3, bạn bước vào bài thực hành định hình thị giác quan trọng: <strong>Khảo sát định vị 15 câu [Bản Học Viên]</strong> để số hóa toàn bộ DNA, mã màu HEX, typography và xuất trọn bộ <strong>Brand Guideline</strong>.
+          AI làm nhanh, không biết mệt, nhưng không tự biết doanh nghiệp, khách hàng hay gu của bạn. Phải dạy cho AI hiểu, không phải giao 1 lần là ra kết quả chuẩn ngay.
         </p>
 
-        <!-- STUDENT SURVEY LAUNCHER HERO CARD -->
+        <div class="eb4-grid-4">
+          <div class="eb4-card">
+            <span class="c-eyebrow">Quy tắc 1</span>
+            <h4>Dạy AI hiểu</h4>
+            <p>Kể về bạn và thương hiệu một lần, dùng nhiều lần (Chương 1).</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Quy tắc 2</span>
+            <h4>AI phỏng vấn trước</h4>
+            <p>Đừng giao việc ngay; để AI hỏi lại cho đủ thông tin.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Quy tắc 3</span>
+            <h4>Chỉ ra điểm mù</h4>
+            <p>Bắt AI phản biện ý tưởng, không chỉ khen và làm theo.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Quy tắc 4</span>
+            <h4>Sửa bằng 4K</h4>
+            <p>Góp ý 4 bước để AI sửa đúng và lần sau không sai lại.</p>
+          </div>
+        </div>
+
+        <div class="eb4-callout pink">
+          <strong>🛡️ Câu thần chú thêm vào cuối mọi câu lệnh:</strong> <code>"Phần nào bạn suy luận, hãy ghi rõ là (AI suy luận)."</code>
+        </div>
+
+        <h3 class="eb-h3">1️⃣ Quy tắc 2: Để AI hỏi bạn trước khi làm</h3>
+        <p class="eb-p">Gõ ngay "viết giúp mình bài đăng" thì kết quả chung chung. Nói việc mình muốn, rồi bảo AI hỏi lại (tối đa 7 câu):</p>
+        ${renderPromptCard('Quy tắc 2 · Claude Desktop · Chat (Để AI phỏng vấn trước khi làm)', `Mình muốn bạn giúp mình [việc cần làm]. Trước khi làm, hãy phỏng vấn mình: hỏi từng lần một câu, tối đa 7 câu, về mục tiêu, người sẽ xem, giọng điệu, điều cần tránh và ví dụ mình thích. Khi đã đủ thông tin, hãy tóm tắt lại những gì bạn hiểu và chờ mình xác nhận rồi mới bắt đầu làm.`)}
+
+        <h3 class="eb-h3">2️⃣ Quy tắc 3: Nhờ AI chỉ ra điểm mù tư duy</h3>
+        <p class="eb-p">AI hay nghe theo và khen ý bạn. Muốn có phản biện thật, dùng sau khi bạn có ý tưởng hoặc kế hoạch:</p>
+        ${renderPromptCard('Quy tắc 3 · Claude Desktop · Chat (Phản biện thẳng thắn chỉ ra điểm mù)', `Hãy đóng vai người phản biện thẳng thắn cho ý tưởng/kế hoạch ở trên. Không khen xã giao. Cho mình: (1) 3 điều mình đang mặc định là đúng nhưng chưa kiểm chứng, (2) 3 điểm mình có thể đang không nhìn thấy, (3) lý do mạnh nhất khiến kế hoạch này thất bại, (4) một cách làm khác tốt hơn nếu có. Với mỗi ý, nói rõ vì sao.`)}
+
+        <h3 class="eb-h3">3️⃣ Quy tắc 4: AI làm sai? Sửa bằng Công thức 4K của Nguyễn Hoà</h3>
+        <div class="eb-motion-widget">
+          <div class="eb-widget-head">
+            <span class="eb-widget-badge">🎛️ Tương tác · Công thức 4K (Khoanh · Kỳ vọng · Kiểm nguyên nhân · Khóa quy tắc)</span>
+            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Bấm vào từng chữ K để xem ví dụ thực tế</small>
+          </div>
+          <div class="k4-stepper">
+            <button type="button" class="k4-btn active" onclick="window.EbookApp.select4K(1, this)">
+              <span class="k-letter">K1</span><strong>Khoanh</strong><small style="font-size:11px;color:var(--text-muted)">Chỉ đúng chỗ sai</small>
+            </button>
+            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(2, this)">
+              <span class="k-letter">K2</span><strong>Kỳ vọng</strong><small style="font-size:11px;color:var(--text-muted)">Nêu rõ điều muốn</small>
+            </button>
+            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(3, this)">
+              <span class="k-letter">K3</span><strong>Kiểm nguyên nhân</strong><small style="font-size:11px;color:var(--text-muted)">Hỏi AI hiểu thế nào</small>
+            </button>
+            <button type="button" class="k4-btn" onclick="window.EbookApp.select4K(4, this)">
+              <span class="k-letter">K4</span><strong>Khóa quy tắc</strong><small style="font-size:11px;color:var(--text-muted)">Ghi vào Project</small>
+            </button>
+          </div>
+          <div id="k4DetailStage" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:14px;padding:16px 18px">
+            <div style="font-size:12px;font-weight:850;color:var(--primary);text-transform:uppercase;margin-bottom:4px">Bước 1 / 4 · KHOANH VÙNG LỖI SAI</div>
+            <div style="font-size:15px;font-weight:800;color:var(--primary-dark);margin-bottom:6px">Chỉ đúng chỗ sai, tuyệt đối không nói chung chung "làm lại đi"</div>
+            <p style="font-size:13.5px;color:var(--text-muted);margin:0">
+              ❌ Sai: <em>"Bài này nghe chán quá, viết lại đi."</em><br>
+              ✅ Đúng (Khoanh): <strong>"Câu mở đầu của đoạn 2 nghe quá quảng cáo và xa cách."</strong>
+            </p>
+          </div>
+        </div>
+
+        ${renderPromptCard('Quy tắc 4 · Câu lệnh 4K gộp đủ 4 bước (Claude Desktop · Chat)', `Chỗ này chưa đúng ý mình: [dán hoặc mô tả đúng chỗ sai]. Mình muốn [kết quả mong muốn]. Bạn hiểu yêu cầu của mình thế nào nên mới viết như vậy? Sau đó hãy viết lại, rồi cho mình một quy tắc ngắn để ghi vào hướng dẫn của Project (Chương 1), để lần sau bạn không sai như thế nữa.`)}
+
+        <h3 class="eb-h3">🧩 4. Câu lệnh đầu tiên: Công thức 4 mảnh</h3>
+        <div class="eb-motion-widget">
+          <div class="eb-widget-head">
+            <span class="eb-widget-badge">🧩 Máy Ghép Câu Lệnh 4 Mảnh Trực Quan</span>
+            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Chọn mẫu nghề nghiệp hoặc tự nhập thông tin của bạn</small>
+          </div>
+          <div class="puzzle-presets">
+            <button type="button" class="puzzle-preset-btn active" onclick="window.EbookApp.loadPuzzlePreset('bepmai', this)">🧁 Chị Mai (Tiệm bánh ít đường)</button>
+            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('creator', this)">🎬 Content Creator / Editor</button>
+            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('marketing', this)">📈 Chuyên gia Marketing / Coach</button>
+            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.loadPuzzlePreset('shop', this)">🛍️ Chủ Shop Thời trang</button>
+          </div>
+          <div class="puzzle-grid-4">
+            <div class="puzzle-piece-card">
+              <label><span>1️⃣</span> Mảnh 1: Vai trò (AI đóng vai ai?)</label>
+              <input type="text" id="pzRole" value="chuyên gia marketing cho các tiệm nhỏ" oninput="window.EbookApp.updatePuzzleOutput()">
+            </div>
+            <div class="puzzle-piece-card">
+              <label><span>2️⃣</span> Mảnh 2: Bối cảnh (Mình là ai, bán gì, cho ai?)</label>
+              <input type="text" id="pzContext" value="tiệm bánh handmade ở Đà Nẵng, bán bánh ít đường, khách là mẹ bỉm 25 đến 40 tuổi quan tâm sức khỏe gia đình" oninput="window.EbookApp.updatePuzzleOutput()">
+            </div>
+            <div class="puzzle-piece-card">
+              <label><span>3️⃣</span> Mảnh 3: Việc cần làm (Cụ thể cần gì?)</label>
+              <input type="text" id="pzTask" value="viết 5 câu khẩu hiệu" oninput="window.EbookApp.updatePuzzleOutput()">
+            </div>
+            <div class="puzzle-piece-card">
+              <label><span>4️⃣</span> Mảnh 4: Kết quả (Dài bao nhiêu, giọng ra sao?)</label>
+              <input type="text" id="pzResult" value="Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thêm 1 dòng giải thích vì sao chọn câu đó" oninput="window.EbookApp.updatePuzzleOutput()">
+            </div>
+          </div>
+          <div class="eb-prompt-card" style="margin:0">
+            <div class="eb-prompt-bar">
+              <span class="eb-prompt-label">✨ Câu lệnh 4 mảnh đã ghép tự động của bạn</span>
+              <button type="button" class="eb-copy-btn" onclick="window.EbookApp.copyDynamicPuzzle(this)"><span>📋 Chép câu lệnh đã ghép</span></button>
+            </div>
+            <div class="eb-prompt-body" id="pzLiveOutput">Bạn là chuyên gia marketing cho các tiệm nhỏ.
+Tôi có tiệm bánh handmade ở Đà Nẵng, bán bánh ít đường, khách chủ yếu là mẹ bỉm 25 đến 40 tuổi quan tâm sức khỏe gia đình.
+Hãy viết 5 câu khẩu hiệu.
+Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thêm 1 dòng giải thích vì sao chọn câu đó.</div>
+          </div>
+        </div>
+
+        ${renderPromptCard('Khuôn mẫu 4 mảnh để chép nhanh', `Bạn là [vai trò].
+Tôi là [bạn làm nghề gì, bán gì, ở đâu], khách hàng của tôi là [ai].
+Hãy [việc cần làm].
+Kết quả: [dài bao nhiêu, trình bày thế nào, giọng văn ra sao].`)}
+
+        <h3 class="eb-h3">💬 5. Những câu nói tiếp nên thuộc</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Khi kết quả chưa ưng</span>
+            <p>• <code>"Chưa đúng ý. Tôi muốn [điều cụ thể]. Viết lại."</code></p>
+            <p style="margin-top:6px">• <code>"Thích câu số 3. Viết thêm 5 câu theo hướng đó."</code></p>
+            <p style="margin-top:6px">• <code>"Trước khi làm, hãy hỏi tôi những gì bạn cần biết."</code></p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Khi chưa chắc chắn</span>
+            <p>• <code>"Tôi chưa biết, gợi ý cho tôi 3 lựa chọn."</code></p>
+            <p style="margin-top:6px">• <code>"Ý nào trong câu trả lời trên bạn chưa chắc chắn? Đánh dấu giúp tôi."</code></p>
+            <p style="margin-top:6px">• <code>"Phần nào bạn suy luận, hãy ghi rõ là (AI suy luận)."</code></p>
+          </div>
+        </div>
+
+        <h3 class="eb-h3">🌐 6. Để AI đi tìm hiểu giúp bạn (3 câu lệnh mẫu)</h3>
+        <div class="eb4-flow-strip">
+          <span>Bạn viết thêm "tìm trên web"</span><span class="arrow">→</span>
+          <span>Claude đọc nhiều trang</span><span class="arrow">→</span>
+          <span>Bảng có link nguồn</span><span class="arrow">→</span>
+          <span>Bạn mở link kiểm tra</span>
+        </div>
+        <div class="eb4-callout">
+          <strong>⚠️ Quy tắc vàng:</strong> AI có thể sai. Con số, giá cả, tên người, luật lệ phải mở link nguồn kiểm tra. Không đưa được nguồn thì coi là gợi ý, không phải sự thật.
+        </div>
+
+        ${renderPromptCard('Tìm hiểu 1 · Hiểu khách hàng mục tiêu', `Tìm trên web và cho tôi biết: khách hàng [mô tả khách, ví dụ: mẹ bỉm 25 đến 40 tuổi ở Đà Nẵng] khi mua [sản phẩm] thường:
+1. Lo lắng điều gì nhất?
+2. Hay hỏi những câu gì?
+3. Tìm mua ở đâu (Facebook, TikTok, Shopee...)?
+Trình bày thành bảng ngắn, ghi nguồn cho từng ý.`)}
+
+        ${renderPromptCard('Tìm hiểu 2 · Soi đối thủ & Tìm khoảng trống thị trường', `Tìm trên web 5 thương hiệu [ngành của bạn] tại [khu vực] đang làm tốt trên mạng xã hội.
+Với mỗi thương hiệu cho biết: họ nói mình khác biệt ở điểm nào, giọng văn ra sao, điểm mạnh và điểm yếu.
+Cuối cùng gợi ý 3 khoảng trống mà thương hiệu nhỏ như tôi có thể chiếm.`)}
+
+        ${renderPromptCard('Tìm hiểu 3 · Bắt xu hướng TikTok & Facebook ngân sách thấp', `Tìm trên web các xu hướng nội dung [ngành của bạn] gần đây trên TikTok và Facebook.
+Chọn 5 xu hướng phù hợp với tiệm nhỏ, ngân sách thấp. Mỗi xu hướng cho 1 ý tưởng video cụ thể.`)}
+
+        <div class="part-nav-footer" style="margin-top:24px">
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch1')">← Chương 1: Hồ sơ</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch3')">
+            <span>Tiếp theo: Chương 3 · Làm web &amp; Skill</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 3: LÀM WEB & SKILL (Brand Guideline · Mô hình · GitHub · frontend-design · Quy tắc · Go Live · Đóng gói & Huấn luyện Skill) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch3">
+        <div class="eb-meta-strip">
+          <div class="eb-meta-item">
+            <small>Bước 1 &amp; 2</small>
+            <strong>15 câu Brand Discovery → Brand Guideline PDF &amp; .md</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Bước 3, 4 &amp; 5</small>
+            <strong>Chọn mô hình · GitHub · Skill frontend-design · Ảnh giá</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Hoàn thiện &amp; Nhân bản</small>
+            <strong>7 Quy tắc web · GitHub Pages · Huấn luyện Skill</strong>
+          </div>
+        </div>
+
+        <h2 class="eb-h2">Chương 3: Làm web chuẩn thương hiệu &amp; Đóng gói Skill</h2>
+
+        <h3 class="eb-h3">🎨 Bước 1 &amp; 2: Từ 15 câu hỏi đến Brand Guideline (.md &amp; PDF)</h3>
+        <div class="eb4-flow-strip">
+          <span>1. Trả lời 15 câu (chọn hình)</span><span class="arrow">→</span>
+          <span>2. Xuất PDF &amp; File .md (4 layout)</span><span class="arrow">→</span>
+          <span>3. Nạp .md vào Project &amp; Giao việc</span>
+        </div>
+
         <div class="eb-survey-hero-card">
           <div class="eb-survey-left">
             <div class="eb-survey-icon">🎓</div>
             <div>
               <div class="eb-survey-badge-wrap">
-                <span class="eb-survey-badge">DÀNH CHO HỌC VIÊN · KHẢO SÁT ĐỊNH VỊ 15 CÂU</span>
+                <span class="eb-survey-badge">CÔNG CỤ CHÍNH THỨC · KHẢO SÁT ĐỊNH VỊ 15 CÂU</span>
                 <span class="eb-survey-pill">BẢN HỌC VIÊN</span>
               </div>
-              <h3 class="eb-survey-title">Khai quật Brand DNA & nhận tệp Brand Guideline PDF 24 slide trước buổi học</h3>
+              <h3 class="eb-survey-title">Mở file NGAO Brand Discovery: Trả lời 15 câu &amp; Tải Markdown .md ngay</h3>
               <p class="eb-survey-sub">
-                Bản khảo sát tương tác dành riêng cho học viên lớp Personal Branding Mastery. Chọn hình ảnh trực quan, nhận diện phong cách thiết kế và xuất file chuẩn xác cho Claude.
+                Nhìn hình chọn đáp án trực quan, chọn 1 trong 4 layout khóa sẵn, xuất PDF 24 slide để xem và Tải Markdown (.md) cho Claude đọc chuẩn 100%.
               </p>
             </div>
           </div>
-          <a href="brand-discovery.html" target="_blank" rel="noopener" class="eb-survey-cta-btn">
-            <span>Bắt đầu khảo sát 15 câu</span>
+          <a href="brand-discovery.html" target="_blank" rel="noopener noreferrer" class="eb-survey-cta-btn">
+            <span>Mở khảo sát 15 câu</span>
             <span class="cta-arrow">→</span>
           </a>
         </div>
 
-        <!-- 4 LOCKED PRESET LAYOUT SELECTOR -->
         <div class="brand-presets-box">
           <div class="brand-presets-header">
-            <span class="brand-presets-title">🎨 4 Bộ Preset Layout Đã Khóa Sẵn Chuẩn Thiết Kế (Bấm để khám phá)</span>
+            <span class="brand-presets-title">🎨 4 Bộ Preset Layout Khóa Sẵn Trong Khảo Sát 15 Câu (Bấm để xem)</span>
             <small style="color:var(--text-muted);font-size:12px;font-weight:700">Đổi Preset không làm mất câu trả lời khảo sát</small>
           </div>
-
           <div class="brand-preset-cards">
             <button type="button" class="preset-card-btn active" id="pCard_B" onclick="window.EbookApp.selectBrandPreset('B', this)">
-              <span class="preset-code-pill">PRESET B</span>
-              <strong class="preset-name">Corporate Clean</strong>
-              <span class="preset-desc">Nền sáng, tối giản, thanh lịch, chuẩn B2B / Cố vấn doanh nghiệp.</span>
+              <span class="preset-code-pill">PRESET B</span><strong class="preset-name">Corporate Clean</strong>
+              <span class="preset-desc">Nền sáng, tối giản, thanh lịch, chuẩn B2B / Cố vấn.</span>
             </button>
             <button type="button" class="preset-card-btn" id="pCard_C" onclick="window.EbookApp.selectBrandPreset('C', this)">
-              <span class="preset-code-pill">PRESET C</span>
-              <strong class="preset-name">Editorial Split</strong>
-              <span class="preset-desc">Chia đôi 50/50 đậm chất tạp chí cao cấp, nghệ thuật & lifestyle.</span>
+              <span class="preset-code-pill">PRESET C</span><strong class="preset-name">Editorial Split</strong>
+              <span class="preset-desc">Chia đôi 50/50 đậm chất tạp chí cao cấp, lifestyle.</span>
             </button>
             <button type="button" class="preset-card-btn" id="pCard_D" onclick="window.EbookApp.selectBrandPreset('D', this)">
-              <span class="preset-code-pill">PRESET D</span>
-              <strong class="preset-name">Visual First</strong>
-              <span class="preset-desc">Hình ảnh điện ảnh tràn viền, cảm xúc thị giác mạnh cho Creator.</span>
+              <span class="preset-code-pill">PRESET D</span><strong class="preset-name">Visual First</strong>
+              <span class="preset-desc">Hình ảnh điện ảnh tràn viền cho Creator &amp; Filmmaker.</span>
             </button>
             <button type="button" class="preset-card-btn" id="pCard_E" onclick="window.EbookApp.selectBrandPreset('E', this)">
-              <span class="preset-code-pill">PRESET E</span>
-              <strong class="preset-name">Modular Grid</strong>
-              <span class="preset-desc">Khung lưới Swiss Style kỷ luật, cấu trúc chặt chẽ cho Founder & Tech.</span>
+              <span class="preset-code-pill">PRESET E</span><strong class="preset-name">Modular Grid</strong>
+              <span class="preset-desc">Khung lưới Swiss Style kỷ luật cho Founder &amp; Tech.</span>
             </button>
           </div>
-
           <div class="preset-detail-drawer" id="presetDetailDrawer">
             <div style="font-size:32px" id="presetDetailIcon">🏢</div>
             <div>
               <div class="preset-detail-tag" id="presetDetailTag">PRESET B · CORPORATE CLEAN</div>
               <div style="font-size:13.5px;color:var(--text);font-weight:700;margin:3px 0" id="presetDetailDesc">
-                Tông màu xanh Navy, Slate & Trắng tuyết. Cặp font Sans-serif sắc sảo, khoảng trắng thoáng đãng, toát lên sự chuyên nghiệp và uy tín cho chuyên gia đào tạo, tư vấn tài chính, luật và doanh nhân.
+                Tông màu xanh Navy, Slate &amp; Trắng tuyết. Cặp font Sans-serif sắc sảo, khoảng trắng thoáng đãng, toát lên sự chuyên nghiệp và uy tín cho chuyên gia đào tạo, tư vấn tài chính, luật và doanh nhân.
               </div>
             </div>
           </div>
         </div>
 
-        <h3 class="eb-h3">📑 Hai nút xuất quan trọng: PDF và Markdown (.md)</h3>
-        <div class="export-dual-grid">
-          <div class="export-card pdf-side">
-            <span class="export-badge-icon">📄</span>
-            <div class="export-info">
-              <h4>1. In / Lưu PDF (24 Slide Đầy Đủ)</h4>
-              <p>File tài liệu nhận diện thị giác đầy đủ (Bảng màu HEX, Typography, Moodboard, Quy tắc Do / Don't). Dùng để in ấn, xem trực quan, chia sẻ với đối tác hoặc thợ in ấn.</p>
-            </div>
-          </div>
-          <div class="export-card md-side">
-            <span class="export-badge-icon">📝</span>
-            <div class="export-info">
-              <h4>2. Tải Markdown (.md) nạp vào Claude</h4>
-              <p>File chữ thuần chứa trọn bộ Brand DNA, mã màu HEX chuẩn xác, font chữ và giọng văn. Dùng để nạp thẳng vào <strong>Bài 5 (Project)</strong> để Claude đọc chính xác 100%, không bao giờ bịa màu.</p>
-            </div>
-          </div>
+        <p class="eb-p"><strong>Nhờ Claude viết nội dung cho file 15 câu:</strong> Trong file 15 câu bấm <em>Sao chép JSON</em> → dán vào Claude kèm câu lệnh sau → dán JSON trả về vào ô dán JSON → bấm <em>Áp dụng nội dung AI</em> → xuất PDF và <code>.md</code>:</p>
+        ${renderPromptCard('Chương 3 · Bước 2 · Nhờ Claude điền nội dung JSON cho file 15 câu', `Dưới đây là JSON khảo sát Brand Discovery của mình. Đọc 15 câu trả lời và viết nội dung Brand Guideline.
+Trả về đúng MỘT khối JSON theo ai_content_return_contract trong file: giữ nguyên format và template_id, chỉ điền các ô trong fields. Không thêm chữ ngoài JSON, không tự dàn trang PDF.
+Mục mình chọn Nhờ AI gợi ý: đưa 2 đến 3 phương án kèm lý do, ghi rõ AI ĐỀ XUẤT.
+Không bịa khách hàng, số liệu, thành tích.
+
+[Dán JSON vừa sao chép từ file 15 câu]`)}
+
+        <h3 class="eb-h3">🧭 Bước 3: Nhờ AI chọn mô hình và công cụ làm web</h3>
+        ${renderPromptCard('Chương 3 · Bước 3 · Tư vấn mô hình & công cụ web phù hợp (trong Project thương hiệu)', `Dựa vào file CLAUDE.md tổng và Brand Guideline trong Project, tư vấn mô hình web phù hợp cho mình.
+So sánh 3 lựa chọn: (1) trang giới thiệu 1 trang, (2) web nhiều trang, (3) web bán hàng có giỏ hàng.
+Với mỗi lựa chọn cho biết: hợp với ai, cần chuẩn bị gì, làm bằng công cụ nào, chi phí duy trì ước tính, độ khó.
+Phần nào bạn suy luận, ghi rõ (AI suy luận). Thiếu thông tin thì hỏi mình tối đa 3 câu.
+Cuối cùng đề xuất 1 lựa chọn cho mình và lý do.`)}
+
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Công cụ</th><th>Hợp khi</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Trang web trong Claude Chat</strong></td><td>Trang giới thiệu 1 trang, thử nhanh</td><td>Có link chia sẻ ngay, nằm trên tên miền của Claude</td></tr>
+              <tr><td><strong>Claude Code + GitHub Pages</strong></td><td>Web chính thức, sửa nhiều file</td><td>Cần gói trả phí; gắn được tên miền riêng</td></tr>
+              <tr><td><strong>Nền tảng có sẵn (WordPress, Shopify...)</strong></td><td>Bán hàng, giỏ hàng, thanh toán</td><td>Claude viết nội dung, hướng dẫn từng bước</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <h3 class="eb-h3">📋 Câu lệnh nạp Brand Guideline vào Claude</h3>
-        ${renderPromptCard('Lệnh nạp Brand Guideline (.md) vào Claude để không bao giờ sai màu và font', `LỆNH NẠP BRAND GUIDELINE VÀO CLAUDE:\nĐọc kỹ file Brand Guideline (.md) tôi vừa tải lên.\nGhi nhớ chính xác:\n- Bảng màu HEX chuẩn và tỷ lệ dùng màu.\n- Cặp font chữ và phong cách bố cục.\n- Giọng điệu thương hiệu (Tone of Voice) và những điều TUYỆT ĐỐI KHÔNG LÀM.\nMọi ấn phẩm, nội dung và trang web tiếp theo đều phải tuân thủ nghiêm ngặt bộ Brand Guideline này.`)}
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson3')">← Bài 3: Phỏng vấn</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson5')">
-            <span>Tiếp theo: Bài 5: Tạo Project riêng</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE: BÀI 5: TẠO PROJECT -->
-      <article class="eb-module" id="ebMod_lesson5">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Cất hồ sơ & Brand Guideline vào "ngăn tủ" để Claude nhớ bạn</strong>
+        <h3 class="eb-h3">🐙 Kiến thức nền: GitHub là gì?</h3>
+        <div class="eb4-grid-3">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Kho lưu (Repository)</span>
+            <h4>Kho lưu trên mạng</h4>
+            <p>Nơi cất file và thư mục của một dự án. Mỗi dự án là một kho (repository).</p>
           </div>
-          <div class="eb-meta-item">
-            <small>Thời gian & Giới hạn</small>
-            <strong>5 phút · Tối đa 5 Project (Gói Free)</strong>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Git &amp; GitHub</span>
+            <h4>Nhớ mọi lần sửa</h4>
+            <p>Mỗi lần lưu là một mốc, hỏng thì quay về bản cũ. Git làm trên máy bạn, GitHub là nơi đưa lên mạng.</p>
           </div>
-          <div class="eb-meta-item">
-            <small>Cấu trúc Project</small>
-            <strong>Instructions (Lời dặn) + Knowledge (File)</strong>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">2 chế độ</span>
+            <h4>Công khai hoặc Riêng tư</h4>
+            <p>Công khai: ai cũng xem được. Riêng tư: chỉ bạn và người bạn mời.</p>
           </div>
         </div>
-
-        <h2 class="eb-h2">Bài 5: Tạo Project: Kể một lần, dùng mãi</h2>
-        <p class="eb-p">
-          Mỗi cuộc trò chuyện mới, Claude lại quên bạn là ai. <strong>Project</strong> giải quyết chuyện đó: bạn cất Hồ sơ thương hiệu (Bài 3) và file Brand Guideline .md (Bài 4) vào một "ngăn tủ" riêng tại <a href="https://claude.ai/projects" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;text-decoration:underline">claude.ai/projects</a>, và mọi cuộc trò chuyện mở trong ngăn đó đều tự biết thương hiệu của bạn.
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          Trong khóa này bạn gặp GitHub ở 2 chỗ: <strong>tải Skill</strong> từ kho <code>github.com/anthropics/skills</code>, và <strong>đưa web lên mạng</strong> bằng GitHub Pages.
         </p>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0">
-          <div style="background:#FFF2F7;border:1.5px solid #F1C2D3;border-radius:15px;padding:16px">
-            <span style="font-size:11px;font-weight:900;color:var(--primary);text-transform:uppercase">NGĂN 1 · INSTRUCTIONS</span>
-            <h4 style="font-size:15.5px;color:var(--primary-dark);margin:4px 0 6px">📝 Hướng dẫn (Lời dặn cố định)</h4>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Lời dặn Claude phải xưng hô thế nào, giọng văn ra sao, không được bịa giá, và quy tắc làm web theo Brand Guideline. Áp dụng tự động cho mọi chat trong Project.
-            </p>
-          </div>
-          <div style="background:#FFF9EB;border:1.5px solid #F2D399;border-radius:15px;padding:16px">
-            <span style="font-size:11px;font-weight:900;color:#B87A14;text-transform:uppercase">NGĂN 2 · KNOWLEDGE</span>
-            <h4 style="font-size:15.5px;color:var(--primary-dark);margin:4px 0 6px">📁 Tài liệu (Kho tri thức)</h4>
-            <p style="font-size:13px;color:var(--text-muted);margin:0">
-              Các file bạn tải lên bằng nút <code>+</code>: File Hồ sơ thương hiệu (<code>.md</code>) từ Bài 3, file Brand Guideline (<code>.md</code>) từ Bài 4, bảng giá sản phẩm, logo.
-            </p>
-          </div>
-        </div>
-
-        <h3 class="eb-h3">📋 Lời dặn mẫu cho Project (Dán vào Set project instructions)</h3>
-        ${renderPromptCard('Lời dặn mẫu cho Project thương hiệu', `Bạn là trợ lý thương hiệu của [tên thương hiệu].\n- Luôn đọc Hồ sơ thương hiệu và file Brand Guideline trước khi làm bất cứ việc gì.\n- Viết bằng tiếng Việt, giọng [ấm áp, gần gũi], xưng "[Mai]", gọi khách là "[chị/mẹ]".\n- Tuân thủ đúng bảng màu HEX, font chữ và phong cách trong Brand Guideline.\n- Không bịa giá, khuyến mãi, số liệu. Thiếu thông tin thì hỏi tôi.\n- Phần nào bạn suy luận (không có nguồn hoặc dữ liệu thật), ghi rõ là (AI suy luận).\n- Trả lời ngắn gọn, dùng từ dễ hiểu, không dùng thuật ngữ tiếng Anh nếu không cần.\n- Mỗi khi đưa bản nháp, kết thúc bằng 1 câu hỏi xem tôi muốn sửa gì.`)}
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson4')">← Bài 4: Brand Guideline</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson6')">
-            <span>Tiếp theo: Bài 6: Làm trang web 1 câu lệnh</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE: BÀI 6: LÀM TRANG WEB BẰNG 1 CÂU LỆNH -->
-      <article class="eb-module" id="ebMod_lesson6">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Chuẩn bị 1 lần</small>
-            <strong>Bật Code execution & file creation</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thời gian</small>
-            <strong>12 phút thực hành</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bạn có được</small>
-            <strong>Web 1 trang có link Share & GitHub Pages</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 6: Làm trang web giới thiệu bằng một câu lệnh</h2>
+        <h3 class="eb-h3">✨ Bước 4: Skill giúp web đẹp, không na ná web AI (frontend-design &amp; Kiểm duyệt Skill)</h3>
         <p class="eb-p">
-          Trước khi bắt đầu, vào <strong>Settings → Capabilities</strong> và bật mục <strong>Code execution and file creation</strong> (bản mới gọi là <em>Create and edit files</em>).
+          <strong><code>frontend-design</code></strong> là Skill chính thức của Anthropic giúp thiết kế giao diện có bản sắc riêng, tránh kiểu web AI giống nhau. Trong Claude app xem ở <code>Customize › Skills</code> rồi bật lên; trong Claude Code dán câu lệnh sau:
+        </p>
+        ${renderPromptCard('Chương 3 · Bước 4 · Cài skill frontend-design chính thức từ Anthropic (Claude Code)', `Cài skill frontend-design từ kho chính thức github.com/anthropics/skills. Từ giờ khi làm giao diện web, dùng skill này cùng Brand Guideline trong dự án. Báo mình khi đã cài xong và skill nằm ở đâu.`)}
+
+        <p class="eb-p"><strong>Nhờ AI tìm Skill thay vì tự mò</strong> (1. Nói việc cần làm → 2. AI tìm nguồn uy tín → 3. AI đọc và báo rủi ro → 4. Bạn chọn và duyệt):</p>
+        ${renderPromptCard('Tìm tối đa 3 skill uy tín trước khi quyết định cài (Claude · bật tìm kiếm web)', `Mình cần một skill cho Claude để [làm web đẹp theo thương hiệu]. Hãy tìm giúp mình:
+1. Tìm ở kho chính thức github.com/anthropics/skills trước. Kho khác chỉ lấy khi có nhiều người dùng và còn được cập nhật.
+2. Chọn tối đa 3 skill hợp nhất. Mỗi skill cho biết: tên, làm được gì, ai viết, cập nhật lần cuối khi nào, link.
+3. Đọc file SKILL.md và các file đi kèm, báo mình có gì đáng ngờ không (xoá file, gửi dữ liệu ra ngoài, tải thứ lạ).
+4. Chưa cài gì cả. Đề xuất 1 skill kèm lý do rồi chờ mình chọn.`)}
+
+        <div class="eb4-callout">
+          <strong>🛡️ Skill là phần mềm nhỏ: luôn kiểm 4 tiêu chí trước khi cài</strong> (Nguồn chính thức Anthropic hoặc người quen · Đúng việc cần · Đọc kỹ <code>SKILL.md</code> và file đi kèm · Còn được cập nhật gần đây). Anthropic khuyên chỉ dùng skill do chính bạn tạo hoặc từ Anthropic.
+        </div>
+        ${renderPromptCard('Kiểm tra toàn bộ nội dung SKILL.md trước khi cài vào máy (Claude Code)', `Cài skill [tên skill] từ [link kho trên GitHub]. Trước khi cài, hiện cho mình toàn bộ nội dung SKILL.md và các file đi kèm, nói bằng tiếng Việt skill này sẽ làm gì trên máy mình. Chờ mình gõ "đồng ý" mới cài vào thư mục skill cá nhân của Claude Code. Cài xong thử bằng một việc nhỏ và báo kết quả.`)}
+
+        <h3 class="eb-h3">📸 Bước 5: Thông tin bán hàng (Chụp ảnh là xong)</h3>
+        <p class="eb-p">Brand Guideline chỉ có màu, chữ, giọng. Web còn cần: <strong>3 sản phẩm nổi bật</strong> (tên, giá, ảnh thật), <strong>2 đến 3 cảm nhận thật của khách</strong> (đã che tên/SĐT), <strong>SĐT/Zalo/địa chỉ/giờ mở cửa</strong>, <strong>link MXH</strong> và <strong>file logo gốc</strong> (PNG nền trong hoặc SVG). Chụp ảnh menu/bảng giá gửi bằng nút <code>+</code> kèm lệnh sau:</p>
+        ${renderPromptCard('Chương 3 · Bước 5 · Chuyển ảnh bảng giá / menu sang Markdown sạch (Claude Chat)', `Mình gửi ảnh [bảng giá / menu / ảnh sản phẩm]. Hãy:
+1. Chép lại thành bảng: tên sản phẩm, giá, đơn vị, ghi chú.
+2. Viết cho mỗi sản phẩm 1 câu mô tả dưới 20 chữ, theo giọng trong Hồ sơ thương hiệu.
+3. Chữ nào trong ảnh mờ hoặc không chắc, ghi [CHƯA ĐỌC RÕ], không tự đoán.
+Trả kết quả bằng Markdown để mình lưu vào Project.`)}
+
+        <h3 class="eb-h3">📏 Quy tắc làm web cho thương hiệu (Đầy đủ 7 mục · Dán vào cuối Project instructions)</h3>
+        ${renderPromptCard('Quy tắc làm web cho thương hiệu (Trọn bộ phần 1/2 + 2/2 · Project instructions)', `QUY TẮC LÀM WEB CHO THƯƠNG HIỆU
+
+1. THEO BRAND GUIDELINE
+• Chỉ dùng màu (mã HEX), font, giọng nói, logo trong file Brand Guideline .md của Project. Không tự đổi.
+• Mục nào ghi AI ĐỀ XUẤT, AI_SUGGEST, DRAFT, CHƯA DUYỆT hoặc CHƯA XÁC MINH: hỏi mình trước khi dùng.
+• Logo concept (DRAFT) không dùng làm logo chính thức. Chưa có file logo gốc thì ghi tên thương hiệu bằng chữ.
+• Font trong Brand Guideline không dùng được trên web hoặc chưa có tên: chọn font Google Fonts gần giống nhất, có hỗ trợ tiếng Việt, và báo mình.
+• Cỡ chữ trong Brand Guideline là cỡ cho trang trình chiếu. Web dùng cỡ chữ theo mục 3.
+
+2. TRANG CHỦ NGẮN
+• Tối đa 6 phần, theo thứ tự: mở đầu (khẩu hiệu + 1 nút hành động chính), sản phẩm/dịch vụ nổi bật, câu chuyện ngắn, cảm nhận khách, câu hỏi thường gặp (nếu có), liên hệ.
+• Mỗi đoạn tối đa 3 câu. Nội dung dài thì để trang riêng hoặc bỏ.
+• Nút hành động chính phải thấy ngay màn hình đầu tiên, không cần cuộn.
+
+3. CO DÃN THEO MÀN HÌNH
+• Làm cho điện thoại trước, rồi máy tính bảng, máy tính.
+• Chữ nội dung tối thiểu 16px. Nút đủ to để bấm bằng ngón tay. Không bắt người xem kéo ngang.
+• Chữ và nền phải đủ tương phản để đọc rõ ngoài nắng.
+
+4. TÍNH NĂNG CƠ BẢN PHẢI CÓ
+• Menu đầu trang, bấm vào nhảy tới từng phần; trên điện thoại thu gọn thành nút ☰.
+• Nút liên hệ nổi cố định ở góc màn hình (Zalo hoặc gọi điện), luôn thấy khi cuộn.
+• Phần liên hệ: số điện thoại bấm là gọi được, Zalo, địa chỉ kèm link Google Maps, giờ mở cửa.
+• Link mạng xã hội (Facebook, TikTok...).
+• Nút quay lên đầu trang.
+• Logo nhỏ trên tab trình duyệt, tiêu đề và mô tả trang để Google và khi chia sẻ link hiển thị đúng.
+
+5. KHÔNG LÀM
+• Đăng nhập, giỏ hàng, thanh toán online.
+• Hiệu ứng chuyển động nặng, nhạc tự phát, cửa sổ bật lên.
+
+6. KHÔNG BỊA
+• Giá, cảm nhận khách, số liệu, chứng nhận chưa có thì để ô trống ghi [CẦN BỔ SUNG].
+• Ảnh: dùng ảnh mình gửi. Chưa có thì để khung trống, ghi rõ cần ảnh gì. Ảnh nén nhẹ để trang mở nhanh.
+
+7. LÀM XONG TỰ KIỂM TRA
+• Xem ở khổ điện thoại và máy tính, bấm thử mọi nút và link.
+• Báo mình danh sách chỗ còn [CẦN BỔ SUNG].`)}
+
+        <h3 class="eb-h3">🚀 Làm trang, sửa như nói với thợ &amp; Đưa web lên GitHub Pages</h3>
+        ${renderPromptCard('Câu lệnh tạo trang web giới thiệu 1 trang (trong Project thương hiệu)', `Dựa vào Hồ sơ thương hiệu, làm cho tôi một trang web giới thiệu một trang.
+Gồm: phần mở đầu có khẩu hiệu, câu chuyện thương hiệu, 3 sản phẩm nổi bật, cảm nhận khách hàng, nút "Nhắn Zalo đặt hàng" dẫn tới [số Zalo].
+Màu sắc và giọng văn theo Hồ sơ. Xem đẹp trên điện thoại.
+Chỗ nào thiếu thông tin thật (giá, cảm nhận khách) thì để ô trống có ghi chú, không tự bịa.`)}
+
+        <div class="eb4-callout pink">
+          <strong>🛠️ Sửa như nói với thợ:</strong>
+          <code>"Đổi màu nền sang kem nhạt, chữ tiêu đề to hơn."</code> ·
+          <code>"Phần giới thiệu dài quá, rút còn 3 câu."</code> ·
+          <code>"Thay cảm nhận khách bằng 3 câu này: [dán câu thật]."</code> ·
+          <code>"Thêm ảnh này vào phần sản phẩm."</code> (kèm ảnh).<br>
+          <strong>Chia sẻ nhanh:</strong> Mở trang, bấm <strong>Share</strong>, sao chép link gửi khách (chỉ bạn thấy cho tới khi bấm Share).
+        </div>
+
+        ${renderPromptCard('Đưa web lên mạng chính thức bằng GitHub Pages (Claude Code · khu vực Code)', `Cho website này go live bằng GitHub Pages. Kiểm tra máy đã có git và GitHub CLI chưa, thiếu thì cài giúp mình; mình sẽ tự đăng nhập GitHub. Tạo kho lưu trữ tên <tên-github>.github.io, chỉ đẩy các file của trang web lên (không đưa ho-so.md), rồi bật GitHub Pages. Báo mình đường link khi trang đã chạy.`)}
+
+        <h3 class="eb-h3">⚡ Đóng gói &amp; Huấn luyện Skill: Dạy Claude một lần, dùng mãi</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Project (Ngăn tủ)</span>
+            <h4>Chứa thông tin thương hiệu</h4>
+            <p>Bạn là ai, thương hiệu ra sao. Chỉ dùng bên trong Project đó (VD: Hồ sơ thương hiệu Bếp Mai).</p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Skill (Công thức làm việc)</span>
+            <h4>Chứa quy trình làm việc lặp lại</h4>
+            <p>Làm việc X theo các bước nào. Dùng ở mọi cuộc trò chuyện (VD: kịch bản video 30s, báo giá, trả lời tin hỏi giá).</p>
+          </div>
+        </div>
+
+        ${renderPromptCard('Câu lệnh đóng gói Skill mới (Claude Desktop · Chat)', `Tôi muốn tạo một skill từ cách làm [viết kịch bản video 30 giây] mà tôi hay làm.
+Skill cần: [hỏi tôi chủ đề video, viết câu mở đầu 3 giây, kịch bản dạng bảng, danh sách cảnh quay, phụ đề và caption].
+Luôn theo giọng văn thương hiệu của tôi.
+Hãy hỏi tôi thêm những gì bạn cần biết, rồi tạo skill để tôi lưu lại.`)}
+
+        <p class="eb-p">
+          <strong>Skill lần đầu luôn chưa chuẩn, phải huấn luyện 3 đến 5 vòng</strong> (mỗi vòng chỉ sửa đúng một chuyện theo công thức 4K):
+        </p>
+        <div class="eb4-flow-strip">
+          <span>1. Cho ăn 2 đến 3 mẫu thật</span><span class="arrow">→</span>
+          <span>2. Thử ở phiên mới</span><span class="arrow">→</span>
+          <span>3. Chấm theo tiêu chí</span><span class="arrow">→</span>
+          <span>4. Cập nhật đúng 1 chỗ</span>
+        </div>
+
+        ${renderPromptCard('Huấn luyện Skill 1 · Lúc tạo Skill: Cho ăn mẫu thật (đính kèm 3 bài mẫu)', `Mình gửi kèm 3 bài mình tự viết và thấy hài lòng.
+Đọc kỹ rồi rút ra: cách mở đầu, độ dài câu, cách xuống dòng, từ mình hay dùng, từ mình không bao giờ dùng.
+Viết phần đó vào skill thành quy tắc rõ ràng, kèm 1 ví dụ đúng và 1 ví dụ sai cho mỗi quy tắc.
+Trước khi viết, hỏi mình tối đa 3 câu nếu còn chỗ chưa chắc.`)}
+
+        ${renderPromptCard('Huấn luyện Skill 2 · Sau mỗi lần thử: Sửa đúng một chỗ', `Cập nhật skill [tên skill].
+Chỗ chưa đạt: [mở đầu dài 3 câu mới vào việc].
+Mình muốn: [vào thẳng việc ngay câu đầu, tối đa 12 chữ].
+Thêm vào skill 1 quy tắc cho việc này kèm ví dụ đúng và ví dụ sai.
+Nói lại cho mình phần nào trong skill vừa đổi, đừng sửa chỗ khác.`)}
+
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          Mẹo chốt: Khi skill đã chạy đúng ý, ghi thêm dòng cuối: <code>"Việc nào chưa chắc thì hỏi mình trước khi làm."</code>
         </p>
 
-        <h3 class="eb-h3">🔄 Quy trình 3 bước từ Brand Guideline (Bài 4) ra Website</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Bước</th>
-                <th>Bạn làm gì</th>
-                <th>Kết quả thu được</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Khảo sát 15 câu (Bài 4)</strong></td>
-                <td>Mở công cụ <a href="brand-discovery.html" target="_blank" style="color:var(--primary);font-weight:800;text-decoration:underline">Khảo sát 15 câu (Bản Học Viên)</a>, nhìn hình chọn đáp án và tải file <code>Brand-Guideline.md</code>.</td>
-                <td>Toàn bộ mã màu HEX, typography, layout đã số hóa chuẩn xác.</td>
-              </tr>
-              <tr>
-                <td><strong>2. Đưa vào Project (Bài 5)</strong></td>
-                <td>Tải file <code>.md</code> + 5 thông tin bán hàng (3 sản phẩm, cảm nhận khách, SĐT/Zalo, MXH, logo) vào Project.</td>
-                <td>Claude có sẵn bộ nhớ thương hiệu không bao giờ bịa hay nhầm màu.</td>
-              </tr>
-              <tr>
-                <td><strong>3. Dán quy tắc & Gõ lệnh làm web</strong></td>
-                <td>Dán <strong>7 Quy tắc làm web</strong> bên dưới vào Hướng dẫn Project rồi gõ lệnh yêu cầu Claude làm trang.</td>
-                <td>Claude làm web đúng màu, đúng chữ, đúng giọng thương hiệu, co giãn theo điện thoại.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="eb-h3">📐 Quy tắc làm web (Dán vào cuối phần Hướng dẫn của Project)</h3>
-        ${renderPromptCard('7 Quy tắc làm web chuẩn thương hiệu (Chống AI làm dài & tự bịa)', `QUY TẮC LÀM WEB CHO THƯƠNG HIỆU\n\n1. THEO BRAND GUIDELINE\n- Chỉ dùng màu (mã HEX), font, giọng nói, logo trong file Brand Guideline .md của Project. Không tự đổi.\n- Mục nào ghi AI ĐỀ XUẤT, AI_SUGGEST, DRAFT, CHƯA DUYỆT hoặc CHƯA XÁC MINH: hỏi mình trước khi dùng.\n- Logo concept (DRAFT) không dùng làm logo chính thức. Chưa có file logo gốc thì ghi tên thương hiệu bằng chữ.\n- Font trong Brand Guideline không dùng được trên web hoặc chưa có tên: chọn font Google Fonts gần giống nhất, có hỗ trợ tiếng Việt, và báo mình.\n- Cỡ chữ trong Brand Guideline là cỡ cho trang trình chiếu. Web dùng cỡ chữ theo mục 3.\n\n2. TRANG CHỦ NGẮN\n- Tối đa 6 phần, theo thứ tự: mở đầu (khẩu hiệu + 1 nút hành động chính), sản phẩm/dịch vụ nổi bật, câu chuyện ngắn, cảm nhận khách, câu hỏi thường gặp (nếu có), liên hệ.\n- Mỗi đoạn tối đa 3 câu. Nội dung dài thì để trang riêng hoặc bỏ.\n- Nút hành động chính phải thấy ngay màn hình đầu tiên, không cần cuộn.\n\n3. CO DÃN THEO MÀN HÌNH\n- Làm cho điện thoại trước, rồi máy tính bảng, máy tính.\n- Chữ nội dung tối thiểu 16px. Nút đủ to để bấm bằng ngón tay. Không bắt người xem kéo ngang.\n- Chữ và nền phải đủ tương phản để đọc rõ ngoài nắng.\n\n4. TÍNH NĂNG CƠ BẢN PHẢI CÓ\n- Menu đầu trang, bấm vào nhảy tới từng phần; trên điện thoại thu gọn thành nút ☰.\n- Nút liên hệ nổi cố định ở góc màn hình (Zalo hoặc gọi điện), luôn thấy khi cuộn.\n- Phần liên hệ: số điện thoại bấm là gọi được, Zalo, địa chỉ kèm link Google Maps, giờ mở cửa.\n- Link mạng xã hội (Facebook, TikTok...).\n- Nút quay lên đầu trang.\n- Logo nhỏ trên tab trình duyệt, tiêu đề và mô tả trang để Google và khi chia sẻ link hiển thị đúng.\n\n5. KHÔNG LÀM\n- Đăng nhập, giỏ hàng, thanh toán online.\n- Hiệu ứng chuyển động nặng, nhạc tự phát, cửa sổ bật lên.\n\n6. KHÔNG BỊA\n- Giá, cảm nhận khách, số liệu, chứng nhận chưa có thì để ô trống ghi [CẦN BỔ SUNG].\n- Ảnh: dùng ảnh mình gửi. Chưa có thì để khung trống, ghi rõ cần ảnh gì. Ảnh nén nhẹ để trang mở nhanh.\n\n7. LÀM XONG TỰ KIỂM TRA\n- Xem ở khổ điện thoại và máy tính, bấm thử mọi nút và link.\n- Báo mình danh sách chỗ còn [CẦN BỔ SUNG].`)}
-
-        <h3 class="eb-h3">🚀 Câu lệnh làm trang web & Đưa lên GitHub Pages</h3>
-        ${renderPromptCard('Câu lệnh tạo trang web giới thiệu 1 trang', `Dựa vào Hồ sơ thương hiệu và file Brand Guideline (.md), làm cho tôi một trang web giới thiệu một trang.\nGồm: phần mở đầu có khẩu hiệu, câu chuyện thương hiệu, 3 sản phẩm nổi bật, cảm nhận khách hàng, nút "Nhắn Zalo đặt hàng" dẫn tới [số Zalo].\nMàu sắc, font chữ và giọng văn theo Brand Guideline. Xem đẹp trên điện thoại.\nChỗ nào thiếu thông tin thật (giá, cảm nhận khách) thì để ô trống có ghi chú, không tự bịa.`)}
-
-        ${renderPromptCard('Câu lệnh đưa website Go Live miễn phí bằng GitHub Pages (Dùng trong Claude Code)', `Cho website này go live bằng GitHub Pages. Kiểm tra máy đã có git và GitHub CLI chưa, thiếu thì cài giúp mình; mình sẽ tự đăng nhập GitHub. Tạo kho lưu trữ tên <tên-github>.github.io, chỉ đẩy các file của trang web lên (không đưa ho-so.md hay brand-guideline.md), rồi bật GitHub Pages. Báo mình đường link khi trang đã chạy.`)}
-
         <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson5')">← Bài 5: Project</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('lesson7')">
-            <span>Tiếp theo: Bài 7: Đóng gói Skill</span>
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch2')">← Chương 2: Tư duy &amp; Câu lệnh</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch4')">
+            <span>Tiếp theo: Chương 4 · Edit video (EKK)</span>
             <span>→</span>
           </button>
         </div>
       </article>
 
-      <!-- MODULE: BÀI 7: ĐÓNG GÓI SKILL -->
-      <article class="eb-module" id="ebMod_lesson7">
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 4: EDIT VIDEO (Setup Win/Mac Video Trực Tiếp · 4 Prompt · /ekk-phu-de · 6 Thư mục · Công thức 6 ô) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch4">
         <div class="eb-meta-strip">
           <div class="eb-meta-item">
-            <small>Mục tiêu</small>
-            <strong>Dạy Claude một quy trình để dùng lại mãi</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Quản lý tại</small>
-            <strong>Customize → Skills</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Ứng dụng</small>
-            <strong>Kịch bản 30s, báo giá, trả lời khách</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 7: Đóng gói Skill: Dạy Claude một lần, dùng mãi</h2>
-        <p class="eb-p">
-          Khi bạn có một quy trình làm việc lặp đi lặp lại hàng tuần (ví dụ: viết kịch bản video 30 giây), hãy đóng gói nó thành <strong>Skill</strong>.
-        </p>
-
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Tiêu chí</th>
-                <th>🗂️ Project (Bài 5)</th>
-                <th>⚡ Skill (Bài 7)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Chứa gì</strong></td>
-                <td>Thông tin bối cảnh: bạn là ai, thương hiệu ra sao, Brand Guideline</td>
-                <td>Cách làm: thực hiện công việc X theo các bước nào</td>
-              </tr>
-              <tr>
-                <td><strong>Hoạt động ở đâu</strong></td>
-                <td>Chỉ bên trong Project đó</td>
-                <td>Mọi cuộc trò chuyện, tự kích hoạt khi việc cần đến</td>
-              </tr>
-              <tr>
-                <td><strong>Ví dụ</strong></td>
-                <td>Hồ sơ thương hiệu Bếp Mai & Brand Guideline</td>
-                <td>Quy trình viết kịch bản video 30 giây</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        ${renderPromptCard('Câu lệnh đóng gói Skill mới', `Tôi muốn tạo một skill từ cách làm [viết kịch bản video 30 giây] mà tôi hay làm.\nSkill cần: [hỏi tôi chủ đề video, viết câu mở đầu 3 giây, kịch bản dạng bảng, danh sách cảnh quay, phụ đề và caption].\nLuôn theo giọng văn thương hiệu của tôi.\nHãy hỏi tôi thêm những gì bạn cần biết, rồi tạo skill để tôi lưu lại.`)}
-
-        <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:15px 18px">
-          <strong style="color:var(--primary-dark);font-size:13.5px">🔄 4 bước diễn ra sau khi chạy lệnh:</strong>
-          <ol style="padding-left:20px;margin-top:6px;font-size:13px;line-height:1.7;color:var(--text)">
-            <li>Claude hỏi bạn vài câu để làm rõ khi nào dùng skill và tiêu chuẩn kết quả tốt.</li>
-            <li>Claude xuất file skill để bạn bấm lưu vào tài khoản.</li>
-            <li><strong>Thử:</strong> Mở cuộc trò chuyện mới, giao thử một việc xem có đúng quy trình không.</li>
-            <li><strong>Sửa:</strong> Nếu chưa ưng, gõ <code>"Cập nhật skill [tên]: [điều cần sửa]"</code>.</li>
-          </ol>
-        </div>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson6')">← Bài 6: Làm Web</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('advanced89')">
-            <span>Tiếp theo: Bài 8 & 9 (Nâng cao)</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE: BÀI 8 & BÀI 9 (NÂNG CAO) -->
-      <article class="eb-module" id="ebMod_advanced89">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Bài 8 (Định dạng)</small>
-            <strong>Markdown (.md) cho người & AI · JSON cho máy</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Bài 9 (Claude Code)</small>
-            <strong>CLAUDE.md &lt;50 dòng · /compact · /clear · /RE</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Điểm vàng Context</small>
-            <strong>Reset thủ công ở mức 60% Context</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Bài 8 & Bài 9 (Nâng cao): File .md, JSON & Giữ Claude Nhanh</h2>
-        <p class="eb-p">
-          <strong>Bài 8:</strong> Người mới chỉ cần nhớ một việc: <strong>muốn lưu lại và dùng lại cho AI thì nhờ Claude trả kết quả bằng Markdown (<code>.md</code>)</strong>. Còn khi cần đưa dữ liệu vào phần mềm/web tự động thì dùng <strong>JSON</strong>.
-        </p>
-
-        ${renderPromptCard('Bài 8: Câu lệnh xuất Hồ sơ thương hiệu ra file .md', `Tổng hợp Hồ sơ thương hiệu vừa phỏng vấn thành Markdown, có tiêu đề cho từng phần.\nLưu thành file ho-so-thuong-hieu.md để tôi tải về.`)}
-
-        ${renderPromptCard('Bài 8: Câu lệnh chuyển bảng giá sang JSON chuẩn', `Từ bảng giá tôi gửi, liệt kê tất cả sản phẩm dưới dạng JSON.\nMỗi sản phẩm gồm: ten_san_pham, gia (số, đơn vị đồng), don_vi, mo_ta_ngan (dưới 15 chữ).\nChỉ trả JSON, không thêm lời giải thích. Không tự bịa sản phẩm không có trong bảng giá.`)}
-
-        <!-- INTERACTIVE CONTEXT 60% GAUGE SIMULATOR (BÀI 9) -->
-        <div class="eb-motion-widget">
-          <div class="eb-widget-head">
-            <span class="eb-widget-badge">⚡ Bài 9 · Mô Phỏng Thanh Context & Lệnh Claude Code</span>
-            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Bấm chọn mức độ đầy của bộ nhớ Context để xem cách xử lý</small>
-          </div>
-
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.setContextLevel(30)">🟢 30% Context (Đang sạch)</button>
-            <button type="button" class="puzzle-preset-btn active" onclick="window.EbookApp.setContextLevel(60)">🟡 60% Context (Điểm vàng Reset thủ công!)</button>
-            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.setContextLevel(95)">🔴 95% Context (Nguy cơ AI tự nén & lẫn)</button>
-          </div>
-
-          <div class="ctx-meter-track">
-            <div class="ctx-meter-fill" id="ctxMeterFill" style="width:60%;background:linear-gradient(90deg,#D89824,#C82061)"></div>
-          </div>
-
-          <div id="ctxAdviceBox" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:13px;padding:14px 16px;font-size:13px">
-            <strong style="color:var(--primary-dark)">🟡 Mức 60% Context: Thời điểm vàng để Reset thủ công 4 bước:</strong>
-            <ol style="padding-left:20px;margin-top:6px;line-height:1.65">
-              <li>Bảo Claude tóm tắt ngắn gọn những gì đã làm được.</li>
-              <li>Copy đoạn tóm tắt đó lại.</li>
-              <li>Gõ lệnh <code>/clear</code> để làm sạch hoàn toàn bàn làm việc.</li>
-              <li>Dán bản tóm tắt vào khung chat mới và tiếp tục làm việc mượt mà!</li>
-            </ol>
-          </div>
-        </div>
-
-        <h3 class="eb-h3">🛠️ Bảng lệnh bắt buộc phải nhớ trong Claude Code (Bài 9)</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Lệnh / File</th>
-                <th>Tác dụng thực chiến</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>/RE</code> (hoặc <code>/rewind</code>)</td>
-                <td>Khi Claude trả lời sai: <strong>Đừng nhắn thêm "Làm lại đi"</strong> (vì câu sai vẫn tốn token). Dùng <code>/RE</code> để quay về tin nhắn trước, xóa phần sai rồi sửa bằng công thức 4K.</td>
-              </tr>
-              <tr>
-                <td><code>/compact</code></td>
-                <td>Tóm tắt cuộc trò chuyện dài thành một trang ngắn gọn.</td>
-              </tr>
-              <tr>
-                <td><code>/clear</code></td>
-                <td>Làm sạch toàn bộ context để bắt đầu việc mới trên bàn sạch.</td>
-              </tr>
-              <tr>
-                <td><code>CLAUDE.md</code> (&lt;50 dòng)</td>
-                <td>File ghi nhớ quy tắc dự án. Giữ ngắn dưới 50 dòng để không làm đầy bộ nhớ.</td>
-              </tr>
-              <tr>
-                <td><code>AGENTS.md</code></td>
-                <td>Nhờ Claude tạo file này kèm file bàn giao <code>.md</code> khi muốn chuyển dự án sang công cụ AI khác.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        ${renderPromptCard('Câu lệnh giữ file CLAUDE.md luôn ngắn dưới 50 dòng', `Thêm vào CLAUDE.md quy tắc này: "Mỗi khi thêm gì vào file này, nếu file dài quá 50 dòng thì đề nghị mình rút gọn trước, và chỉ rút gọn khi mình đồng ý."`)}
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('lesson7')">← Bài 7: Skill</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('cheatsheet')">
-            <span>Tiếp theo: Thẻ lệnh bỏ túi & Lịch 60p</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 11: THẺ LỆNH BỎ TÚI & LỊCH HỌC 60 PHÚT -->
-      <article class="eb-module" id="ebMod_cheatsheet">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Tra cứu nhanh</small>
-            <strong>10 Thẻ câu lệnh bỏ túi</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Phòng tránh rủi ro</small>
-            <strong>7 Lỗi thường gặp & 4 Quy tắc An toàn</strong>
-          </div>
-          <div class="eb-meta-item">
-            <small>Thực hành tại lớp</small>
-            <strong>Timeline chuẩn 60 phút</strong>
-          </div>
-        </div>
-
-        <h2 class="eb-h2">Thẻ câu lệnh bỏ túi & Lịch thực hành 60 phút</h2>
-
-        <h3 class="eb-h3">⚡ 10 Thẻ câu lệnh bỏ túi (Tra nhanh khi cần)</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Khi bạn muốn...</th>
-                <th>Hãy nói với Claude...</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Giao việc rõ ràng</strong></td><td><code>"Bạn là [vai trò]. Tôi là [bối cảnh]. Hãy [việc]. Kết quả: [yêu cầu]."</code></td></tr>
-              <tr><td><strong>Tìm hiểu thị trường</strong></td><td><code>"Tìm trên web... trình bày thành bảng, ghi nguồn cho từng ý."</code></td></tr>
-              <tr><td><strong>Để AI hỏi mình</strong></td><td><code>"Phỏng vấn tôi để làm Hồ sơ thương hiệu cá nhân, mỗi lần 1 câu, tối đa 12 câu."</code></td></tr>
-              <tr><td><strong>Chưa biết trả lời</strong></td><td><code>"Tôi chưa biết, gợi ý cho tôi 3 lựa chọn."</code></td></tr>
-              <tr><td><strong>Nhờ phản biện ý tưởng</strong></td><td><code>"Hãy đóng vai người phản biện thẳng thắn. Không khen xã giao. Chỉ ra điểm mù của mình."</code></td></tr>
-              <tr><td><strong>Sửa kết quả</strong></td><td><code>"Chưa đúng ý. Tôi muốn [cụ thể]. Viết lại."</code> (Sai nhiều lần: dùng công thức 4K)</td></tr>
-              <tr><td><strong>Ghi rõ chỗ AI đoán</strong></td><td><code>"Phần nào bạn suy luận, hãy ghi rõ là (AI suy luận)."</code></td></tr>
-              <tr><td><strong>Kiểm tra độ tin cậy</strong></td><td><code>"Ý nào bạn chưa chắc chắn? Đánh dấu giúp tôi."</code></td></tr>
-              <tr><td><strong>Làm trang web</strong></td><td><code>"Dựa vào Hồ sơ thương hiệu, làm trang web giới thiệu một trang gồm..."</code></td></tr>
-              <tr><td><strong>Đóng gói cách làm</strong></td><td><code>"Tôi muốn tạo một skill từ cách làm [việc] mà tôi hay làm."</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="eb-h3">🛠️ 7 Lỗi thường gặp & Cách khắc phục</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Lỗi thường gặp</th>
-                <th>Vì sao bị lỗi</th>
-                <th>Cách sửa dứt điểm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Hỏi một câu quá ngắn</td><td>AI phải đoán nên trả lời chung chung</td><td>Dùng <strong>công thức 4 mảnh</strong> (Bài 1)</td></tr>
-              <tr><td>Tin hết con số AI đưa</td><td>AI có thể nhầm hoặc tự bịa</td><td>Mở link nguồn kiểm tra; bắt ghi rõ <code>(AI suy luận)</code></td></tr>
-              <tr><td>Mỗi lần lại kể lại từ đầu</td><td>Không dùng Project</td><td>Cất Hồ sơ thương hiệu vào <strong>Project</strong> (Bài 5)</td></tr>
-              <tr><td>Giao việc ngay không để hỏi</td><td>AI thiếu thông tin nên đoán mò</td><td>Để <strong>AI phỏng vấn trước</strong> (Quy tắc 2 & Bài 3)</td></tr>
-              <tr><td>AI sai chỉ nói "làm lại đi"</td><td>AI không biết sai ở chỗ nào</td><td>Dùng <strong>công thức 4K</strong> (Khoanh, Kỳ vọng, Kiểm, Khóa)</td></tr>
-              <tr><td>Chat 1 cuộc dài cả tuần</td><td>AI dễ lẫn và mau hết lượt</td><td>Mỗi việc mở một cuộc trò chuyện mới trong Project</td></tr>
-              <tr><td>Đăng nguyên văn AI viết</td><td>Nghe giống máy, mất chất riêng</td><td>Đọc to lên và sửa lại bằng lời ăn tiếng nói của mình</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="eb-h3">⏱️ Lịch trình gợi ý cho buổi thực hành 60 phút</h3>
-        <div class="eb-table-wrap">
-          <table class="eb-table">
-            <thead>
-              <tr>
-                <th>Phút</th>
-                <th>Nội dung thực hành</th>
-                <th>Sản phẩm học viên làm ra</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>0 đến 8</strong></td><td>Mở đầu, 4 quy tắc tư duy, mở Claude Desktop đăng nhập</td><td>Tài khoản sẵn sàng, nắm 4 quy tắc</td></tr>
-              <tr><td><strong>8 đến 14</strong></td><td>Bài 1 + Bài 2</td><td>Câu lệnh 4 mảnh & bảng tìm hiểu có nguồn</td></tr>
-              <tr><td><strong>14 đến 24</strong></td><td>Bài 3: Claude phỏng vấn bạn</td><td><strong>Hồ sơ thương hiệu</strong> hoàn chỉnh</td></tr>
-              <tr><td><strong>24 đến 34</strong></td><td>Bài 4: Khảo sát 15 câu</td><td><strong>Brand Guideline</strong> 24 slide & File .md</td></tr>
-              <tr><td><strong>34 đến 39</strong></td><td>Bài 5: Tạo Project</td><td>Project "Trợ lý thương hiệu" cất sẵn hồ sơ</td></tr>
-              <tr><td><strong>39 đến 49</strong></td><td>Bài 6: Làm trang web</td><td>Trang web 1 trang theo Brand Guideline & link Share</td></tr>
-              <tr><td><strong>49 đến 54</strong></td><td>Bài 7: Đóng gói Skill</td><td>Biết cách đóng gói quy trình riêng</td></tr>
-              <tr><td><strong>54 đến 58</strong></td><td>Bài 9: Các lệnh Claude Code</td><td>Biết <code>/compact</code>, <code>/clear</code>, <code>/RE</code> & reset 60%</td></tr>
-              <tr><td><strong>58 đến 60</strong></td><td>Hỏi đáp, giới thiệu Bài 8 (.md & JSON) & Phụ lục</td><td>Tổng kết & định hướng sáng tạo tự động</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('advanced89')">← Bài 8 & 9</button>
-          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('appendix')">
-            <span>Tiếp theo: Phụ lục EKK Video & Phụ đề</span>
-            <span>→</span>
-          </button>
-        </div>
-      </article>
-
-      <!-- MODULE 12: PHỤ LỤC EKK VIDEO & PHỤ ĐỀ TỰ ĐỘNG -->
-      <article class="eb-module" id="ebMod_appendix">
-        <div class="eb-meta-strip">
-          <div class="eb-meta-item">
-            <small>Dành cho ai</small>
-            <strong>Muốn Claude tự cắt video, làm phụ đề .srt</strong>
+            <small>Chương 4 · Cần Claude Code</small>
+            <strong>Để Claude dựng video &amp; xuất phụ đề .srt ngay trên máy</strong>
           </div>
           <div class="eb-meta-item">
             <small>Yêu cầu</small>
             <strong>Claude Code (Gói Pro+) · Win 10+ / macOS 13+</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Quy tắc an toàn 3 bước</small>
-            <strong>Kiểm tra (Chỉ đọc) → Cài (Có duyệt) → Tạo Skill</strong>
+            <small>Quy trình 5 bước an toàn</small>
+            <strong>Kiểm tra → Cài → Skill phụ đề → 6 Thư mục → Dựng 6 ô</strong>
           </div>
         </div>
 
-        <h2 class="eb-h2">Phụ lục (Nâng cao): Để AI tự làm phụ đề & quản lý dự án Video trên Windows và Mac</h2>
-        <p class="eb-p">
-          Phần này dùng <strong>Claude Code</strong> để chạy lệnh thật trên máy. Luôn đi đúng thứ tự 3 bước an toàn: <strong>1. Kiểm tra máy (Chỉ đọc) → 2. Cài công cụ thiếu (Có hỏi duyệt) → 3. Tạo Skill <code>/ekk-phu-de</code></strong>.
-        </p>
+        <h2 class="eb-h2">Chương 4: Edit video cùng Claude Code (Hệ thống EKK)</h2>
+        <div class="eb4-flow-strip">
+          <span>1. Kiểm tra máy</span><span class="arrow">→</span>
+          <span>2. Cài thứ thiếu</span><span class="arrow">→</span>
+          <span>3. Skill phụ đề</span><span class="arrow">→</span>
+          <span>4. Thư mục 6 ngăn</span><span class="arrow">→</span>
+          <span>5. Ra lệnh dựng (6 ô)</span>
+        </div>
 
-        <h3 class="eb-h3">🧰 5 Công cụ cốt lõi để xử lý Video & Giọng nói tiếng Việt</h3>
+        <h3 class="eb-h3">🧰 Công cụ cốt lõi để xử lý Video &amp; Giọng nói tiếng Việt</h3>
         <div class="eb-table-wrap">
           <table class="eb-table">
             <thead>
-              <tr>
-                <th>Công cụ</th>
-                <th>Vai trò trong hệ thống EKK</th>
-                <th>Link chính thức</th>
-              </tr>
+              <tr><th>Công cụ cần có</th><th>Dùng để</th><th>Nguồn chính thức</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>1. Node.js LTS + npm</strong></td><td>Chạy các công cụ và ứng dụng nhỏ viết bằng JavaScript</td><td><a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">nodejs.org</a></td></tr>
-              <tr><td><strong>2. Git</strong></td><td>Lưu lịch sử thay đổi, quay lại bản cũ khi hỏng</td><td><a href="https://git-scm.com" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">git-scm.com</a></td></tr>
-              <tr><td><strong>3. FFmpeg + FFprobe</strong></td><td>Cắt, ghép, tách âm thanh 16kHz mono, đổi định dạng video</td><td><a href="https://ffmpeg.org" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">ffmpeg.org</a></td></tr>
-              <tr><td><strong>4. whisper.cpp (whisper-cli)</strong></td><td>Nghe lời nói trong video và chuyển thành chữ tốc độ cao</td><td><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">github.com/ggml-org/whisper.cpp</a></td></tr>
-              <tr><td><strong>5. Model ggml-base.bin</strong></td><td>"Bộ não" nhận dạng giọng nói đa ngôn ngữ (~148 MB, có tiếng Việt)</td><td><a href="https://huggingface.co/ggerganov/whisper.cpp" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">huggingface.co/ggerganov/whisper.cpp</a></td></tr>
+              <tr><td><strong>1. Node.js LTS và npm</strong></td><td>Chạy công cụ nhỏ viết bằng JavaScript</td><td><a href="https://nodejs.org" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700">nodejs.org</a></td></tr>
+              <tr><td><strong>2. Git</strong></td><td>Lưu lịch sử thay đổi, quay lại bản cũ khi hỏng</td><td><a href="https://git-scm.com" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700">git-scm.com</a></td></tr>
+              <tr><td><strong>3. FFmpeg và FFprobe</strong></td><td>Cắt, ghép, đổi định dạng video; đọc thông tin file</td><td><a href="https://ffmpeg.org" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700">ffmpeg.org</a></td></tr>
+              <tr><td><strong>4. whisper.cpp &amp; model ggml-base.bin</strong></td><td>Nghe lời nói trong video, chuyển thành chữ (~148 MB, có tiếng Việt)</td><td><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700">github.com/ggml-org/whisper.cpp</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -1819,12 +1601,11 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
           <div class="ekk-setup-video-top">
             <div class="ekk-setup-video-top-title">
               <h4>🎬 Video Hướng Dẫn Setup Trực Tiếp (Windows &amp; macOS)</h4>
-              <small>Bấm Play xem trực tiếp Full HD ngay tại web (có nút <strong>Phóng to</strong> xem toàn màn hình), sau đó copy 2 câu Prompt bên dưới.</small>
+              <small>Chỉ làm phần dành cho máy của bạn. Bấm Play xem Full HD ngay tại web (có nút <strong>Phóng to</strong>), sau đó copy 2 câu Prompt bên dưới.</small>
             </div>
           </div>
 
           <div class="ekk-setup-video-grid">
-            <!-- VIDEO 1: WINDOWS -->
             <div class="ekk-video-card">
               <div class="ekk-video-card-head">
                 <div class="ekk-video-card-title">
@@ -1860,7 +1641,6 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
               </div>
             </div>
 
-            <!-- VIDEO 2: MACOS -->
             <div class="ekk-video-card">
               <div class="ekk-video-card-head">
                 <div class="ekk-video-card-title">
@@ -1898,7 +1678,7 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
           </div>
         </div>
 
-        <!-- THEATER LIGHTBOX MODAL FOR FULLSCREEN VIEWING ON WEB -->
+        <!-- THEATER LIGHTBOX MODAL -->
         <div class="ekk-video-theater" id="ekkVideoTheater" onclick="if(event.target===this) window.EbookApp.closeVideoTheater()">
           <div class="ekk-theater-dialog">
             <div class="ekk-theater-bar">
@@ -1911,10 +1691,10 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
           </div>
         </div>
 
-        <!-- INTERACTIVE OS SWITCHER (WINDOWS vs MAC vs BOTH) -->
+        <!-- BƯỚC 1 & 2: INTERACTIVE OS SWITCHER (WINDOWS vs MAC vs BOTH) -->
         <div class="eb-motion-widget" id="ekkPromptsSection">
           <div class="eb-widget-head">
-            <span class="eb-widget-badge">💻 2 Câu Prompt Setup Chuẩn Cho Windows &amp; Mac</span>
+            <span class="eb-widget-badge">💻 Bước 1 &amp; 2 · 2 Câu Prompt Setup Chuẩn Cho Windows &amp; Mac</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" class="puzzle-preset-btn active" id="osBtnWin" onclick="window.EbookApp.switchOS('win')">🪟 Windows (2 Prompt)</button>
               <button type="button" class="puzzle-preset-btn" id="osBtnMac" onclick="window.EbookApp.switchOS('mac')">🍎 macOS (2 Prompt)</button>
@@ -1922,16 +1702,12 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
             </div>
           </div>
 
-          <!-- WINDOWS COMMANDS -->
           <div id="osPaneWin">
             <div class="ekk-os-section-banner">
               <span>🪟</span>
-              <span>BỘ 2 PROMPT SETUP CHO MÁY WINDOWS (Chạy Prompt 1 trước, xem báo cáo rồi mới chạy Prompt 2)</span>
+              <span>BỘ 2 PROMPT SETUP CHO MÁY WINDOWS (Chạy Bước 1 trước, xem báo cáo rồi mới chạy Bước 2)</span>
             </div>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">
-              <strong>Lưu ý cho Windows:</strong> Bản dựng sẵn của <code>whisper.cpp</code> chỉ hỗ trợ x64/Win32 (máy ARM64 Claude sẽ dừng và báo bạn). Không bao giờ nhảy thẳng vào cài đặt, hãy chạy Prompt 1 (Chỉ đọc) trước:
-            </p>
-            ${renderPromptCard('Prompt 1 (Windows): EKK · Kiểm tra máy Windows (Chỉ đọc)', `EKK · KIỂM TRA MÁY WINDOWS (CHỈ ĐỌC)
+            ${renderPromptCard('WINDOWS · Bước 1 · Kiểm tra máy Windows (Chỉ đọc · Dán vào Claude Code)', `EKK · KIỂM TRA MÁY WINDOWS (CHỈ ĐỌC)
 
 1. MỤC TIÊU
 Kiểm tra máy đã có các công cụ sau chưa và có chạy được không:
@@ -1967,7 +1743,7 @@ Cuối báo cáo nêu ngắn gọn:
 • Công cụ CẦN XÁC MINH và lý do.
 • Kết luận: máy này phù hợp quay "máy sạch" trực tiếp hay nên dùng máy ảo.`)}
 
-            ${renderPromptCard('Prompt 2 (Windows · Sau khi trả kết quả): EKK · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (WINDOWS)
+            ${renderPromptCard('WINDOWS · Bước 2 (Sau khi trả kết quả) · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (WINDOWS)
 
 1. MỤC TIÊU
 Cài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:
@@ -1996,16 +1772,12 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
 • Cách gỡ từng thứ nếu muốn quay lại như cũ.`)}
           </div>
 
-          <!-- MAC COMMANDS -->
           <div id="osPaneMac" style="display:none">
             <div class="ekk-os-section-banner">
               <span>🍎</span>
-              <span>BỘ 2 PROMPT SETUP CHO MÁY MAC (Chạy Prompt 1 trước, xem báo cáo rồi mới chạy Prompt 2)</span>
+              <span>BỘ 2 PROMPT SETUP CHO MÁY MAC (Chạy Bước 1 trước, xem báo cáo rồi mới chạy Bước 2)</span>
             </div>
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">
-              <strong>3 lưu ý quan trọng cho Mac:</strong> (1) <strong>Homebrew</strong> là chợ ứng dụng dòng lệnh (<a href="https://brew.sh" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">brew.sh</a>), tự gõ mật khẩu máy, tuyệt đối không đưa mật khẩu cho AI; (2) Kiểm tra <code>xcode-select -p</code> trước khi gọi <code>git --version</code>; (3) Chip Apple Silicon có sẵn bản dựng nhanh.
-            </p>
-            ${renderPromptCard('Prompt 1 (macOS): EKK · Kiểm tra máy Mac (Chỉ đọc)', `EKK · KIỂM TRA MÁY MAC (CHỈ ĐỌC)
+            ${renderPromptCard('MAC · Bước 1 · Kiểm tra máy Mac (Chỉ đọc · Dán vào Claude Code)', `EKK · KIỂM TRA MÁY MAC (CHỈ ĐỌC)
 
 1. MỤC TIÊU
 Kiểm tra máy đã có các công cụ sau chưa và có chạy được không:
@@ -2039,7 +1811,7 @@ Cuối báo cáo nêu ngắn gọn:
 • Công cụ CẦN XÁC MINH và lý do.
 • Kết luận: máy này quay "máy sạch" trực tiếp được không, hay nên tạo tài khoản người dùng macOS mới hoặc dùng máy ảo.`)}
 
-            ${renderPromptCard('Prompt 2 (macOS · Sau khi trả kết quả): EKK · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (MAC)
+            ${renderPromptCard('MAC · Bước 2 (Sau khi trả kết quả) · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (MAC)
 
 1. MỤC TIÊU
 Cài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:
@@ -2068,48 +1840,441 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
           </div>
         </div>
 
-        <h3 class="eb-h3">🎬 Bước 3: Tạo Skill <code>/ekk-phu-de</code> tự động xuất phụ đề tiếng Việt (.srt)</h3>
-        ${renderPromptCard('Bước 3: Câu lệnh tạo Skill /ekk-phu-de làm phụ đề tiếng Việt', `EKK: TẠO SKILL "ekk-phu-de" (TẠO PHỤ ĐỀ TIẾNG VIỆT)\n\n1. MỤC TIÊU\nTạo một skill cá nhân tên ekk-phu-de. Khi tôi gõ /ekk-phu-de kèm đường dẫn video, skill tạo file phụ đề .srt tiếng Việt nằm cạnh video.\n\n2. PHẠM VI\n- Lưu skill tại ~/.claude/skills/ekk-phu-de/SKILL.md (hoặc %USERPROFILE%\\.claude\\skills\\ekk-phu-de\\SKILL.md trên Windows).\n- Dùng FFmpeg, whisper-cli và model ggml-base.bin đã cài.\n- Không sửa, không ghi đè video gốc. File tạm để trong thư mục tạm và xoá sau khi xong.\n\n3. THỰC HIỆN\n- Các bước trong skill: tách âm thanh từ video (16 kHz, mono) → chạy whisper-cli với tiếng Việt, xuất .srt → đặt tên file .srt trùng tên video → báo đường dẫn.\n\n4. KIỂM TRA & 5. BÀN GIAO\nHỏi tôi một video ngắn 10 đến 20 giây có lời nói tiếng Việt, chạy thử /ekk-phu-de và kiểm tra mốc thời gian.`)}
+        <h3 class="eb-h3">🎬 Bước 3: Tạo Skill <code>/ekk-phu-de</code> làm phụ đề tiếng Việt (.srt)</h3>
+        ${renderPromptCard('Chương 4 · Bước 3 · Tạo Skill ekk-phu-de (Dán vào Claude Code)', `EKK · TẠO SKILL "ekk-phu-de" (TẠO PHỤ ĐỀ TIẾNG VIỆT)
 
-        <!-- INTERACTIVE 6-FOLDER VIDEO TREE EXPLORER -->
+1. MỤC TIÊU
+Tạo một skill cá nhân tên ekk-phu-de. Khi tôi gõ /ekk-phu-de kèm đường dẫn video, skill tạo file phụ đề .srt tiếng Việt nằm cạnh video.
+
+2. PHẠM VI
+• Lưu skill tại %USERPROFILE%\\.claude\\skills\\ekk-phu-de\\SKILL.md.
+• Dùng FFmpeg, whisper-cli và model ggml-base.bin đã cài trong %USERPROFILE%\\EKK.
+• Không sửa, không ghi đè video gốc. File tạm để trong thư mục tạm và xoá sau khi xong.
+• Không cài thêm gì. Thiếu công cụ thì báo tôi.
+
+3. THỰC HIỆN
+• Viết SKILL.md có phần mô tả (description) nói rõ khi nào dùng skill.
+• Các bước trong skill: tách âm thanh từ video (16 kHz, mono) → chạy whisper-cli với tiếng Việt, xuất .srt → đặt tên file .srt trùng tên video → báo đường dẫn.
+• Viết hướng dẫn trong skill bằng tiếng Việt dễ hiểu để tôi đọc lại được.
+
+4. KIỂM TRA
+• Hỏi tôi một video ngắn 10 đến 20 giây có lời nói tiếng Việt, rồi chạy thử /ekk-phu-de.
+• Mở file .srt, kiểm tra có chữ và có mốc thời gian.
+• Lỗi thì sửa skill và chạy lại đến khi đạt.
+
+5. BÀN GIAO
+• Đường dẫn SKILL.md, cách gọi skill, kết quả chạy thử.
+• Ghi rõ chất lượng phụ đề đạt mức nào và chỗ nào cần tôi đọc lại trước khi đăng.`)}
+
+        <div class="eb4-callout pink">
+          <strong>🍎 Lưu ý cho máy Mac:</strong> Thêm dòng này vào đầu câu lệnh trên: <code>"Máy mình là Mac: skill lưu ở ~/.claude/skills/ekk-phu-de/SKILL.md, công cụ cài qua Homebrew, model nằm ở ~/EKK/models."</code>
+        </div>
+
+        <h3 class="eb-h3">📁 Bước 4: Mỗi video một dự án, 6 ngăn giống nhau</h3>
         <div class="eb-motion-widget">
           <div class="eb-widget-head">
-            <span class="eb-widget-badge">📁 Bước 4 · Cây 6 Thư Mục Dự Án Video Chuẩn EKK (Bấm để xem quy tắc)</span>
+            <span class="eb-widget-badge">📁 Cây 6 Thư Mục Dự Án Video Chuẩn EKK (Bấm để xem quy tắc từng ngăn)</span>
           </div>
-
           <div class="folder-tree-grid">
-            <button type="button" class="folder-node-btn active" onclick="window.EbookApp.inspectFolder(1, this)">
-              <span>🔒</span><code>01_Raw</code>
-            </button>
-            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(2, this)">
-              <span>🎞️</span><code>02_Broll</code>
-            </button>
-            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(3, this)">
-              <span>👁️</span><code>03_Tham-chieu</code>
-            </button>
-            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(4, this)">
-              <span>🎨</span><code>04_Brand-guideline</code>
-            </button>
-            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(5, this)">
-              <span>🎵</span><code>05_Sound-effect</code>
-            </button>
-            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(6, this)">
-              <span>✅</span><code>06_Final</code>
-            </button>
+            <button type="button" class="folder-node-btn active" onclick="window.EbookApp.inspectFolder(1, this)"><span>🔒</span><code>01_Raw</code></button>
+            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(2, this)"><span>🎞️</span><code>02_Broll</code></button>
+            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(3, this)"><span>👁️</span><code>03_Tham-chieu</code></button>
+            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(4, this)"><span>🎨</span><code>04_Brand-guideline</code></button>
+            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(5, this)"><span>🎵</span><code>05_Sound-effect</code></button>
+            <button type="button" class="folder-node-btn" onclick="window.EbookApp.inspectFolder(6, this)"><span>✅</span><code>06_Final</code></button>
           </div>
-
-          <div id="folderInspectBox" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:13px;padding:14px 16px;font-size:13px">
-            <strong style="color:var(--primary-dark)">📁 Thư mục <code>01_Raw</code>: Video gốc vừa quay:</strong>
-            <p style="margin:4px 0 0;color:var(--text-muted)">
-              Chứa toàn bộ footage gốc từ máy quay/điện thoại. <strong>Quy tắc bất khả xâm phạm trong CLAUDE.md:</strong> AI chỉ được đọc để tách âm thanh hoặc cắt cảnh, <em>tuyệt đối không bao giờ sửa, ghi đè hay xoá file trong 01_Raw</em>.
-            </p>
+          <div id="folderDetailPanel" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:14px;padding:14px 16px;font-size:13px">
+            <strong style="color:var(--primary-dark)">🔒 01_Raw · Video gốc vừa quay</strong>
+            <p style="margin:5px 0 0;color:var(--text-muted)">Chứa toàn bộ footage gốc từ máy quay/điện thoại. <strong>Quy tắc bất khả xâm phạm trong CLAUDE.md:</strong> AI chỉ được đọc để tách âm thanh hoặc cắt cảnh, <em>tuyệt đối không bao giờ sửa, ghi đè hay xoá file trong 01_Raw</em>.</p>
           </div>
         </div>
 
-        ${renderPromptCard('Bước 4: Câu lệnh tạo bộ 6 thư mục dự án Video + CLAUDE.md bảo vệ', `EKK: TẠO THƯ MỤC DỰ ÁN VIDEO\n\n1. MỤC TIÊU\nTạo bộ thư mục chuẩn cho dự án video tên [ten-du-an],\nnằm trong [Documents/EKK-Projects] của tài khoản máy tính này.\n\n2. PHẠM VI\n- Chỉ tạo thư mục mới và file CLAUDE.md. Không di chuyển, đổi tên, xoá file có sẵn.\n- Nếu thư mục dự án đã tồn tại: dừng, báo tôi, không ghi đè.\n- Tên thư mục giữ đúng như dưới đây: không dấu, không khoảng trắng.\n\n3. THỰC HIỆN\nTạo đúng 6 thư mục:\n01_Raw: video gốc vừa quay\n02_Broll: cảnh phụ chèn minh hoạ\n03_Tham-chieu: video mẫu để học phong cách\n04_Brand-guideline: hồ sơ thương hiệu, logo, màu, font\n05_Sound-effect: nhạc nền, hiệu ứng âm thanh\n06_Final: video đã xuất\nTạo CLAUDE.md ở thư mục gốc dự án, ghi ngắn gọn (dưới 30 dòng):\n- Mỗi thư mục dùng để chứa gì.\n- Không bao giờ sửa, ghi đè hoặc xoá file trong 01_Raw.\n- Video xuất ra chỉ lưu trong 06_Final; file tạm không để lẫn vào các thư mục trên.\n- 03_Tham-chieu chỉ để học phong cách, không cắt ghép vào video thành phẩm.\n- Luôn đọc 04_Brand-guideline trước khi làm chữ, màu, phụ đề.\n\n4. KIỂM TRA & 5. BÀN GIAO\nLiệt kê lại cây thư mục vừa tạo, xác nhận đủ 6 thư mục và nội dung CLAUDE.md.`)}
+        ${renderPromptCard('Chương 4 · Bước 4 · Câu lệnh tạo 6 thư mục dự án video + CLAUDE.md (Claude Code)', `EKK · TẠO THƯ MỤC DỰ ÁN VIDEO
+
+1. MỤC TIÊU
+Tạo bộ thư mục chuẩn cho dự án video tên [ten-du-an],
+nằm trong [Documents/EKK-Projects] của tài khoản máy tính này.
+
+2. PHẠM VI
+• Chỉ tạo thư mục mới và file CLAUDE.md. Không di chuyển, đổi tên, xoá file có sẵn.
+• Nếu thư mục dự án đã tồn tại: dừng, báo tôi, không ghi đè.
+• Tên thư mục giữ đúng như dưới đây: không dấu, không khoảng trắng.
+
+3. THỰC HIỆN
+Tạo đúng 6 thư mục:
+01_Raw: video gốc vừa quay
+02_Broll: cảnh phụ chèn minh hoạ
+03_Tham-chieu: video mẫu để học phong cách
+04_Brand-guideline: hồ sơ thương hiệu, logo, màu, font
+05_Sound-effect: nhạc nền, hiệu ứng âm thanh
+06_Final: video đã xuất
+
+Tạo CLAUDE.md ở thư mục gốc dự án, ghi ngắn gọn (dưới 30 dòng):
+• Mỗi thư mục dùng để chứa gì.
+• Không bao giờ sửa, ghi đè hoặc xoá file trong 01_Raw.
+• Video xuất ra chỉ lưu trong 06_Final; file tạm không để lẫn vào các thư mục trên.
+• 03_Tham-chieu chỉ để học phong cách, không cắt ghép vào video thành phẩm.
+• Luôn đọc 04_Brand-guideline trước khi làm chữ, màu, phụ đề.
+
+4. KIỂM TRA
+Liệt kê lại cây thư mục vừa tạo, xác nhận đủ 6 thư mục và CLAUDE.md.
+
+5. BÀN GIAO
+Đường dẫn thư mục dự án, cây thư mục, nội dung CLAUDE.md.`)}
+
+        <h3 class="eb-h3">🎞️ Bước 5: Ra lệnh thế nào để ra video đẹp (Công thức 6 ô)</h3>
+        <div class="eb4-grid-3">
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 1 · Nền tảng</span>
+            <h4>Khung hình &amp; Thời lượng</h4>
+            <p>TikTok, Reels hay YouTube; tỉ lệ 9:16 hay 16:9; dài bao nhiêu giây.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 2 · Nguồn</span>
+            <h4>Cảnh quay đầu vào</h4>
+            <p>Lấy cảnh nào trong <code>01_Raw</code> và <code>02_Broll</code>.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 3 · Phong cách</span>
+            <h4>Nhịp cắt &amp; Nhận diện</h4>
+            <p>Nhịp cắt theo <code>03_Tham-chieu</code>; chữ, màu theo <code>04_Brand-guideline</code>.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 4 · Âm thanh</span>
+            <h4>Giọng nói &amp; Nhạc nền</h4>
+            <p>Nhạc trong <code>05_Sound-effect</code> nhỏ hơn giọng; giọng đều âm lượng.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 5 · Chữ &amp; Phụ đề</span>
+            <h4>Dễ đọc trên điện thoại</h4>
+            <p>Cỡ to, nằm 1/3 dưới, không che mặt nhân vật.</p>
+          </div>
+          <div class="eb4-card">
+            <span class="c-eyebrow">Ô 6 · Đầu ra &amp; Duyệt</span>
+            <h4>Kế hoạch trước khi xuất</h4>
+            <p>Xuất vào <code>06_Final</code>; nói kế hoạch trước, gửi 5 khung hình để duyệt.</p>
+          </div>
+        </div>
+        <div class="eb4-callout">
+          <strong>💡 Nguyên tắc vàng khi dựng video bằng AI:</strong> Luôn bắt Claude nói kế hoạch dựng trước (giây nào giữ, giây nào cắt) và chờ bạn đồng ý. <strong>Sửa kế hoạch rẻ hơn sửa video.</strong>
+        </div>
+
+        ${renderPromptCard('Chương 4 · Bước 5 · Câu lệnh dựng video mẫu (Claude Code · mở trong thư mục dự án video)', `Dựng video trong 01_Raw thành bản ngắn cho TikTok.
+• Khung 9:16, 1080x1920, dài 30 đến 45 giây.
+• Giữ đoạn nói rõ ý nhất. Cắt khoảng lặng dài và câu nói vấp.
+• Nhịp cắt theo video mẫu trong 03_Tham-chieu. Chữ và màu theo 04_Brand-guideline.
+• Phụ đề tiếng Việt bằng skill ekk-phu-de: chữ to, nằm 1/3 dưới, không che mặt.
+• Nhạc nền trong 05_Sound-effect, nhỏ hơn giọng nói. Giọng nói đều âm lượng.
+• Xuất vào 06_Final, tên file có ngày. Không sửa file gốc.
+
+Trước khi làm: liệt kê kế hoạch dựng từng đoạn (giây nào giữ, giây nào cắt) và chờ mình đồng ý.
+Làm xong: chụp 5 khung hình ở các mốc để mình xem, báo những chỗ bạn chưa chắc.`)}
+
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          <strong>Sửa như nói với thợ:</strong> <code>"Đoạn giây 12 đến 15 bỏ đi."</code> · <code>"Phụ đề to hơn, đổi màu theo màu chính."</code>
+        </p>
 
         <div class="part-nav-footer" style="margin-top:24px">
-          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('cheatsheet')">← Thẻ lệnh bỏ túi</button>
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch3')">← Chương 3: Làm web &amp; Skill</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch5')">
+            <span>Tiếp theo: Chương 5 · .md và JSON</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 5: .MD VÀ JSON (Khi nào dùng loại nào) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch5">
+        <div class="eb-meta-strip">
+          <div class="eb-meta-item">
+            <small>Markdown (.md)</small>
+            <strong>Người đọc dễ, AI đọc tốt · Dùng thường xuyên</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>JSON</small>
+            <strong>Phần mềm đọc chính xác · Dùng khi công cụ yêu cầu</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Word / PDF / Excel</small>
+            <strong>Dùng khi gửi khách hàng, in ấn hoặc cộng trừ số liệu</strong>
+          </div>
+        </div>
+
+        <h2 class="eb-h2">Chương 5: File .md và JSON (Khi nào dùng loại nào?)</h2>
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Tiêu chí</th><th>Markdown (.md)</th><th>JSON</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Ai đọc</strong></td><td>Người đọc dễ, AI cũng đọc tốt</td><td>Phần mềm đọc chính xác; người đọc hơi khó</td></tr>
+              <tr><td><strong>Trông thế nào</strong></td><td><code># Tiêu đề</code>, <code>**chữ đậm**</code>, gạch đầu dòng, bảng</td><td><code>{ "tên ô": "giá trị" }</code> trong ngoặc nhọn</td></tr>
+              <tr><td><strong>Dùng khi</strong></td><td>Hồ sơ, ghi chú, file bàn giao, tài liệu cho Project</td><td>Đưa vào web, bảng tính, công cụ tự động, file 15 câu</td></tr>
+              <tr><td><strong>Ví dụ trong khóa</strong></td><td><code>CLAUDE.md</code> tổng, Brand Guideline <code>.md</code>, <code>BAN_GIAO.md</code></td><td>JSON khảo sát 15 câu, danh sách sản phẩm</td></tr>
+              <tr><td><strong>Người mới</strong></td><td><strong>Dùng thường xuyên</strong></td><td>Chỉ khi một công cụ yêu cầu</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="eb-h3">📄 Muốn lưu lại và dùng lại cho AI: xin file .md</h3>
+        ${renderPromptCard('Chương 5 · Câu lệnh xuất file Markdown (.md)', `Tổng hợp Hồ sơ thương hiệu vừa phỏng vấn thành Markdown, có tiêu đề cho từng phần.
+Lưu thành file ho-so-thuong-hieu.md để tôi tải về.`)}
+        <p class="eb-p" style="font-size:13px;color:var(--text-muted)">
+          Mở bằng Notepad hay TextEdit đều đọc được, chép sang chỗ khác không bị vỡ tiêu đề và bảng.
+        </p>
+
+        <h3 class="eb-h3">🧩 Muốn đưa vào web, bảng tính, công cụ tự động: xin JSON</h3>
+        ${renderPromptCard('Chương 5 · Câu lệnh chuyển bảng giá sang JSON chuẩn', `Từ bảng giá tôi gửi, liệt kê tất cả sản phẩm dưới dạng JSON.
+Mỗi sản phẩm gồm: ten_san_pham, gia (số, đơn vị đồng), don_vi, mo_ta_ngan (dưới 15 chữ).
+Chỉ trả JSON, không thêm lời giải thích. Không tự bịa sản phẩm không có trong bảng giá.`)}
+
+        <h3 class="eb-h3">⚖️ Không bắt buộc: Cùng 1 câu lệnh 4 mảnh viết bằng Chữ vs JSON</h3>
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Mảnh</th><th>Viết bằng chữ (Công thức 4 mảnh)</th><th>Viết bằng JSON</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Vai trò</strong></td><td>Bạn là chuyên gia marketing cho tiệm nhỏ.</td><td><code>"vai_tro": "chuyên gia marketing cho tiệm nhỏ"</code></td></tr>
+              <tr><td><strong>Bối cảnh</strong></td><td>Tôi có tiệm bánh handmade ở Đà Nẵng, khách là mẹ bỉm 25 đến 40 tuổi.</td><td><code>"boi_canh": "tiệm bánh handmade ở Đà Nẵng, khách là mẹ bỉm 25 đến 40 tuổi"</code></td></tr>
+              <tr><td><strong>Việc</strong></td><td>Hãy viết 5 câu khẩu hiệu.</td><td><code>"nhiem_vu": "viết 5 câu khẩu hiệu"</code></td></tr>
+              <tr><td><strong>Kết quả</strong></td><td>Mỗi câu dưới 10 chữ, giọng ấm áp, kèm 1 dòng giải thích.</td><td><code>"ket_qua": "mỗi câu dưới 10 chữ, giọng ấm áp, kèm 1 dòng giải thích"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="eb4-callout pink">
+          <strong>💡 Kết luận gọn:</strong> Hai cách cho kết quả như nhau. JSON chỉ giúp không sót ô nào, không làm Claude thông minh hơn. <strong>Viết bằng chữ là đủ.</strong>
+        </div>
+
+        <div class="part-nav-footer" style="margin-top:24px">
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch4')">← Chương 4: Edit video</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch6')">
+            <span>Tiếp theo: Chương 6 · Dùng tiết kiệm</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 6: DÙNG TIẾT KIỆM (Hết lượt · CLAUDE.md <50 dòng · /compact /clear /rewind · Reset 60%) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch6">
+        <div class="eb-meta-strip">
+          <div class="eb-meta-item">
+            <small>Quản lý lượt dùng</small>
+            <strong>Làm mới sau 5 giờ · Pro ít nhất gấp 5 lần Free</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Claude Code</small>
+            <strong>CLAUDE.md &lt;50 dòng · /compact · /clear · /rewind</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Điểm vàng Context</small>
+            <strong>Reset thủ công ở mức 60% Context</strong>
+          </div>
+        </div>
+
+        <h2 class="eb-h2">Chương 6: Dùng tiết kiệm &amp; Giữ Claude luôn thông minh</h2>
+
+        <h3 class="eb-h3">🔋 1. Hết lượt dùng thì làm gì?</h3>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Giới hạn hoạt động thế nào</span>
+            <h4>⏱️ Theo chu kỳ 5 giờ &amp; theo tuần</h4>
+            <p>• <strong>Gói miễn phí:</strong> Làm mới sau mỗi 5 giờ.<br>• <strong>Gói trả phí:</strong> Tính theo phiên 5 giờ và theo tuần (xem giờ tại <code>Settings › Usage</code>).<br>• <strong>Gói Pro:</strong> Ít nhất gấp 5 lần gói miễn phí mỗi phiên.</p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">5 mẹo dùng lâu hơn</span>
+            <h4>💡 Tiết kiệm lượt cực hiệu quả</h4>
+            <p>• Gộp nhiều câu hỏi vào một tin nhắn.<br>• Mỗi việc một cuộc trò chuyện mới.<br>• Cất tài liệu dùng nhiều lần trong Project.<br>• Ngày học: để dành lượt trước giờ học.<br>• <strong>Không đổi model giữa phiên</strong> (đổi là đọc lại từ đầu).</p>
+          </div>
+        </div>
+
+        <h3 class="eb-h3">⚡ 2. Trong Claude Code: Giữ Claude nhanh và thông minh</h3>
+        ${renderPromptCard('Chương 6 · Giữ file CLAUDE.md luôn ngắn dưới 50 dòng (Claude Code)', `Thêm vào CLAUDE.md quy tắc này: "Mỗi khi thêm gì vào file này, nếu file dài quá 50 dòng thì đề nghị mình rút gọn trước, và chỉ rút gọn khi mình đồng ý."`)}
+
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Lệnh / File</th><th>Tác dụng thực chiến</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/compact</code></td><td>Tóm tắt cuộc trò chuyện thành một trang ngắn khi context đầy.</td></tr>
+              <tr><td><code>/clear</code></td><td>Làm sạch toàn bộ context, bắt đầu việc mới trên bàn sạch.</td></tr>
+              <tr><td><code>/rewind</code> (hoặc <code>/RE</code>)</td><td>Claude trả lời sai: quay về tin trước, xóa phần sai. Đừng nhắn thêm "thử lại đi".</td></tr>
+              <tr><td><code>AGENTS.md</code></td><td>Chuyển dự án sang AI khác: nhờ Claude làm file này và một file bàn giao <code>.md</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="eb-h3">🟡 3. Reset thủ công ở mức 60% context</h3>
+        <div class="eb-motion-widget">
+          <div class="eb-widget-head">
+            <span class="eb-widget-badge">⚡ Mô Phỏng Thanh Context (60% Điểm Vàng vs 95% Tự Nén)</span>
+            <small style="font-size:12px;color:var(--text-muted);font-weight:700">Bấm chọn mức Context để xem cách xử lý</small>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.setContextLevel(30)">🟢 30% Context (Đang sạch)</button>
+            <button type="button" class="puzzle-preset-btn active" onclick="window.EbookApp.setContextLevel(60)">🟡 60% Context (Reset ở đây!)</button>
+            <button type="button" class="puzzle-preset-btn" onclick="window.EbookApp.setContextLevel(95)">🔴 95% Context (Tự nén, kết quả tệ hơn)</button>
+          </div>
+          <div class="ctx-meter-track">
+            <div class="ctx-meter-fill" id="ctxMeterFill" style="width:60%;background:linear-gradient(90deg,#D89824,#C82061)"></div>
+          </div>
+          <div id="ctxAdviceBox" style="background:#fff;border:1.5px solid #F1CAD8;border-radius:13px;padding:14px 16px;font-size:13px">
+            <strong style="color:var(--primary-dark)">🟡 Mức 60% Context: Reset thủ công 4 bước:</strong>
+            <ol style="padding-left:20px;margin-top:6px;line-height:1.65">
+              <li>Nhờ Claude tóm tắt ngắn gọn việc đã làm.</li>
+              <li>Copy đoạn tóm tắt đó lại.</li>
+              <li>Gõ <code>/clear</code> để làm sạch context.</li>
+              <li>Dán bản tóm tắt vào khung mới rồi làm tiếp!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="part-nav-footer" style="margin-top:24px">
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch5')">← Chương 5: .md &amp; JSON</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('ch7')">
+            <span>Tiếp theo: Chương 7 · Trước khi tắt máy</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- CHƯƠNG 7: TRƯỚC KHI TẮT MÁY (File bàn giao BAN_GIAO.md) -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_ch7">
+        <div class="eb-meta-strip">
+          <div class="eb-meta-item">
+            <small>Cơ chế bộ nhớ đệm</small>
+            <strong>Claude giữ phần đã đọc khoảng 5 phút</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Giải pháp tiết kiệm</small>
+            <strong>Tạo file BAN_GIAO.md tối đa 1 trang trước khi nghỉ</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Khi mở lại máy</small>
+            <strong>Mở phiên mới + gửi file BAN_GIAO.md làm tiếp ngay</strong>
+          </div>
+        </div>
+
+        <h2 class="eb-h2">Chương 7: Trước khi tắt máy (File bàn giao BAN_GIAO.md)</h2>
+        <div class="eb4-grid-2">
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Vì sao cần làm</span>
+            <h4>⏱️ Bộ nhớ đệm 5 phút</h4>
+            <p>Claude giữ phần đã đọc trong bộ nhớ đệm khoảng <strong>5 phút</strong>. Quay lại sau lâu hơn, tin nhắn tiếp theo phải đọc lại cả cuộc trò chuyện dài, rất tốn lượt.</p>
+          </div>
+          <div class="eb4-card white">
+            <span class="c-eyebrow">Cách làm cực nhanh</span>
+            <h4>📄 Bàn giao trong 10 giây</h4>
+            <p><strong>Trước khi tắt máy:</strong> Nhờ Claude viết <code>BAN_GIAO.md</code>.<br><strong>Khi mở lại:</strong> Mở cuộc trò chuyện mới, gửi file kèm câu: <code>"Đọc BAN_GIAO.md rồi làm tiếp bước tiếp theo."</code></p>
+          </div>
+        </div>
+
+        ${renderPromptCard('Chương 7 · Câu lệnh tạo file BAN_GIAO.md trước khi tắt máy (Chat hoặc Claude Code)', `Trước khi mình tắt máy, tổng hợp phiên làm việc này thành file BAN_GIAO.md gồm:
+1. Mục tiêu đang làm.
+2. Việc đã xong, kèm tên file đã tạo hoặc sửa.
+3. Quyết định đã chốt và lý do.
+4. Việc còn dở và bước tiếp theo cụ thể.
+5. Lỗi hoặc điều cần lưu ý.
+6. Một câu lệnh mở đầu để mình dán vào phiên mới và làm tiếp.
+Viết ngắn gọn, tối đa 1 trang.`)}
+
+        ${renderPromptCard('Câu lệnh mở phiên mới hôm sau (gửi kèm file BAN_GIAO.md)', `Đọc BAN_GIAO.md rồi làm tiếp bước tiếp theo.`)}
+
+        <div class="part-nav-footer" style="margin-top:24px">
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch6')">← Chương 6: Dùng tiết kiệm</button>
+          <button type="button" class="btn-step-next" onclick="window.EbookApp.switchChapter('cheatsheet')">
+            <span>Tiếp theo: Tra nhanh &amp; Kiểm tra trước khi đăng</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- TRA NHANH: THẺ CÂU LỆNH BỎ TÚI · 7 LỖI THƯỜNG GẶP · KIỂM TRA TRƯỚC KHI ĐĂNG -->
+      <!-- ================================================================ -->
+      <article class="eb-module" id="ebMod_cheatsheet">
+        <div class="eb-meta-strip">
+          <div class="eb-meta-item">
+            <small>Tra cứu nhanh</small>
+            <strong>10 Thẻ câu lệnh bỏ túi</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Phòng tránh lỗi</small>
+            <strong>7 Lỗi thường gặp &amp; cách sửa dứt điểm</strong>
+          </div>
+          <div class="eb-meta-item">
+            <small>Trước khi đăng</small>
+            <strong>Checklist 6 mục &amp; Câu lệnh soát bài</strong>
+          </div>
+        </div>
+
+        <h2 class="eb-h2">Tra nhanh: Thẻ câu lệnh bỏ túi &amp; Kiểm tra trước khi đăng</h2>
+
+        <h3 class="eb-h3">⚡ 10 Thẻ câu lệnh bỏ túi</h3>
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Muốn</th><th>Nói với Claude</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Giao việc rõ ràng</strong></td><td><code>"Bạn là [vai trò]. Tôi là [bối cảnh]. Hãy [việc]. Kết quả: [yêu cầu]."</code></td></tr>
+              <tr><td><strong>Tìm hiểu thị trường</strong></td><td><code>"Tìm trên web... trình bày thành bảng, ghi nguồn cho từng ý."</code></td></tr>
+              <tr><td><strong>Để AI hỏi mình</strong></td><td><code>"Phỏng vấn tôi 10 câu, mỗi lần 1 câu, rồi lưu thành file CLAUDE.md tổng."</code></td></tr>
+              <tr><td><strong>Chưa biết trả lời</strong></td><td><code>"Tôi chưa biết, gợi ý cho tôi 3 lựa chọn."</code></td></tr>
+              <tr><td><strong>Nhờ phản biện</strong></td><td><code>"Hãy đóng vai người phản biện thẳng thắn. Không khen xã giao. Chỉ ra điểm mù của mình."</code></td></tr>
+              <tr><td><strong>Sửa kết quả</strong></td><td><code>"Chưa đúng ý. Tôi muốn [cụ thể]. Viết lại."</code> (Sai nhiều lần: dùng 4K)</td></tr>
+              <tr><td><strong>Ghi rõ chỗ AI đoán</strong></td><td><code>"Phần nào bạn suy luận, hãy ghi rõ là (AI suy luận)."</code></td></tr>
+              <tr><td><strong>Kiểm tra độ tin cậy</strong></td><td><code>"Ý nào bạn chưa chắc chắn? Đánh dấu giúp tôi."</code></td></tr>
+              <tr><td><strong>Làm web</strong></td><td><code>"Dựa vào Hồ sơ thương hiệu, làm trang web giới thiệu một trang gồm..."</code></td></tr>
+              <tr><td><strong>Đóng gói cách làm</strong></td><td><code>"Tôi muốn tạo một skill từ cách làm [việc] mà tôi hay làm."</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="eb-h3">🛠️ 7 Lỗi thường gặp</h3>
+        <div class="eb-table-wrap">
+          <table class="eb-table">
+            <thead>
+              <tr><th>Lỗi</th><th>Vì sao</th><th>Cách sửa</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hỏi một câu quá ngắn</td><td>AI phải đoán, trả lời chung chung</td><td>Dùng <strong>công thức 4 mảnh</strong> (Chương 2)</td></tr>
+              <tr><td>Tin hết mọi con số AI đưa</td><td>AI có thể nhầm hoặc bịa</td><td>Mở link nguồn kiểm tra; bắt ghi <code>(AI suy luận)</code></td></tr>
+              <tr><td>Mỗi lần kể lại từ đầu</td><td>Không dùng Project</td><td>Cất Hồ sơ vào <strong>Project</strong> (Chương 1)</td></tr>
+              <tr><td>Giao việc ngay, không để AI hỏi</td><td>AI thiếu thông tin nên đoán</td><td>Để <strong>AI phỏng vấn trước</strong> (Chương 1 &amp; 2)</td></tr>
+              <tr><td>AI sai mà chỉ nói "làm lại đi"</td><td>AI không biết sai ở đâu</td><td>Dùng <strong>công thức 4K</strong> (Chương 2)</td></tr>
+              <tr><td>Một cuộc trò chuyện dài cả tuần</td><td>Càng dài càng dễ lẫn, hết lượt nhanh</td><td>Mỗi việc một cuộc trò chuyện mới</td></tr>
+              <tr><td>Đăng nguyên văn AI viết</td><td>Nghe giống máy, mất giọng riêng</td><td>Đọc to, sửa bằng lời của mình</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="eb-h3">✅ Tra nhanh: Kiểm tra trước khi đăng</h3>
+        <ul class="eb4-checklist">
+          <li><span>✓</span>Giá, khuyến mãi, giờ mở cửa, số điện thoại đúng hôm nay</li>
+          <li><span>✓</span>Không hứa quá: "tốt nhất", "chữa khỏi", "cam kết 100%"</li>
+          <li><span>✓</span>Cảm nhận khách là câu thật, đã ẩn tên hoặc xin phép</li>
+          <li><span>✓</span>Không sót [CẦN BỔ SUNG], [CHƯA ĐỌC RÕ], (AI suy luận)</li>
+          <li><span>✓</span>Đọc to một lần: nghe giống mình, không giống máy</li>
+          <li><span>✓</span>Web: mở trên điện thoại, bấm thử Zalo, số điện thoại, link</li>
+        </ul>
+
+        ${renderPromptCard('Tra nhanh · Câu lệnh nhờ Claude soát bài trước khi đăng (Claude Desktop · Chat)', `Soát bài này trước khi mình đăng. Liệt kê: những chỗ có con số, giá, lời hứa, lời khen cần mình kiểm tra lại; câu nào nghe giống máy viết. Không viết lại, chỉ liệt kê kèm lý do.`)}
+
+        <div class="eb4-callout dark">
+          <strong>🚀 VIỆC ĐẦU TIÊN SAU BUỔI HỌC:</strong><br>
+          Mở Project của bạn và giao cho Claude một việc thật: <strong>một bài đăng, một tin trả lời khách, hoặc một trang web.</strong> Sai thì sửa bằng <strong>4K</strong>.
+        </div>
+
+        <div class="part-nav-footer" style="margin-top:24px">
+          <button type="button" class="btn-step-prev" onclick="window.EbookApp.switchChapter('ch7')">← Chương 7: Trước khi tắt máy</button>
           <button type="button" class="btn-step-next" onclick="window.EbookApp.scrollToBot()">
             <span>🤖 Hỏi đáp với Bot Trợ Lý Ebook</span>
             <span>↓</span>
@@ -2118,7 +2283,6 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
       </article>
     `;
   }
-
   // ==========================================================================
   // INTERACTIVE CONTROLLERS & MOTION GRAPHIC HANDLERS
   // ==========================================================================
@@ -2141,7 +2305,7 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
     4: {
       step: 'Bước 4 / 4 · KHÓA QUY TẮC VÀO PROJECT',
       title: 'Biến bài học thành quy tắc ngắn ghi vào Project để lần sau không bao giờ sai lại',
-      desc: '✅ Khóa quy tắc: <strong>"Cho mình một quy tắc ngắn 1 dòng để ghi vào phần Hướng dẫn (Instructions) của Project (Bài 4)."</strong>'
+      desc: '✅ Khóa quy tắc: <strong>"Cho mình một quy tắc ngắn 1 dòng để ghi vào phần Hướng dẫn (Instructions) của Project (Chương 1)."</strong>'
     }
   };
 
@@ -2174,16 +2338,16 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
 
   const INTERVIEW_TURNS = [
     {
-      q: '🤖 Claude hỏi (Câu 3/12): Có kỷ niệm hay câu chuyện làm nghề nào khiến chị nhớ mãi không?',
-      a: '👩🏻‍🍳 Chị Mai trả lời: Có lần một bé bị tiểu đường thai kỳ của mẹ, mẹ bé đặt bánh chuối yến mạch không đường của mình rồi nhắn cảm ơn vì lâu lắm mới dám ăn bánh ngon.'
+      q: '🤖 Claude hỏi (Câu 3/10): Bạn bán sản phẩm hoặc dịch vụ gì, giá khoảng bao nhiêu?',
+      a: '👩🏻‍🍳 Chị Mai trả lời: Mình bán bánh chuối yến mạch, bánh biscotti ít đường, giá từ 45.000đ đến 180.000đ mỗi hộp, làm mới trong ngày và giao tận nhà ở Đà Nẵng.'
     },
     {
-      q: '🤖 Claude hỏi (Câu 4/12): Điều gì chị cam kết KHÔNG BAO GIỜ làm hoặc nói khi bán bánh?',
-      a: '👩🏻‍🍳 Chị Mai trả lời: Mình không bao giờ dùng đường hóa học rẻ tiền và không bao giờ quảng cáo bánh ăn vào giảm cân thần tốc.'
+      q: '🤖 Claude hỏi (Câu 6/10): Bạn khác người cùng nghề ở điểm nào?',
+      a: '👩🏻‍🍳 Chị Mai trả lời: Mình không dùng đường hóa học rẻ tiền, dùng vị ngọt thanh từ trái cây và luôn ghi rõ thành phần từng loại bánh.'
     },
     {
-      q: '🤖 Claude hỏi (Câu 5/12): Khi nói chuyện với khách, chị muốn khách cảm nhận chị là người thế nào?',
-      a: '👩🏻‍🍳 Chị Mai trả lời: Chân thật, ấm áp như người chị trong bếp, luônxưng Mai và gọi khách là chị hoặc mẹ.'
+      q: '🤖 Claude hỏi (Câu 10/10): Giọng nói của bạn ra sao, điều gì bạn không bao giờ nói?',
+      a: '👩🏻‍🍳 Chị Mai trả lời: Chân thật, ấm áp như người chị trong bếp, luôn xưng Mai và gọi khách là chị hoặc mẹ. Không bao giờ quảng cáo bánh giảm cân thần tốc.'
     }
   ];
   let interviewIdx = 0;
@@ -2207,7 +2371,7 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
     4: {
       code: '04_Brand-guideline',
       title: 'Hồ sơ thương hiệu (.md), Logo, Bảng màu, Font',
-      desc: 'Nơi đặt file <code>ho-so-thuong-hieu.md</code> và Brand Guideline từ bài khảo sát 15 câu (Bài 4). Claude luôn đọc thư mục này trước khi tạo phụ đề hoặc chèn màu chữ.'
+      desc: 'Nơi đặt file <code>ho-so-thuong-hieu.md</code> và Brand Guideline từ bài khảo sát 15 câu (Chương 3). Claude luôn đọc thư mục này trước khi tạo phụ đề hoặc chèn màu chữ.'
     },
     5: {
       code: '05_Sound-effect',
@@ -2291,6 +2455,8 @@ Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên
     },
 
     switchChapter(chapterId) {
+      chapterId = LEGACY_CHAPTER_MAP[chapterId] || chapterId;
+      if (!CHAPTERS.some(c => c.id === chapterId)) chapterId = 'prep';
       activeChapter = chapterId;
       visitedChapters.add(chapterId);
 
