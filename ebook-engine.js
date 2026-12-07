@@ -34,9 +34,19 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
+    const wrapSlot = (slot, tail = '') => {
+      const plain = slot.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      if (plain.length > 62) {
+        return `<span class="var-Slot var-Slot-long">${slot}</span>${tail}`;
+      }
+      if (tail) {
+        return `<span class="var-Slot-unit"><span class="var-Slot">${slot}</span>${tail}</span>`;
+      }
+      return `<span class="var-Slot">${slot}</span>`;
+    };
     return escaped
-      .replace(/(\[[^\]]+\])/g, '<span class="var-Slot">$1</span>')
-      .replace(/(&lt;[^&]+&gt;)/g, '<span class="var-Slot">$1</span>');
+      .replace(/(\[[^\]]+\])([.,;:?!])?/g, (_, slot, tail) => wrapSlot(slot, tail || ''))
+      .replace(/(&lt;[^&]+&gt;)(\.[a-zA-Z0-9.-]+|[.,;:?!])?/g, (_, slot, tail) => wrapSlot(slot, tail || ''));
   }
 
   // Build Copyable Prompt Card HTML
@@ -1829,34 +1839,251 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
           </table>
         </div>
 
-        <!-- INTERACTIVE OS SWITCHER (WINDOWS vs MAC) -->
-        <div class="eb-motion-widget">
+        <!-- 2 KHUNG VIDEO SETUP XEM TRỰC TIẾP TRÊN WEB (WINDOWS & MACOS) -->
+        <div class="ekk-setup-video-section">
+          <div class="ekk-setup-video-top">
+            <div class="ekk-setup-video-top-title">
+              <h4>🎬 Video Hướng Dẫn Setup Trực Tiếp (Windows &amp; macOS)</h4>
+              <small>Bấm Play xem trực tiếp Full HD ngay tại web (có nút <strong>Phóng to</strong> xem toàn màn hình), sau đó copy 2 câu Prompt bên dưới.</small>
+            </div>
+          </div>
+
+          <div class="ekk-setup-video-grid">
+            <!-- VIDEO 1: WINDOWS -->
+            <div class="ekk-video-card">
+              <div class="ekk-video-card-head">
+                <div class="ekk-video-card-title">
+                  <div class="ekk-os-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#C82061"><path d="M3 5.55 10.35 4.5v7.05H3V5.55Zm8.45-1.2L21 3v8.55h-9.55V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.45 0H21V21l-9.55-1.35V12.6Z"/></svg>
+                  </div>
+                  <div>
+                    <strong>Setup Windows</strong>
+                    <span>11:05 · Full HD 1080p</span>
+                  </div>
+                </div>
+                <button type="button" class="ekk-video-expand-btn" onclick="window.EbookApp.openVideoTheater('win')">⛶ Phóng to</button>
+              </div>
+              <div class="ekk-video-frame">
+                <video
+                  id="ekkVideoWin"
+                  class="ekk-native-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/video/poster_win.jpg"
+                  onplay="window.EbookApp.onSetupVideoPlay('win')">
+                  <source src="assets/video/setup_win.mp4" type="video/mp4">
+                  Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                </video>
+              </div>
+              <div class="ekk-video-card-foot">
+                <small>Win 10/11 · WinGet</small>
+                <button type="button" class="ekk-jump-prompt-btn" onclick="window.EbookApp.switchOS('win', true)">📋 2 Prompt Windows ↓</button>
+              </div>
+            </div>
+
+            <!-- VIDEO 2: MACOS -->
+            <div class="ekk-video-card">
+              <div class="ekk-video-card-head">
+                <div class="ekk-video-card-title">
+                  <div class="ekk-os-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#701A39"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83ZM15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3Z"/></svg>
+                  </div>
+                  <div>
+                    <strong>Setup macOS</strong>
+                    <span>09:15 · Full HD 1080p</span>
+                  </div>
+                </div>
+                <button type="button" class="ekk-video-expand-btn" onclick="window.EbookApp.openVideoTheater('mac')">⛶ Phóng to</button>
+              </div>
+              <div class="ekk-video-frame">
+                <video
+                  id="ekkVideoMac"
+                  class="ekk-native-video"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="assets/video/poster_mac.jpg"
+                  onplay="window.EbookApp.onSetupVideoPlay('mac')">
+                  <source src="assets/video/setup_mac.mp4" type="video/mp4">
+                  Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                </video>
+              </div>
+              <div class="ekk-video-card-foot">
+                <small>Apple Silicon &amp; Intel</small>
+                <button type="button" class="ekk-jump-prompt-btn" onclick="window.EbookApp.switchOS('mac', true)">📋 2 Prompt macOS ↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEATER LIGHTBOX MODAL FOR FULLSCREEN VIEWING ON WEB -->
+        <div class="ekk-video-theater" id="ekkVideoTheater" onclick="if(event.target===this) window.EbookApp.closeVideoTheater()">
+          <div class="ekk-theater-dialog">
+            <div class="ekk-theater-bar">
+              <strong id="ekkTheaterTitle">🎬 Video Setup Full HD</strong>
+              <button type="button" class="ekk-theater-close" onclick="window.EbookApp.closeVideoTheater()">✕ Đóng</button>
+            </div>
+            <div class="ekk-theater-stage">
+              <video id="ekkTheaterPlayer" controls playsinline preload="metadata"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE OS SWITCHER (WINDOWS vs MAC vs BOTH) -->
+        <div class="eb-motion-widget" id="ekkPromptsSection">
           <div class="eb-widget-head">
-            <span class="eb-widget-badge">💻 Chọn Hệ Điều Hành Của Bạn (Windows / macOS)</span>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="puzzle-preset-btn active" id="osBtnWin" onclick="window.EbookApp.switchOS('win')">🪟 Máy Windows (WinGet)</button>
-              <button type="button" class="puzzle-preset-btn" id="osBtnMac" onclick="window.EbookApp.switchOS('mac')">🍎 Máy Mac (Homebrew)</button>
+            <span class="eb-widget-badge">💻 2 Câu Prompt Setup Chuẩn Cho Windows &amp; Mac</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="puzzle-preset-btn active" id="osBtnWin" onclick="window.EbookApp.switchOS('win')">🪟 Windows (2 Prompt)</button>
+              <button type="button" class="puzzle-preset-btn" id="osBtnMac" onclick="window.EbookApp.switchOS('mac')">🍎 macOS (2 Prompt)</button>
+              <button type="button" class="puzzle-preset-btn" id="osBtnBoth" onclick="window.EbookApp.switchOS('both')">📑 Xem cả Win &amp; Mac</button>
             </div>
           </div>
 
           <!-- WINDOWS COMMANDS -->
           <div id="osPaneWin">
+            <div class="ekk-os-section-banner">
+              <span>🪟</span>
+              <span>BỘ 2 PROMPT SETUP CHO MÁY WINDOWS (Chạy Prompt 1 trước, xem báo cáo rồi mới chạy Prompt 2)</span>
+            </div>
             <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">
-              <strong>Lưu ý cho Windows:</strong> Bản dựng sẵn của <code>whisper.cpp</code> chỉ hỗ trợ x64/Win32 (máy ARM64 Claude sẽ dừng và báo bạn). Không bao giờ nhảy thẳng vào cài đặt, hãy chạy Bước 1 (Chỉ đọc) trước:
+              <strong>Lưu ý cho Windows:</strong> Bản dựng sẵn của <code>whisper.cpp</code> chỉ hỗ trợ x64/Win32 (máy ARM64 Claude sẽ dừng và báo bạn). Không bao giờ nhảy thẳng vào cài đặt, hãy chạy Prompt 1 (Chỉ đọc) trước:
             </p>
-            ${renderPromptCard('Bước 1 (Windows): Kiểm tra máy chỉ đọc (An toàn 100%)', `EKK: KIỂM TRA MÁY WINDOWS (CHỈ ĐỌC)\n\n1. MỤC TIÊU\nKiểm tra máy đã có các công cụ sau chưa và có chạy được không:\nNode.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model Whisper ggml-base.bin.\nTôi không biết lập trình. Bạn tự chạy lệnh, không yêu cầu tôi mở PowerShell/CMD.\n\n2. PHẠM VI (CHỈ ĐỌC)\n- KHÔNG cài, gỡ, nâng cấp, tải hoặc xoá bất cứ thứ gì.\n- KHÔNG sửa PATH, Registry, cấu hình hay file nào.\n- KHÔNG chạy lệnh cần quyền Administrator.\n- Chỉ dùng lệnh đọc thông tin (version, where, Get-Command, winget list...).\n- Nếu WinGet hỏi đồng ý điều khoản, KHÔNG tự đồng ý: dừng phần WinGet và ghi CẦN XÁC MINH.\n- Nếu một kiểm tra buộc phải thay đổi máy mới làm được, bỏ qua và ghi CẦN XÁC MINH.\n\n3. THỰC HIỆN\n- Ghi lại phiên bản Windows, bản Home hay Pro, kiến trúc CPU (x64/ARM64).\n- Kiểm tra WinGet có chạy được không.\n- Hyper-V và ảo hoá CPU: chỉ dùng cách không cần Admin (systeminfo, Get-CimInstance Win32_Processor). Không dùng Get-WindowsOptionalFeature.\n- Với từng công cụ: tìm trong PATH, trong danh sách phần mềm đã cài (winget list, Apps) và các vị trí thông dụng (Program Files, AppData, WinGet Packages/Links, C:\\ffmpeg, %USERPROFILE%\\EKK).\n- whisper.cpp: tìm cả whisper-cli.exe và tên cũ main.exe.\n- Chạy thử lệnh phiên bản (hoặc --help nếu công cụ không có lệnh phiên bản) để xác nhận chạy được thật, không chỉ thấy file.\n- Phát hiện cài nhiều bản, PATH xung đột hoặc cài đặt dở dang.\n- Model: tìm ggml-base.bin và kích thước file (khoảng 148 MB). File ggml-base.en.bin là bản chỉ tiếng Anh, không tính là PASS. Không tải model để so sánh.\n\n4. PHÂN LOẠI\n- PASS: có và chạy được.\n- THIẾU: không tìm thấy sau khi kiểm tra đủ các vị trí.\n- CẦN XÁC MINH: có dấu vết nhưng lỗi, nhiều bản, hoặc chưa chắc chắn.\n\n5. BÀN GIAO\nBảng tiếng Việt: Công cụ | Phiên bản | Đường dẫn | Trạng thái | Ghi chú\nCuối báo cáo nêu ngắn gọn: Thông tin máy, Công cụ THIẾU, Công cụ CẦN XÁC MINH và Kết luận.`)}
+            ${renderPromptCard('Prompt 1 (Windows): EKK · Kiểm tra máy Windows (Chỉ đọc)', `EKK · KIỂM TRA MÁY WINDOWS (CHỈ ĐỌC)
 
-            ${renderPromptCard('Bước 2 (Windows): Cài công cụ còn thiếu (Có hỏi duyệt từng bước)', `EKK: CÀI CÔNG CỤ CÒN THIẾU (WINDOWS)\n\n1. MỤC TIÊU\nCài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:\nNode.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model ggml-base.bin.\nTôi không biết lập trình. Bạn tự chạy lệnh.\n\n2. PHẠM VI\n- Chỉ cài thứ đang THIẾU. Không gỡ, không nâng cấp thứ đã PASS.\n- Thứ CẦN XÁC MINH: báo tôi phương án xử lý, chờ tôi chọn.\n- Chỉ dùng nguồn chính thức:\n  + Node.js, Git, FFmpeg: qua WinGet. Tra đúng ID bằng winget show trước khi cài.\n  + whisper.cpp: trang Releases chính thức github.com/ggml-org/whisper.cpp, bản whisper-bin-x64.zip, giải nén vào %USERPROFILE%\\EKK\\whisper.\n  + Model: huggingface.co/ggerganov/whisper.cpp, file ggml-base.bin, lưu vào %USERPROFILE%\\EKK\\models.\n- TRƯỚC MỖI LẦN CÀI HOẶC TẢI: báo tên, nguồn, dung lượng, nơi lưu, rồi chờ tôi gõ "đồng ý".\n- Không chạy quyền Administrator nếu tôi chưa đồng ý.\n- Chỉ sửa PATH của tài khoản người dùng, không sửa PATH hệ thống. Báo trước khi sửa.\n- Máy ARM64: dừng phần whisper.cpp và báo tôi.\n\n3. THỰC HIỆN & 4. KIỂM TRA CUỐI\nCài lần lượt từng công cụ. Chạy lại bài kiểm tra chỉ đọc và thử dùng FFmpeg tạo file âm thanh 3 giây rồi cho whisper-cli đọc bằng model ggml-base.bin.\n\n5. BÀN GIAO\nBảng trạng thái, danh sách thay đổi và cách gỡ từng thứ nếu muốn quay lại như cũ.`)}
+1. MỤC TIÊU
+Kiểm tra máy đã có các công cụ sau chưa và có chạy được không:
+Node.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model Whisper ggml-base.bin.
+Tôi không biết lập trình. Bạn tự chạy lệnh, không yêu cầu tôi mở PowerShell/CMD.
+2. PHẠM VI: CHỈ ĐỌC
+• KHÔNG cài, gỡ, nâng cấp, tải hoặc xoá bất cứ thứ gì.
+• KHÔNG sửa PATH, Registry, cấu hình hay file nào.
+• KHÔNG chạy lệnh cần quyền Administrator.
+• Chỉ dùng lệnh đọc thông tin (version, where, Get-Command, winget list...).
+• Nếu WinGet hỏi đồng ý điều khoản, KHÔNG tự đồng ý: dừng phần WinGet và ghi CẦN XÁC MINH.
+• Nếu một kiểm tra buộc phải thay đổi máy mới làm được, bỏ qua và ghi CẦN XÁC MINH.
+3. THỰC HIỆN
+• Ghi lại phiên bản Windows, bản Home hay Pro, kiến trúc CPU (x64/ARM64).
+• Kiểm tra WinGet có chạy được không.
+• Hyper-V và ảo hoá CPU: chỉ dùng cách không cần Admin (systeminfo, Get-CimInstance Win32_Processor). Không dùng Get-WindowsOptionalFeature.
+• Với từng công cụ: tìm trong PATH, trong danh sách phần mềm đã cài (winget list, Apps) và các vị trí thông dụng (Program Files, AppData, WinGet Packages/Links, C:\\ffmpeg, %USERPROFILE%\\EKK).
+• whisper.cpp: tìm cả whisper-cli.exe và tên cũ main.exe.
+• Chạy thử lệnh phiên bản (hoặc --help nếu công cụ không có lệnh phiên bản) để xác nhận chạy được thật, không chỉ thấy file.
+• Phát hiện cài nhiều bản, PATH xung đột hoặc cài đặt dở dang.
+• Model: tìm ggml-base.bin và kích thước file (khoảng 148 MB). File ggml-base.en.bin là bản chỉ tiếng Anh, không tính là PASS. Không tải model để so sánh.
+4. PHÂN LOẠI
+• PASS: có và chạy được.
+• THIẾU: không tìm thấy sau khi kiểm tra đủ các vị trí.
+• CẦN XÁC MINH: có dấu vết nhưng lỗi, nhiều bản, hoặc chưa chắc chắn.
+Không đoán. Thứ gì chưa kiểm chứng được thì ghi CẦN XÁC MINH và nêu lý do.
+
+5. BÀN GIAO
+Bảng tiếng Việt: Công cụ | Phiên bản | Đường dẫn | Trạng thái | Ghi chú
+Cuối báo cáo nêu ngắn gọn:
+• Thông tin máy: Windows, bản Home/Pro, CPU, WinGet, Hyper-V/ảo hoá.
+• Công cụ còn THIẾU.
+• Công cụ CẦN XÁC MINH và lý do.
+• Kết luận: máy này phù hợp quay "máy sạch" trực tiếp hay nên dùng máy ảo.`)}
+
+            ${renderPromptCard('Prompt 2 (Windows · Sau khi trả kết quả): EKK · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (WINDOWS)
+
+1. MỤC TIÊU
+Cài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:
+Node.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model ggml-base.bin.
+Tôi không biết lập trình. Bạn tự chạy lệnh.
+2. PHẠM VI
+• Chỉ cài thứ đang THIẾU. Không gỡ, không nâng cấp thứ đã PASS.
+• Thứ CẦN XÁC MINH: báo tôi phương án xử lý, chờ tôi chọn.
+• Chỉ dùng nguồn chính thức:
++ Node.js, Git, FFmpeg: qua WinGet. Tra đúng ID bằng winget show trước khi cài.
++ whisper.cpp: trang Releases chính thức github.com/ggml-org/whisper.cpp, bản whisper-bin-x64.zip, giải nén vào %USERPROFILE%\\EKK\\whisper.
++ Model: huggingface.co/ggerganov/whisper.cpp, file ggml-base.bin, lưu vào %USERPROFILE%\\EKK\\models.
+• TRƯỚC MỖI LẦN CÀI HOẶC TẢI: báo tên, nguồn, dung lượng, nơi lưu, rồi chờ tôi gõ "đồng ý".
+• Không chạy quyền Administrator nếu tôi chưa đồng ý.
+• Chỉ sửa PATH của tài khoản người dùng, không sửa PATH hệ thống. Báo trước khi sửa.
+• Máy ARM64: dừng phần whisper.cpp và báo tôi.
+3. THỰC HIỆN
+Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên bản để xác nhận ngay.
+4. KIỂM TRA CUỐI
+• Chạy lại toàn bộ bài kiểm tra chỉ đọc. Mọi công cụ phải PASS.
+• Thử thật: dùng FFmpeg tạo một file âm thanh ngắn 3 giây, rồi cho whisper-cli đọc file đó bằng model ggml-base.bin. Lệnh chạy hết không báo lỗi là đạt.
+
+5. BÀN GIAO
+• Bảng: Công cụ | Phiên bản | Đường dẫn | Trạng thái.
+• Danh sách mọi thay đổi đã làm trên máy (cài gì, lưu ở đâu, PATH thêm dòng nào).
+• Cách gỡ từng thứ nếu muốn quay lại như cũ.`)}
           </div>
 
           <!-- MAC COMMANDS -->
           <div id="osPaneMac" style="display:none">
+            <div class="ekk-os-section-banner">
+              <span>🍎</span>
+              <span>BỘ 2 PROMPT SETUP CHO MÁY MAC (Chạy Prompt 1 trước, xem báo cáo rồi mới chạy Prompt 2)</span>
+            </div>
             <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">
               <strong>3 lưu ý quan trọng cho Mac:</strong> (1) <strong>Homebrew</strong> là chợ ứng dụng dòng lệnh (<a href="https://brew.sh" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">brew.sh</a>), tự gõ mật khẩu máy, tuyệt đối không đưa mật khẩu cho AI; (2) Kiểm tra <code>xcode-select -p</code> trước khi gọi <code>git --version</code>; (3) Chip Apple Silicon có sẵn bản dựng nhanh.
             </p>
-            ${renderPromptCard('Bước 1 (macOS): Kiểm tra máy Mac chỉ đọc (An toàn 100%)', `EKK: KIỂM TRA MÁY MAC (CHỈ ĐỌC)\n\n1. MỤC TIÊU\nKiểm tra máy đã có các công cụ sau chưa và có chạy được không:\nHomebrew, Node.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model Whisper ggml-base.bin.\nTôi không biết lập trình. Bạn tự chạy lệnh, không yêu cầu tôi mở Terminal.\n\n2. PHẠM VI (CHỈ ĐỌC)\n- KHÔNG cài, gỡ, nâng cấp, tải hoặc xoá bất cứ thứ gì. KHÔNG chạy brew install, brew upgrade, brew update.\n- KHÔNG sửa PATH hay file cấu hình (.zshrc, .zprofile).\n- KHÔNG dùng sudo, không hỏi và không nhập mật khẩu máy.\n- Git: kiểm tra xcode-select -p TRƯỚC. Nếu chưa có Command Line Tools, KHÔNG chạy git --version (lệnh này bật hộp thoại cài đặt); ghi THIẾU.\n\n3. THỰC HIỆN\n- Ghi lại phiên bản macOS, chip Apple Silicon (arm64) hay Intel (x86_64), dung lượng ổ còn trống.\n- Homebrew: nằm ở /opt/homebrew hay /usr/local, brew --version chạy được không.\n- Với từng công cụ: tìm trong PATH (which -a), trong brew list và các vị trí thông dụng (/opt/homebrew/bin, /usr/local/bin, ~/EKK, Applications).\n- Model: tìm ggml-base.bin (khoảng 148 MB) trong ~/EKK, thư mục Homebrew và Downloads.\n\n4. PHÂN LOẠI & 5. BÀN GIAO\nBảng tiếng Việt: Công cụ | Phiên bản | Đường dẫn | Trạng thái | Ghi chú (PASS / THIẾU / CẦN XÁC MINH).`)}
+            ${renderPromptCard('Prompt 1 (macOS): EKK · Kiểm tra máy Mac (Chỉ đọc)', `EKK · KIỂM TRA MÁY MAC (CHỈ ĐỌC)
 
-            ${renderPromptCard('Bước 2 (macOS): Cài công cụ còn thiếu trên Mac', `EKK: CÀI CÔNG CỤ CÒN THIẾU (MAC)\n\n1. MỤC TIÊU\nCài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:\nNode.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model ggml-base.bin.\n\n2. PHẠM VI\n- Chỉ cài thứ đang THIẾU. Không gỡ, không nâng cấp thứ đã PASS.\n- Nếu máy CHƯA có Homebrew: không tự cài. Đưa tôi đúng dòng lệnh chính thức từ brew.sh để tôi tự dán vào Terminal và tự gõ mật khẩu máy. Không bao giờ hỏi hay nhập mật khẩu của tôi.\n- Cài qua Homebrew: Node.js LTS, git, ffmpeg, whisper-cpp.\n- Model: huggingface.co/ggerganov/whisper.cpp, file ggml-base.bin, lưu vào ~/EKK/models.\n- TRƯỚC MỖI LẦN CÀI HOẶC TẢI: báo tên, nguồn, dung lượng, nơi lưu, rồi chờ tôi gõ "đồng ý".\n- Không dùng sudo. Nếu cần thêm vào PATH: chỉ sửa ~/.zprofile, báo trước dòng sẽ thêm.\n\n3. THỰC HIỆN & 4. KIỂM TRA CUỐI\nCài lần lượt, chạy lại bài kiểm tra chỉ đọc và thử FFmpeg + whisper-cli đọc file âm thanh 3 giây.`)}
+1. MỤC TIÊU
+Kiểm tra máy đã có các công cụ sau chưa và có chạy được không:
+Homebrew, Node.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model Whisper ggml-base.bin.
+Tôi không biết lập trình. Bạn tự chạy lệnh, không yêu cầu tôi mở Terminal.
+2. PHẠM VI: CHỈ ĐỌC
+• KHÔNG cài, gỡ, nâng cấp, tải hoặc xoá bất cứ thứ gì. KHÔNG chạy brew install, brew upgrade, brew update.
+• KHÔNG sửa PATH hay file cấu hình (.zshrc, .zprofile).
+• KHÔNG dùng sudo, không hỏi và không nhập mật khẩu máy.
+• Git: kiểm tra xcode-select -p TRƯỚC. Nếu chưa có Command Line Tools, KHÔNG chạy git --version (lệnh này bật hộp thoại cài đặt); ghi THIẾU.
+• Nếu một kiểm tra buộc phải thay đổi máy mới làm được, bỏ qua và ghi CẦN XÁC MINH.
+3. THỰC HIỆN
+• Ghi lại phiên bản macOS, chip Apple Silicon (arm64) hay Intel (x86_64), dung lượng ổ còn trống.
+• Homebrew: có không, nằm ở /opt/homebrew (Apple Silicon) hay /usr/local (Intel), brew --version chạy được không.
+• Với từng công cụ: tìm trong PATH (which -a), trong brew list và các vị trí thông dụng (/opt/homebrew/bin, /usr/local/bin, ~/EKK, Applications).
+• whisper.cpp: tìm cả whisper-cli và tên cũ whisper-cpp.
+• Chạy thử lệnh phiên bản (hoặc --help) để xác nhận chạy được thật, không chỉ thấy file.
+• Phát hiện cài nhiều bản (ví dụ Node cài cả qua Homebrew lẫn bộ cài .pkg hoặc nvm), PATH xung đột.
+• Model: tìm ggml-base.bin (khoảng 148 MB) trong ~/EKK, thư mục Homebrew và Downloads. ggml-base.en.bin là bản chỉ tiếng Anh, không tính PASS. Không tải model.
+4. PHÂN LOẠI
+• PASS: có và chạy được.
+• THIẾU: không tìm thấy sau khi kiểm tra đủ các vị trí.
+• CẦN XÁC MINH: có dấu vết nhưng lỗi, nhiều bản, hoặc chưa chắc chắn.
+Không đoán. Thứ gì chưa kiểm chứng được thì ghi CẦN XÁC MINH và nêu lý do.
+
+5. BÀN GIAO
+Bảng tiếng Việt: Công cụ | Phiên bản | Đường dẫn | Trạng thái | Ghi chú
+Cuối báo cáo nêu ngắn gọn:
+• Thông tin máy: macOS, chip, Homebrew, dung lượng trống.
+• Công cụ còn THIẾU.
+• Công cụ CẦN XÁC MINH và lý do.
+• Kết luận: máy này quay "máy sạch" trực tiếp được không, hay nên tạo tài khoản người dùng macOS mới hoặc dùng máy ảo.`)}
+
+            ${renderPromptCard('Prompt 2 (macOS · Sau khi trả kết quả): EKK · Cài công cụ còn thiếu', `EKK · CÀI CÔNG CỤ CÒN THIẾU (MAC)
+
+1. MỤC TIÊU
+Cài các công cụ báo THIẾU trong báo cáo kiểm tra vừa rồi, để máy có đủ:
+Node.js LTS + npm, Git, FFmpeg + FFprobe, whisper.cpp (whisper-cli), model ggml-base.bin.
+Tôi không biết lập trình. Bạn tự chạy lệnh.
+2. PHẠM VI
+• Chỉ cài thứ đang THIẾU. Không gỡ, không nâng cấp thứ đã PASS.
+• Thứ CẦN XÁC MINH: báo tôi phương án xử lý, chờ tôi chọn.
+• Nếu máy CHƯA có Homebrew: không tự cài. Đưa tôi đúng dòng lệnh chính thức từ brew.sh, giải thích ngắn, để tôi tự dán vào Terminal và tự gõ mật khẩu máy. Không bao giờ hỏi hay nhập mật khẩu của tôi.
+• Cài qua Homebrew: Node.js (tra phiên bản LTS hiện tại trên nodejs.org rồi chọn đúng gói), git, ffmpeg, whisper-cpp.
+• Model: huggingface.co/ggerganov/whisper.cpp, file ggml-base.bin, lưu vào ~/EKK/models.
+• TRƯỚC MỖI LẦN CÀI HOẶC TẢI: báo tên, nguồn, dung lượng, nơi lưu, rồi chờ tôi gõ "đồng ý".
+• Không dùng sudo. Không chạy brew upgrade cho toàn bộ máy.
+• Nếu cần thêm vào PATH: chỉ sửa ~/.zprofile, báo trước dòng sẽ thêm.
+• Nếu Homebrew phải tự biên dịch whisper-cpp từ mã nguồn, báo tôi trước vì có thể mất rất lâu.
+3. THỰC HIỆN
+Cài lần lượt từng công cụ. Sau mỗi công cụ, chạy lệnh phiên bản để xác nhận ngay.
+4. KIỂM TRA CUỐI
+• Chạy lại toàn bộ bài kiểm tra chỉ đọc. Mọi công cụ phải PASS.
+• Thử thật: dùng FFmpeg tạo một file âm thanh ngắn 3 giây, rồi cho whisper-cli đọc file đó bằng model ggml-base.bin. Lệnh chạy hết không báo lỗi là đạt.
+
+5. BÀN GIAO
+• Bảng: Công cụ | Phiên bản | Đường dẫn | Trạng thái.
+• Danh sách mọi thay đổi đã làm trên máy (cài gì, lưu ở đâu, dòng nào thêm vào ~/.zprofile).
+• Cách gỡ từng thứ nếu muốn quay lại như cũ.`)}
           </div>
         </div>
 
@@ -2261,21 +2488,91 @@ Kết quả: Mỗi câu dưới 10 chữ, giọng ấm áp, gần gũi. Ghi thê
       }
     },
 
-    switchOS(os) {
+    onSetupVideoPlay(os) {
+      const other = document.getElementById(os === 'win' ? 'ekkVideoMac' : 'ekkVideoWin');
+      if (other && !other.paused) other.pause();
+    },
+
+    openVideoTheater(os) {
+      const modal = document.getElementById('ekkVideoTheater');
+      const player = document.getElementById('ekkTheaterPlayer');
+      const title = document.getElementById('ekkTheaterTitle');
+      const inlineVid = document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac');
+      const otherVid = document.getElementById(os === 'win' ? 'ekkVideoMac' : 'ekkVideoWin');
+      if (!modal || !player) return;
+
+      const startTime = inlineVid ? inlineVid.currentTime : 0;
+      if (inlineVid && !inlineVid.paused) inlineVid.pause();
+      if (otherVid && !otherVid.paused) otherVid.pause();
+
+      const src = os === 'win' ? 'assets/video/setup_win.mp4' : 'assets/video/setup_mac.mp4';
+      const poster = os === 'win' ? 'assets/video/poster_win.jpg' : 'assets/video/poster_mac.jpg';
+      if (title) {
+        title.textContent = os === 'win'
+          ? '🎬 Video Setup Windows (Full HD 1080p)'
+          : '🎬 Video Setup macOS (Full HD 1080p)';
+      }
+
+      player.dataset.sourceOs = os;
+      player.poster = poster;
+      if (!player.src || !player.src.endsWith(src)) {
+        player.src = src;
+        player.load();
+      }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      const resume = () => {
+        try { if (startTime > 0) player.currentTime = startTime; } catch (e) {}
+        player.play().catch(() => {});
+      };
+      if (player.readyState >= 1) resume();
+      else player.addEventListener('loadedmetadata', resume, { once: true });
+    },
+
+    closeVideoTheater() {
+      const modal = document.getElementById('ekkVideoTheater');
+      const player = document.getElementById('ekkTheaterPlayer');
+      if (!modal || !player) return;
+      const os = player.dataset.sourceOs;
+      const inlineVid = os ? document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac') : null;
+      if (inlineVid && player.currentTime > 0) {
+        try { inlineVid.currentTime = player.currentTime; } catch (e) {}
+      }
+      player.pause();
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    },
+
+    switchOS(os, shouldScroll = false) {
       const winBtn = document.getElementById('osBtnWin');
       const macBtn = document.getElementById('osBtnMac');
+      const bothBtn = document.getElementById('osBtnBoth');
       const winPane = document.getElementById('osPaneWin');
       const macPane = document.getElementById('osPaneMac');
-      if (os === 'win') {
-        winBtn.classList.add('active');
-        macBtn.classList.remove('active');
+      if (!winPane || !macPane) return;
+
+      if (winBtn) winBtn.classList.toggle('active', os === 'win');
+      if (macBtn) macBtn.classList.toggle('active', os === 'mac');
+      if (bothBtn) bothBtn.classList.toggle('active', os === 'both');
+
+      if (os === 'both') {
+        winPane.style.display = 'block';
+        macPane.style.display = 'block';
+        macPane.style.marginTop = '22px';
+      } else if (os === 'mac') {
+        winPane.style.display = 'none';
+        macPane.style.display = 'block';
+        macPane.style.marginTop = '0';
+      } else {
         winPane.style.display = 'block';
         macPane.style.display = 'none';
-      } else {
-        macBtn.classList.add('active');
-        winBtn.classList.remove('active');
-        macPane.style.display = 'block';
-        winPane.style.display = 'none';
+        macPane.style.marginTop = '0';
+      }
+
+      if (shouldScroll) {
+        const target = document.getElementById('ekkPromptsSection');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     },
 
