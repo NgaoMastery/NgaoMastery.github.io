@@ -4,41 +4,12 @@
    ========================================================================== */
 
 (function () {
-  // 30 Unique Student Access Code Hashes (Salted SHA-256 — no plaintext codes exposed)
+  // Single Student Access Code Hash (Salted SHA-256 — no plaintext code exposed)
   const PASS_SALT = 'NGAO_PBM_2026:';
   const VALID_CODE_HASHES = new Set([
-    '1749b9ee169ced8c509156642b8eb42ecc94a0ed08ed25fc7bad3a17c176b663',
-    '49d9e79532da06a52e2d8c07b61385cac6bb1a134fb4ea384cf7502848c2a6d1',
-    '5fc34067a86851f7a338712bd230bad7cd60b63e446ef7c08f0cf46ab1dafc6a',
-    '4b88100d1cf4a634a0a73ef2d0d28caa7f41c4b7dbe65c0efdd341de6d041a7c',
-    '477aff211ed9c0d7be7d03fe5babed522480a86123098386ea9d94928afa9e27',
-    'f4a7c235161d532814f04beb66fd5e26e7dc3394d315dcb71c1b4bd1d137b62a',
-    '1bd897044dfa05a1be04d33c6fc71df41ddd45600f0c55fbd08633ad39f4355f',
-    '2140036d3f3bcc1aec5bacdf17ef85707d094211d9ffbefe699756bac0d2fef1',
-    '7a2223c421b7ab0ddc4f30c09c965e950f8d42fd364c6c45915225b5725fd5ce',
-    '17ccea29814424d31597cbcb0e2ad290a7f13dbf40c50d32b85bc9d64bb0ec99',
-    'f756c62c0f86a149409ca73248e19a774dac4209241ac0593036ae9e72edd1f9',
-    '241ccf26878234208df0737e3e85d2d7129055639a1965fecd86d18cc646cf7c',
-    'f7084dce4ef511c76749c555f7c96ec3e328d6b848bdaef688e01f0658dc0986',
-    'a30570cb821770e1494fb240fc01b8d6a8a4368ceddab224d2b9586a3be978f6',
-    'cddc3589ad7ef19e388b5d3abc63eefddb493c5332dde66695e59cab1af854c2',
-    'a4b53c5afcc77f79ac60318a4e85062eee77d15f5ebd0c3db1361d51beea194d',
-    '8d28fa56f839fed949a3c94795515d57fb8aae4c4d1deb654c108641e87dda96',
-    'bd578197b210fbca644ba29091c31a56028b850b5d9a1d07c6e62b017c188876',
-    'b87d0fa7884400cc3f4ad61c39c3f0d7e8be22c2f076e2a383d3ed6ba2398162',
-    '5cc3fee9fedd0f2c50dcfd804288d8bd06e97ba77340c9670bf179d1c847b6fc',
-    '4dbdf4e5461908d756ba05bbe2d1aa447686c8d8aea6a4da4763bdda4b9dbb3d',
-    '8d53558809109b847d6649c8bdaa003457d0d4a1d395c5e594c33e3da7d5cf7f',
-    'e66e1485e04345d03a8d8f3b6b9b89f120318a22af8594df6bfdcd1f7bdf9461',
-    '8a15ef5943f7fa3bd78e3261f5282b86a24ddc95f200cb180b90827fae09a3b7',
-    '462ff94660e7327bb59818bf5909de2b54229f5636e291779cd399343ff92816',
-    'f162193ec8f2dd44a9895236de8e683331d38c528a5dfc270c8678f585feafda',
-    '68f2c88060ca93f4bf1049e99d41523275bb5d029753f6a7d1e8050b028c146c',
-    '84608e512c9c2336b4966f464ffcc3ec560ca729e536a03cc1ff79591413b816',
-    'a1afaa79414bbe88381a39203fadf77ea532cb4632fad57dbf9f2718dda726b3',
-    '089ff5e4b51ef424647a2a5e8f5636ea983060c7650b160ef1b5f8e05d026c4c'
+    '6c3b495ae225a60c0338efab6c1f1289a7a9936c8c1419b43cfc057f3766732d'
   ]);
-  const STORAGE_KEY = 'NGAO_EBOOK_UNLOCKED_V3';
+  const STORAGE_KEY = 'NGAO_EBOOK_UNLOCKED_V4';
 
   // Pure-JS synchronous SHA-256 (works reliably over HTTPS, HTTP, and local preview)
   function sha256Hex(str) {
@@ -2466,8 +2437,7 @@ Viết ngắn gọn, tối đa 1 trang.`)}
       const group = document.getElementById('gateInputGroup');
       const feedback = document.getElementById('gateFeedback');
       const gate = document.getElementById('ebookLockGate');
-      let val = (input.value || '').trim().toUpperCase().replace(/\s+/g, '');
-      if (/^PBM[A-Z0-9]{5}$/.test(val)) val = 'PBM-' + val.slice(3);
+      const val = (input.value || '').trim().toUpperCase().replace(/\s+/g, '');
 
       if (VALID_CODE_HASHES.has(sha256Hex(PASS_SALT + val))) {
         feedback.className = 'gate-feedback success';
