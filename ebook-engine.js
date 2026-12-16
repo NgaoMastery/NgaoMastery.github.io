@@ -1385,7 +1385,7 @@ Chọn 5 xu hướng phù hợp với tiệm nhỏ, ngân sách thấp. Mỗi xu
                 loading="lazy"
                 referrerpolicy="no-referrer"></iframe>
               <div class="eb-drive-popout-shield" aria-hidden="true">
-                <span>🔒 Ebook</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Ebook</span>
               </div>
             </div>
 
@@ -2459,7 +2459,7 @@ Viết ngắn gọn, tối đa 1 trang.`)}
                 allowfullscreen
                 referrerpolicy="no-referrer"></iframe>
               <div class="eb-drive-popout-shield" aria-hidden="true">
-                <span>🔒 Ebook</span>
+                <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Ebook</span>
               </div>
             </div>
           </div>

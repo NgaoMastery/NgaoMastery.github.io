@@ -3166,35 +3166,42 @@
   display: block;
   background: #12060C;
 }
-/* Blocks & visually masks Google Drive's top-right "Pop-out / Open in Drive" icon */
+/* Blocks & cleanly covers Google Drive's top-right pop-out icon (12px..52px) without any dark box */
 .eb-drive-popout-shield {
   position: absolute;
   top: 0;
   right: 0;
-  width: 84px;
-  height: 64px;
+  width: 96px;
+  height: 62px;
   z-index: 6;
   pointer-events: auto;
   cursor: default;
-  background: linear-gradient(225deg, #12060C 66%, rgba(18, 6, 12, 0.94) 84%, rgba(18, 6, 12, 0) 100%);
+  background: transparent;
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 10px 10px 0 0;
+  padding: 8px 8px 0 0;
 }
 .eb-drive-popout-shield span {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  border-radius: 99px;
-  background: rgba(200, 32, 97, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  justify-content: center;
+  gap: 5px;
+  height: 46px;
+  min-width: 56px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: #701A39;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #fff;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.2px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+.eb-drive-popout-shield svg {
+  flex-shrink: 0;
 }
 .eb-theater-drive-wrap {
   width: 100%;
@@ -3293,9 +3300,14 @@
     padding: 14px 12px;
   }
   .eb-drive-popout-shield {
-    width: 72px;
-    height: 56px;
-    padding: 8px 8px 0 0;
+    width: 88px;
+    height: 58px;
+    padding: 6px 6px 0 0;
+  }
+  .eb-drive-popout-shield span {
+    height: 44px;
+    padding: 0 11px;
+    font-size: 11px;
   }
   .ekk-video-card-foot {
     flex-direction: column;
