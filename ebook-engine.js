@@ -57,12 +57,15 @@
     return H.map(x => x.toString(16).padStart(8, '0')).join('');
   }
 
+  // Embedded Google Drive preview URL for Chapter 3 practical AI web tutorial (Drive popout masked in UI)
+  const WEB_AI_DRIVE_EMBED_URL = 'https://drive.google.com/file/d/1DDQEuZ98YTIs95v71YQKtgkEH0lx3RFe/preview';
+
   // Chapters metadata (Chuẩn thứ tự EBOOK 4 · Personal Branding Mastery 12.12.2026)
   const CHAPTERS = [
     { id: 'prep', icon: '💻', title: 'Mở đầu & Chuẩn bị', tag: 'Cơ bản' },
     { id: 'ch1', icon: '❤️', title: 'Chương 1: Hồ sơ của bạn', tag: '10 câu' },
     { id: 'ch2', icon: '🧠', title: 'Chương 2: Tư duy & Câu lệnh', tag: '4K · 4 mảnh' },
-    { id: 'ch3', icon: '🚀', title: 'Chương 3: Làm web & Skill', tag: 'Trọng tâm' },
+    { id: 'ch3', icon: '🚀', title: 'Chương 3: Làm web & Skill', tag: 'Video + Web' },
     { id: 'ch4', icon: '🎬', title: 'Chương 4: Edit video (EKK)', tag: 'Video + Code' },
     { id: 'ch5', icon: '📄', title: 'Chương 5: .md và JSON', tag: 'Dữ liệu' },
     { id: 'ch6', icon: '⚡', title: 'Chương 6: Dùng tiết kiệm', tag: 'Context 60%' },
@@ -330,13 +333,13 @@
       id: 'kb_web',
       chapter: 'ch3',
       chapterName: 'Chương 3: Làm web chuẩn thương hiệu',
-      keywords: ['làm web', 'trang web', 'website', 'bài 6', '15 câu', 'brand discovery', 'github pages', 'quy tắc làm web', 'share', 'artifact', 'brand guideline'],
+      keywords: ['làm web', 'trang web', 'website', 'bài 6', '15 câu', 'brand discovery', 'github pages', 'quy tắc làm web', 'share', 'artifact', 'brand guideline', 'stitch', 'google stitch', '3d', 'pinterest', 'video làm web'],
       question: 'Quy trình từ Brand Guideline (Bài 4) ra trang web (Bài 6)?',
-      answer: `Để Claude làm được trang web, trước tiên hãy vào **Settings → Capabilities** và bật **Code execution and file creation** (*Create and edit files*). Sau đó đi qua **3 bước**:
+      answer: `Trong **Chương 3**, bạn đã có **Video thực chiến làm web bằng AI dài 23 phút** (xem trực tiếp ngay trên web kèm trọn bộ 8 câu Prompt bên dưới) đi từ đầu tới lúc có link chạy thật:
 <br><br>
-1. **Bước 1: Khảo sát 15 câu (Bài 4):** Trả lời 15 câu hỏi định vị trong công cụ Brand Discovery.<br>
-2. **Bước 2: Xuất Brand Guideline:** Chọn 1 trong 4 preset khóa sẵn (B, C, D, E) → Tải file **Markdown (.md)** để nạp vào Claude và **PDF 24 slide** để xem trước.<br>
-3. **Bước 3: Đưa vào Project (Bài 5) & Giao việc (Bài 6):** Tải file \`.md\` + 5 thông tin bán hàng (3 sản phẩm, feedback, Zalo/SĐT, MXH, logo) vào Project, dán **7 Quy tắc làm web**, rồi gõ lệnh tạo trang!`,
+1. **Bước 1: Brand Guideline PDF:** Trả lời 15 câu trên Ngáo Brand Discovery → dán sang Claude xuất JSON → tải PDF bộ nhận diện.<br>
+2. **Bước 2: Thiết kế UI trên Google Stitch & Dựng bằng Claude Code:** Đưa PDF vào **Google Stitch** (chế độ Agent) để vẽ giao diện đẹp + bản mobile → xuất file **ZIP** → tải vào **Claude Code** (kèm kỹ thuật *Phỏng vấn ngược*) để viết code hoàn chỉnh.<br>
+3. **Bước 3: Đưa lên GitHub Pages & Nâng cấp 3D:** Nhờ Claude Code public miễn phí lên **GitHub Pages**, hoặc tìm ảnh mẫu trên **Pinterest** (\`web design 3D\`) để nâng cấp thẻ 3D.`,
       prompt: `Dựa vào Hồ sơ thương hiệu và file Brand Guideline (.md), làm cho tôi một trang web giới thiệu một trang.\nGồm: phần mở đầu có khẩu hiệu, câu chuyện thương hiệu, 3 sản phẩm nổi bật, cảm nhận khách hàng, nút "Nhắn Zalo đặt hàng" dẫn tới [số Zalo].\nMàu sắc, font chữ và giọng văn theo Brand Guideline. Xem đẹp trên điện thoại.\nChỗ nào thiếu thông tin thật (giá, cảm nhận khách) thì để ô trống có ghi chú, không tự bịa.`
     },
     {
@@ -1335,12 +1338,12 @@ Chọn 5 xu hướng phù hợp với tiệm nhỏ, ngân sách thấp. Mỗi xu
       <article class="eb-module" id="ebMod_ch3">
         <div class="eb-meta-strip">
           <div class="eb-meta-item">
-            <small>Bước 1 &amp; 2</small>
-            <strong>15 câu Brand Discovery → Brand Guideline PDF &amp; .md</strong>
+            <small>Video thực chiến · 23:02</small>
+            <strong>Brand Guideline PDF → Stitch → Claude Code → GitHub &amp; 3D</strong>
           </div>
           <div class="eb-meta-item">
-            <small>Bước 3, 4 &amp; 5</small>
-            <strong>Chọn mô hình · GitHub · Skill frontend-design · Ảnh giá</strong>
+            <small>Bước 1 – 5</small>
+            <strong>15 câu Brand Discovery · Chọn mô hình · Skill frontend-design</strong>
           </div>
           <div class="eb-meta-item">
             <small>Hoàn thiện &amp; Nhân bản</small>
@@ -1349,6 +1352,130 @@ Chọn 5 xu hướng phù hợp với tiệm nhỏ, ngân sách thấp. Mỗi xu
         </div>
 
         <h2 class="eb-h2">Chương 3: Làm web chuẩn thương hiệu &amp; Đóng gói Skill</h2>
+
+        <!-- VIDEO THỰC CHIẾN LÀM WEB BẰNG AI (XEM TRỰC TIẾP · ẨN LINK DRIVE · KÈM PHÂN TÍCH & TRỌN BỘ PROMPT) -->
+        <section class="ekk-setup-video-section eb-web-ai-video-section" aria-label="Video thực chiến làm web bằng AI và bộ Prompt dùng trong video">
+          <div class="ekk-setup-video-top">
+            <div class="ekk-setup-video-top-title">
+              <h4>🎬 Video Thực Chiến: Tự Làm Website Bằng AI Từ A–Z (23:02)</h4>
+              <small>Xem trực tiếp ngay tại đây (bấm <strong>Phóng to</strong> để xem toàn màn hình), theo dõi tóm tắt quy trình và chép đúng 8 câu Prompt Nguyễn Hoà dùng trong video ở ngay bên dưới.</small>
+            </div>
+          </div>
+
+          <div class="ekk-video-card eb-web-ai-card">
+            <div class="ekk-video-card-head">
+              <div class="ekk-video-card-title">
+                <div class="ekk-os-icon" aria-hidden="true">🌐</div>
+                <div>
+                  <strong>Thực chiến làm Website chuẩn thương hiệu với Claude Code + Google Stitch</strong>
+                  <span>23:02 · Full HD 1080p · Xem trực tiếp trong Ebook</span>
+                </div>
+              </div>
+              <button type="button" class="ekk-video-expand-btn" onclick="window.EbookApp.openVideoTheater('web_ai')">⛶ Phóng to</button>
+            </div>
+
+            <div class="eb-drive-player-wrap" oncontextmenu="return false">
+              <iframe
+                id="webAiDriveFrame"
+                class="eb-drive-iframe"
+                src="${WEB_AI_DRIVE_EMBED_URL}"
+                title="Video thực chiến làm website bằng AI từ Brand Guideline đến GitHub Pages"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer"></iframe>
+              <div class="eb-drive-popout-shield" aria-hidden="true">
+                <span>🔒 Ebook</span>
+              </div>
+            </div>
+
+            <div class="ekk-video-card-foot">
+              <small>Quy trình thật trên thương hiệu Edit Không Khó · Từ 15 câu hỏi đến link GitHub Pages &amp; thẻ 3D</small>
+              <button type="button" class="ekk-jump-prompt-btn" onclick="window.EbookApp.scrollToSection('webAiVideoPrompts')">📋 8 Prompt dùng trong video ↓</button>
+            </div>
+          </div>
+
+          <!-- PHÂN TÍCH VIDEO THEO TỪNG CHẶNG -->
+          <div class="eb-video-analysis-box">
+            <div class="eb-analysis-head">
+              <span class="eb-analysis-badge">🧭 Phân tích quy trình 5 chặng trong video</span>
+              <small>Nắm mạch làm việc trước khi bấm chép Prompt để biết từng lệnh dán vào đâu</small>
+            </div>
+
+            <div class="eb4-flow-strip" style="margin:10px 0 14px">
+              <span>1. Xuất PDF 15 câu</span><span class="arrow">→</span>
+              <span>2. Khung đầu Claude Code</span><span class="arrow">→</span>
+              <span>3. Vẽ UI trên Stitch</span><span class="arrow">→</span>
+              <span>4. Xuất ZIP cho Claude code</span><span class="arrow">→</span>
+              <span>5. Lên GitHub &amp; Nâng 3D</span>
+            </div>
+
+            <div class="eb-timeline-grid">
+              <div class="eb-timeline-item">
+                <span class="eb-time-chip">00:00 – 02:53</span>
+                <strong>Chặng 1 · Tạo file PDF Bộ nhận diện</strong>
+                <p>Vào Ngáo Brand Discovery trả lời đủ 15 câu (nên điền kỹ phần mô tả sản phẩm/dịch vụ), chọn layout, chép prompt đưa vào <strong>Claude Chat</strong> lấy JSON rồi dán ngược lại web để tải file PDF về máy.</p>
+              </div>
+              <div class="eb-timeline-item">
+                <span class="eb-time-chip">02:54 – 04:32</span>
+                <strong>Chặng 2 · Dựng nhanh bản nháp trên Claude Code</strong>
+                <p>Chuyển sang tab <strong>Code</strong> trên Claude Desktop, tạo thư mục riêng trên máy (VD: <code>website test</code>), chọn <strong>Opus mức trung bình</strong> để đỡ tốn token, tải file PDF lên và gõ <em>Prompt 1</em>. Đây là đường ngắn nhất cho người mới.</p>
+              </div>
+              <div class="eb-timeline-item">
+                <span class="eb-time-chip">04:33 – 06:32 &amp; 09:36 – 12:32</span>
+                <strong>Chặng 3 · Thiết kế UI đẹp + Mobile bằng Google Stitch</strong>
+                <p>Vào <code>stitch.google.com</code> (chế độ <strong>Agent</strong>), tải file PDF lên và gõ <em>Prompt 2</em> để AI vẽ giao diện kèm bản điện thoại, sau đó thêm các trang phụ (<em>Prompt 5</em>). Xong giữ <code>Cmd/Ctrl + lăn chuột</code> thu nhỏ, quét chọn hết màn hình rồi bấm <strong>Export → ZIP</strong> (máy nào không xuất được ZIP thì chọn Figma hoặc AI Studio).</p>
+              </div>
+              <div class="eb-timeline-item">
+                <span class="eb-time-chip">06:33 – 09:35 &amp; 12:33 – 16:23</span>
+                <strong>Chặng 4 · Phỏng vấn ngược &amp; Chuyển ZIP sang code thật</strong>
+                <p>Dùng <em>Prompt 4</em> để Claude Code hỏi ngược lại thông tin bán hàng (câu kỹ thuật không rành cứ chọn mục <em>Recommended</em>). Sau đó tải file <code>.zip</code> từ Stitch lên kèm <em>Prompt 6</em> để AI viết code chạy thật. Chỗ nào chưa ưng, chụp ảnh màn hình thả thẳng vào chat để sửa từng phần.</p>
+              </div>
+              <div class="eb-timeline-item eb-timeline-item-wide">
+                <span class="eb-time-chip">16:24 – 23:02</span>
+                <strong>Chặng 5 · Public lên GitHub Pages &amp; Nâng cấp giao diện 3D từ Pinterest</strong>
+                <p>Gõ <em>Prompt 7</em> để Claude Code đẩy web lên <strong>GitHub Pages</strong> lấy link công khai miễn phí gửi khách xem ngay (muốn làm SEO từ khoá lâu dài thì mua thêm tên miền riêng <code>.com/.vn</code>). Để web nổi bật hơn, vào <strong>Pinterest</strong> tìm <code>web design 3D</code> hoặc <code>web design + [ngành nghề tiếng Anh]</code>, sao chép ảnh mẫu dán vào Claude Code cùng <em>Prompt 8</em>.</p>
+              </div>
+            </div>
+
+            <div class="eb4-callout pink" style="margin:14px 0 0">
+              <strong>📌 3 lưu ý quan trọng trong video:</strong><br>
+              • <strong>Giữ kỹ thư mục code trên máy tính:</strong> Mất thư mục dự án là không thể mở lại để chỉnh sửa web trực tiếp.<br>
+              • <strong>Sửa lỗi bằng ảnh chụp màn hình:</strong> Bấm <code>Cmd + Shift + 4</code> (Mac) hoặc <code>Win + Shift + S</code> (Windows) chụp đúng vùng lệch/lỗi, thả vào Claude Code và ghi <code>"Phần này sửa cho tôi thành [yêu cầu cụ thể]"</code>.<br>
+              • <strong>Không tắt máy khi AI đang code nhiều trang:</strong> Bước đọc file ZIP từ Stitch thường chạy từ vài phút đến 15–20 phút tùy máy.
+            </div>
+          </div>
+
+          <!-- TRỌN BỘ PROMPT DÙNG TRONG VIDEO -->
+          <div class="eb-video-prompts-box" id="webAiVideoPrompts">
+            <div class="eb-analysis-head" style="margin-bottom:12px">
+              <span class="eb-analysis-badge">⚡ Trọn bộ 8 câu Prompt Nguyễn Hoà dùng trong video</span>
+              <small>Bấm <strong>Chép câu lệnh</strong> và thay phần trong ngoặc <code>[...]</code> bằng thông tin thương hiệu của bạn</small>
+            </div>
+
+            ${renderPromptCard('Prompt 1 · 03:54 · Claude Code (Tab Code · đính kèm file PDF Brand Guideline)', `Tạo 1 website theo bộ nhận diện thương hiệu này`)}
+
+            ${renderPromptCard('Prompt 2 · 05:14 · Google Stitch (stitch.google.com · chế độ Agent · đính kèm PDF)', `Tôi cần phân tích file PDF này và tạo thành 1 website bán [khoá học / sản phẩm của bạn] cho tôi, trang chủ không được quá dài, đầy đủ các thẻ, gợi ý thêm những phần cần bổ sung, làm thêm phiên bản cho điện thoại...`)}
+
+            ${renderPromptCard('Prompt 3 · 06:51 · Claude Code (Mở xem nhanh bản demo vừa dựng)', `mở demo lên`)}
+
+            ${renderPromptCard('Prompt 4 · 07:25 · Claude Code (Kỹ thuật Phỏng vấn ngược để AI hỏi đủ thông tin bán hàng)', `HÃY phỏng vấn tôi để lấy thêm thông tin để làm 1 website bán hàng: hình ảnh, sản phẩm tôi bán....`)}
+
+            ${renderPromptCard('Prompt 5 · 10:09 · Google Stitch (Yêu cầu vẽ thêm các trang phụ cho website)', `Add Trang chi tiết khóa học
+add trang thanh toán
+add trang quản lý khoá học cá nhân`)}
+
+            ${renderPromptCard('Prompt 6 · 12:44 · Claude Code (Đính kèm file .zip tải từ Google Stitch)', `đọc file Zip và code lại giao diện và thông tin tôi đưa: [điền thông tin sản phẩm, giá bán, SĐT/Zalo hoặc bỏ phần ngoặc này để AI dựng bản demo trước]`)}
+
+            ${renderPromptCard('Prompt 7 · 16:26 · Claude Code (Đưa web lên mạng công khai miễn phí bằng GitHub Pages)', `tôi muốn public web lên cho mn xem được, và dùng tên miền github`)}
+
+            ${renderPromptCard('Prompt 8 · 19:52 · Claude Code (Dán kèm ảnh mẫu tìm trên Pinterest: "web design 3D")', `Tôi muốn thiết kế thẻ website dạng 3D như hình`)}
+
+            <p class="eb-p" style="font-size:13px;color:var(--text-muted);margin:10px 0 0">
+              <strong>Mẹo mở rộng trong video:</strong> Bạn có thể chèn thêm hiệu ứng bằng câu ngắn như <code>"Thêm hiệu ứng tuyết rơi / animation chuyển động cho website"</code> hoặc tìm ảnh tham khảo trên Pinterest theo công thức <code>web design + [ngành nghề bằng tiếng Anh]</code>.
+            </p>
+          </div>
+        </section>
 
         <h3 class="eb-h3">🎨 Bước 1 &amp; 2: Từ 15 câu hỏi đến Brand Guideline (.md &amp; PDF)</h3>
         <div class="eb4-flow-strip">
@@ -1718,19 +1845,6 @@ Nói lại cho mình phần nào trong skill vừa đổi, đừng sửa chỗ k
                 <small>Apple Silicon &amp; Intel</small>
                 <button type="button" class="ekk-jump-prompt-btn" onclick="window.EbookApp.switchOS('mac', true)">📋 2 Prompt macOS ↓</button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- THEATER LIGHTBOX MODAL -->
-        <div class="ekk-video-theater" id="ekkVideoTheater" onclick="if(event.target===this) window.EbookApp.closeVideoTheater()">
-          <div class="ekk-theater-dialog">
-            <div class="ekk-theater-bar">
-              <strong id="ekkTheaterTitle">🎬 Video Setup Full HD</strong>
-              <button type="button" class="ekk-theater-close" onclick="window.EbookApp.closeVideoTheater()">✕ Đóng</button>
-            </div>
-            <div class="ekk-theater-stage">
-              <video id="ekkTheaterPlayer" controls playsinline preload="metadata"></video>
             </div>
           </div>
         </div>
@@ -2325,6 +2439,32 @@ Viết ngắn gọn, tối đa 1 trang.`)}
           </button>
         </div>
       </article>
+
+      <!-- SHARED THEATER LIGHTBOX MODAL (DÙNG CHUNG CHO VIDEO CHƯƠNG 3 & CHƯƠNG 4) -->
+      <div class="ekk-video-theater" id="ekkVideoTheater" role="dialog" aria-modal="true" aria-labelledby="ekkTheaterTitle" onclick="if(event.target===this) window.EbookApp.closeVideoTheater()">
+        <div class="ekk-theater-dialog">
+          <div class="ekk-theater-bar">
+            <strong id="ekkTheaterTitle">🎬 Video Hướng Dẫn Full HD</strong>
+            <button type="button" class="ekk-theater-close" onclick="window.EbookApp.closeVideoTheater()">✕ Đóng</button>
+          </div>
+          <div class="ekk-theater-stage">
+            <video id="ekkTheaterPlayer" controls playsinline preload="metadata"></video>
+            <div class="eb-drive-player-wrap eb-theater-drive-wrap" id="ekkTheaterDriveWrap" style="display:none" oncontextmenu="return false">
+              <iframe
+                id="ekkTheaterDriveFrame"
+                class="eb-drive-iframe"
+                src="about:blank"
+                title="Video thực chiến làm website bằng AI toàn màn hình"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="no-referrer"></iframe>
+              <div class="eb-drive-popout-shield" aria-hidden="true">
+                <span>🔒 Ebook</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     `;
   }
   // ==========================================================================
@@ -2706,17 +2846,55 @@ Viết ngắn gọn, tối đa 1 trang.`)}
       if (other && !other.paused) other.pause();
     },
 
-    openVideoTheater(os) {
+    scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+
+    openVideoTheater(mode) {
       const modal = document.getElementById('ekkVideoTheater');
       const player = document.getElementById('ekkTheaterPlayer');
+      const driveWrap = document.getElementById('ekkTheaterDriveWrap');
+      const driveFrame = document.getElementById('ekkTheaterDriveFrame');
       const title = document.getElementById('ekkTheaterTitle');
-      const inlineVid = document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac');
-      const otherVid = document.getElementById(os === 'win' ? 'ekkVideoMac' : 'ekkVideoWin');
       if (!modal || !player) return;
 
+      const winVid = document.getElementById('ekkVideoWin');
+      const macVid = document.getElementById('ekkVideoMac');
+      if (winVid && !winVid.paused) winVid.pause();
+      if (macVid && !macVid.paused) macVid.pause();
+
+      if (mode === 'web_ai') {
+        player.pause();
+        player.style.display = 'none';
+        player.dataset.sourceMode = 'web_ai';
+        delete player.dataset.sourceOs;
+
+        const inlineDrive = document.getElementById('webAiDriveFrame');
+        if (inlineDrive) inlineDrive.src = 'about:blank';
+
+        if (driveWrap && driveFrame) {
+          driveWrap.style.display = 'block';
+          driveFrame.src = WEB_AI_DRIVE_EMBED_URL;
+        }
+        if (title) {
+          title.textContent = '🎬 Video Thực Chiến: Tự Làm Website Bằng AI (23:02 · Full HD)';
+        }
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        return;
+      }
+
+      const os = mode;
+      const inlineVid = document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac');
       const startTime = inlineVid ? inlineVid.currentTime : 0;
-      if (inlineVid && !inlineVid.paused) inlineVid.pause();
-      if (otherVid && !otherVid.paused) otherVid.pause();
+
+      if (driveWrap && driveFrame) {
+        driveWrap.style.display = 'none';
+        driveFrame.src = 'about:blank';
+      }
+      player.style.display = 'block';
+      player.dataset.sourceMode = 'native';
 
       const src = os === 'win' ? 'assets/video/setup_win.mp4' : 'assets/video/setup_mac.mp4';
       const poster = os === 'win' ? 'assets/video/poster_win.jpg' : 'assets/video/poster_mac.jpg';
@@ -2746,13 +2924,23 @@ Viết ngắn gọn, tối đa 1 trang.`)}
     closeVideoTheater() {
       const modal = document.getElementById('ekkVideoTheater');
       const player = document.getElementById('ekkTheaterPlayer');
+      const driveWrap = document.getElementById('ekkTheaterDriveWrap');
+      const driveFrame = document.getElementById('ekkTheaterDriveFrame');
       if (!modal || !player) return;
-      const os = player.dataset.sourceOs;
-      const inlineVid = os ? document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac') : null;
-      if (inlineVid && player.currentTime > 0) {
-        try { inlineVid.currentTime = player.currentTime; } catch (e) {}
+
+      if (player.dataset.sourceMode === 'web_ai') {
+        if (driveFrame) driveFrame.src = 'about:blank';
+        if (driveWrap) driveWrap.style.display = 'none';
+        const inlineDrive = document.getElementById('webAiDriveFrame');
+        if (inlineDrive) inlineDrive.src = WEB_AI_DRIVE_EMBED_URL;
+      } else {
+        const os = player.dataset.sourceOs;
+        const inlineVid = os ? document.getElementById(os === 'win' ? 'ekkVideoWin' : 'ekkVideoMac') : null;
+        if (inlineVid && player.currentTime > 0) {
+          try { inlineVid.currentTime = player.currentTime; } catch (e) {}
+        }
+        player.pause();
       }
-      player.pause();
       modal.classList.remove('open');
       document.body.style.overflow = '';
     },
